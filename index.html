@@ -195,7 +195,56 @@
     body.dark .bg-teal-50 { background-color: rgba(20, 184, 166, 0.14) !important; border-color: rgba(45, 212, 191, 0.35) !important; }
     body.dark .bg-teal-50 .text-teal-800,
     body.dark .text-teal-800,
-    body.dark .text-teal-700 { color: #5eead4 !important; }
+    body.dark .text-teal-700,
+    body.dark .text-teal-900 { color: #99f6e4 !important; }
+    body.dark .text-amber-900,
+    body.dark .text-amber-800 { color: #fde68a !important; }
+    body.dark .text-rose-800,
+    body.dark .text-rose-900 { color: #fecdd3 !important; }
+    body.dark .text-emerald-800,
+    body.dark .text-emerald-900 { color: #a7f3d0 !important; }
+    body.dark .text-indigo-800,
+    body.dark .text-indigo-900 { color: #c7d2fe !important; }
+    body.dark .bg-teal-50 { background-color: rgba(20, 184, 166, 0.22) !important; border-color: rgba(45, 212, 191, 0.55) !important; }
+    body.dark #calendarGrid button.cal-normal {
+      background-color: rgba(13, 148, 136, 0.30) !important;
+      border-color: rgba(45, 212, 191, 0.65) !important;
+      color: #f0fdfa !important;
+    }
+    body.dark #calendarGrid button.cal-normal .cal-qty { color: #5eead4 !important; }
+    body.dark #calendarGrid button.cal-changed {
+      background-color: rgba(217, 119, 6, 0.28) !important;
+      border-color: rgba(251, 191, 36, 0.72) !important;
+      color: #fef3c7 !important;
+    }
+    body.dark #calendarGrid button.cal-skip {
+      background-color: rgba(225, 29, 72, 0.26) !important;
+      border-color: rgba(251, 113, 133, 0.68) !important;
+      color: #ffe4e6 !important;
+    }
+    body.dark #calendarGrid button.cal-empty {
+      background-color: #0f172a !important;
+      border-color: #475569 !important;
+      color: #cbd5e1 !important;
+    }
+    body.dark #calendarGrid button.ring-2 {
+      --tw-ring-offset-color: #0f172a !important;
+    }
+    /* Prevent flex inputs & buttons from clipping on narrow mobile screens (especially with 16px iOS font-size) */
+    main { overflow-x: hidden; }
+    main input, main select, main textarea, .modal-sheet input, .modal-sheet select, .modal-sheet textarea {
+      min-width: 0;
+      max-width: 100%;
+    }
+    #tab-notes .bg-white, #tab-ledger .bg-white, #tab-home .bg-white, #tab-services .bg-white, #tab-settings .bg-white {
+      max-width: 100%;
+    }
+    @media (max-width: 420px) {
+      #simulateNotifLabel { display: none; }
+      #simulateNotifBtn { padding-left: 0.5rem; padding-right: 0.5rem; }
+      header { padding-left: 0.75rem; padding-right: 0.75rem; }
+      header .gap-1\.5 { gap: 0.25rem; }
+    }
     body.dark .bg-amber-50,
     body.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.14) !important; border-color: rgba(251, 191, 36, 0.35) !important; }
     body.dark .text-amber-900,
@@ -281,7 +330,7 @@
             <i data-lucide="menu" class="w-5 h-5 text-white"></i>
           </button>
           <div class="min-w-0">
-            <h1 id="headerTitle" class="text-sm sm:text-base font-bold leading-tight tracking-tight truncate">दिनचर्या असिस्टेंट</h1>
+            <h1 id="headerTitle" class="text-[13px] sm:text-base font-bold leading-tight tracking-tight truncate">दिनचर्या असिस्टेंट</h1>
             <p id="headerMeta" class="text-[11px] text-teal-100 truncate">दूध: 2 kg/दिन • ₹65/kg</p>
           </div>
         </div>
@@ -315,7 +364,7 @@
             <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full">Auto-Intent</span>
           </div>
           <div class="flex items-center gap-2">
-            <input id="quickCmdInput" type="text" placeholder="जैसे: आज 2.5 किलो दूध आया / डायपर खत्म" class="flex-1 bg-white/95 text-slate-900 placeholder-slate-400 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <input id="quickCmdInput" type="text" placeholder="जैसे: आज 2.5 किलो दूध आया / डायपर खत्म" class="flex-1 min-w-0 bg-white/95 text-slate-900 placeholder-slate-400 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-300">
             <button id="quickCmdSendBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold p-2 rounded-xl transition shrink-0" aria-label="Run Command">
               <i data-lucide="arrow-up" class="w-4 h-4"></i>
             </button>
@@ -458,7 +507,7 @@
         <!-- Ledger Search + Voice Search -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-2.5 space-y-2">
           <div class="flex items-center gap-2">
-            <div class="relative flex-1">
+            <div class="relative flex-1 min-w-0">
               <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="ledgerSearchInput" type="text" placeholder="Search date, note, sour, skip, 2 kg..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-8 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
               <button id="ledgerSearchClearBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5" aria-label="Clear search">
@@ -522,9 +571,9 @@
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
             <h3 id="addPayHeading" class="text-xs font-bold text-slate-900">पेमेंट / एडवांस जोड़ें</h3>
-            <div class="flex gap-2">
-              <input id="paymentAmountInput" type="number" min="1" placeholder="रकम (₹)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <input id="paymentNoteInput" type="text" placeholder="नोट (UPI/Cash)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="paymentAmountInput" type="number" min="1" placeholder="रकम (₹)" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <input id="paymentNoteInput" type="text" placeholder="नोट (UPI/Cash)" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
             </div>
             <button id="addPaymentBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">पेमेंट सेव करें</button>
             <div id="paymentsList" class="divide-y divide-slate-100 text-xs"></div>
@@ -549,14 +598,14 @@
               <h2 id="notesTitle" class="text-base font-bold text-slate-900">बच्चों और घर के नोट्स</h2>
               <p id="notesSubtitle" class="text-[11px] text-slate-500">खत्म हुए सामान बोलकर या लिखकर जोड़ें</p>
             </div>
-            <button id="sendNotesToPartnerBtn" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
+            <button id="sendNotesToPartnerBtn" class="shrink-0 whitespace-nowrap bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
               <i data-lucide="send" class="w-3 h-3"></i>
               <span id="sendNotesBtnLabel">लिस्ट भेजें</span>
             </button>
           </div>
 
           <div class="flex gap-2">
-            <input id="noteTextInput" type="text" placeholder="जैसे: डायपर, बच्चों की कॉपी, चीनी..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <input id="noteTextInput" type="text" placeholder="जैसे: डायपर, बच्चों की कॉपी, चीनी..." class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
             <button id="noteVoiceBtn" class="bg-amber-500 hover:bg-amber-600 text-white p-2 rounded-xl shrink-0 transition" title="Voice">
               <i data-lucide="mic" class="w-4 h-4"></i>
             </button>
@@ -572,7 +621,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <button data-filter-cat="All" id="filterAllBtn" class="filter-cat-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-teal-700 text-white shrink-0">सभी</button>
           <button data-filter-cat="Kids" class="filter-cat-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shrink-0">Kids</button>
           <button data-filter-cat="Essentials" class="filter-cat-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shrink-0">Essentials</button>
@@ -582,7 +631,7 @@
 
         <!-- Notes Search + Voice Search -->
         <div class="flex items-center gap-2">
-          <div class="relative flex-1">
+          <div class="relative flex-1 min-w-0">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input id="notesSearchInput" type="text" placeholder="Search notes or speak..." class="w-full bg-white border border-slate-200 rounded-xl pl-8 pr-8 py-2 text-xs font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
             <button id="notesSearchClearBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5" aria-label="Clear search">
@@ -816,6 +865,16 @@
 
         <!-- Sub-Pages Quick Links -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100 overflow-hidden">
+          <button id="openManualPageBtn" class="w-full px-4 py-3 flex items-center justify-between hover:bg-indigo-50/70 text-left transition">
+            <span class="flex items-center gap-2.5 text-left">
+              <i data-lucide="book-marked" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+              <span>
+                <span id="setManualLinkTitle" class="block text-xs font-bold text-slate-800">App Manual (Step-by-Step)</span>
+                <span id="setManualLinkSub" class="block text-[10px] text-slate-500">Har page aur feature ko use karne ka aasaan tarika</span>
+              </span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </button>
           <button id="openRatesPageBtn" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 text-left transition">
             <span class="flex items-center gap-2.5 text-xs font-semibold text-slate-800">
               <i data-lucide="trending-up" class="w-4 h-4 text-amber-600"></i>
@@ -840,6 +899,37 @@
         </div>
 
 
+      </section>
+
+      <!-- DEDICATED PAGE: FULL APP MANUAL (STEP-BY-STEP) -->
+      <section id="tab-manual" class="hidden space-y-3.5">
+        <div class="flex items-center gap-2">
+          <button data-back-to="settings" class="subpage-back-btn p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition" aria-label="Back">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <div class="min-w-0 flex-1">
+            <h2 id="manualPageTitle" class="text-sm font-bold text-slate-900">ऐप मैनुअल (Step-by-Step)</h2>
+            <p id="manualPageSub" class="text-[11px] text-slate-500 truncate">हर पेज और फ़ीचर का आसान उपयोग</p>
+          </div>
+          <button type="button" id="manualToggleAllBtn" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-[10px] font-semibold text-teal-700 hover:bg-teal-50 transition">
+            सभी खोलें
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 space-y-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="manualSearchInput" type="search" placeholder="फ़ीचर खोजें... (e.g. Maid, Bill, Voice, Backup)" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500">
+          </div>
+          <div id="manualFilterChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <button type="button" data-mcat="all" class="manual-cat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-600 text-white">All</button>
+            <button type="button" data-mcat="daily" class="manual-cat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Daily</button>
+            <button type="button" data-mcat="money" class="manual-cat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Bills & Staff</button>
+            <button type="button" data-mcat="setup" class="manual-cat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Setup</button>
+          </div>
+        </div>
+
+        <div id="manualList" class="space-y-2.5"></div>
       </section>
 
       <!-- DEDICATED PAGE: DAIRY STOCK & AUTO-REORDER -->
@@ -1197,6 +1287,48 @@
     </div>
 
     <!-- Onboarding Guide Modal -->
+    <!-- FULL NOTE VIEWER / EDITOR MODAL -->
+    <div id="noteViewModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-2xl border border-slate-200 max-h-[85dvh] flex flex-col">
+        <div class="flex items-start justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="noteViewCatBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Kids</span>
+            <span id="noteViewStatusBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">Pending</span>
+          </div>
+          <button type="button" id="noteViewCloseBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 transition" aria-label="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="noteViewReadWrap" class="flex-1 overflow-y-auto bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+          <p id="noteViewFullText" class="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap break-words"></p>
+        </div>
+
+        <div id="noteViewEditWrap" class="hidden space-y-2">
+          <textarea id="noteViewEditInput" rows="4" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+          <div class="flex gap-2">
+            <button type="button" id="noteViewSaveEditBtn" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 rounded-xl transition">Save</button>
+            <button type="button" id="noteViewCancelEditBtn" class="px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2.5 rounded-xl transition">Cancel</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5 shrink-0">
+          <button type="button" id="noteViewCopyBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy</span>
+          </button>
+          <button type="button" id="noteViewEditBtn" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Edit</span>
+          </button>
+          <button type="button" id="noteViewToggleDoneBtn" class="bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i><span id="noteViewDoneLbl">Done</span>
+          </button>
+          <button type="button" id="noteViewDeleteBtn" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Del</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div id="onboardingModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-start justify-between gap-2">
@@ -1205,7 +1337,7 @@
               <i id="onboardStepIcon" data-lucide="sparkles" class="w-5 h-5"></i>
             </div>
             <div>
-              <p id="onboardKicker" class="text-[11px] font-semibold text-teal-700">स्टेप 1 / 4</p>
+              <p id="onboardKicker" class="text-[11px] font-semibold text-teal-700">स्टेप 1 / 7</p>
               <h3 id="onboardTitle" class="text-base font-bold text-slate-900">दिनचर्या असिस्टेंट में स्वागत है</h3>
             </div>
           </div>
@@ -1339,9 +1471,13 @@
               <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-600 shrink-0"></i>
               <span id="drwBackup">JSON Backup & Restore</span>
             </button>
+            <button data-drawer-action="manual" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="book-marked" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+              <span id="drwManual">App Manual (Step-by-Step)</span>
+            </button>
             <button data-drawer-action="guide" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
               <i data-lucide="book-open" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-              <span id="drwGuide">4-Step Onboarding Guide</span>
+              <span id="drwGuide">7-Step Onboarding Guide</span>
             </button>
           </div>
         </div>
@@ -1493,35 +1629,60 @@
             title: '1. रोज़ का दूध 1-टैप में सेव करें',
             points: [
               '<strong>Settings</strong> में एक बार अपना रोज़ का दूध (जैसे 2 kg) और रेट (₹65) सेट कर दें।',
-              '<strong>Today</strong> स्क्रीन पर बस <strong>Same</strong>, <strong>Change</strong> या <strong>छुट्टी (0)</strong> दबाएं।',
-              'ऊपर <strong>चेक-इन</strong> बटन से रिमाइंडर बैनर (Same / Change / Add Note / Snooze) टेस्ट कर सकते हैं।'
+              '<strong>Today</strong> स्क्रीन पर बस <strong>Same</strong>, <strong>Change</strong> या <strong>Skip (0)</strong> दबाएँ।',
+              '<strong>Change</strong> में AM/PM शिफ्ट, एक्स्ट्रा आइटम (दही/पनीर/घी/मक्खन) और क्वालिटी टैग भी जुड़ते हैं।'
             ]
           },
           {
             icon: 'mic',
-            title: '2. बोलकर या लिखकर कमांड दें',
+            title: '2. Voice और Smart कमांड से तेज़ एंट्री',
             points: [
-              'होम स्क्रीन के ऊपर <strong>Voice / Smart Command</strong> बार में हिंदी, Hinglish या English में बोलें या लिखें।',
-              'उदाहरण: <em>“आज 2.5 किलो दूध आया”</em>, <em>“डायपर खत्म हो गए”</em> या <em>“पार्टनर को मैसेज भेजो”</em>।',
-              'ऐप अपने आप समझकर सही टैब में एंट्री कर देगा।'
+              'बोलें या लिखें: <em>"2.5 kg milk today"</em>, <em>"dahi 40"</em>, <em>"maid absent"</em>, या <em>"diapers khatam"</em>।',
+              'ऐप खुद पहचानकर सही पेज (दूध, नोट्स या स्टाफ) अपडेट कर देता है।',
+              '<strong>iPhone टिप:</strong> होम-स्क्रीन ऐप में कीबोर्ड वाला 🎙️ माइक दबाकर बोलना सबसे आसान रहता है।'
+            ]
+          },
+          {
+            icon: 'users',
+            title: '3. Services & Staff (मेड, कुक, कार वॉश आदि)',
+            points: [
+              '<strong>☰ मेन्यू → Services & Staff</strong> में Role, नाम, फ़ोन नंबर, चार्ज, आने का समय और Pay Day जोड़ें।',
+              'कार्ड से सीधे <strong>Call</strong>, <strong>WhatsApp</strong>, <strong>Edit</strong> और <strong>Present / Absent</strong> टैप करें।',
+              '<strong>Custom Advance</strong> (+₹200/+₹500/+₹1000) और <strong>Paid ✓ / Mark Paid</strong> से पूरा हिसाब साफ़ रखें।'
+            ]
+          },
+          {
+            icon: 'package',
+            title: '4. Dairy Stock & Auto-Reorder',
+            points: [
+              'दूध, दही, पनीर, घी का स्टॉक <strong>− / +</strong> से अपडेट करें — बचे दिन अपने-आप दिखते हैं।',
+              'स्टॉक कम होने पर <strong>WhatsApp / SMS Vendor</strong> से रेडीमेड ऑर्डर भेजें।'
             ]
           },
           {
             icon: 'calendar-days',
-            title: '3. कैलेंडर, ऑटो-फिल और WhatsApp बिल',
+            title: '5. Ledger, Vacation Pause & Rate Revision',
             points: [
-              '<strong>हिसाब (Ledger)</strong> में पूरे महीने का रंगीन कैलेंडर दिखता है — किसी भी तारीख पर टैप करके बदलें।',
-              '<strong>खाली बीते दिन ऑटो-फिल</strong> बटन से छूटे हुए दिन एक क्लिक में भर जाएं।',
-              '<strong>मासिक बिल</strong> में एडवांस पेमेंट जोड़ें और सीधे <strong>WhatsApp</strong> से दूधवाले को हिसाब भेजें।'
+              '<strong>Ledger</strong> में तारीख टैप करके कोई भी दिन बदलें और सर्च/माइक से पुराना रिकॉर्ड खोजें।',
+              'बाहर जाने पर <strong>Vacation Auto-Pause</strong> लगाएँ ताकि उन दिनों का बिल न जुड़े।',
+              'बीच महीने में भाव बदले तो <strong>Mid-Month Rate Revision</strong> से नए रेट की तारीख डालें।'
             ]
           },
           {
             icon: 'send',
-            title: '4. बच्चों के नोट्स और पार्टनर मैसेज',
+            title: '6. Kids Notes और Partner Quick Message',
             points: [
-              '<strong>नोट्स</strong> में खत्म हुए सामान (Kids, Essentials, Grocery) बोलकर या लिखकर जोड़ें।',
-              '<strong>पार्टनर</strong> टैब में रेडीमेड मैसेज चुनें, प्रीव्यू देखें और 1-टैप में WhatsApp या SMS भेजें।',
-              'आप कभी भी <strong>Settings</strong> से इस गाइड का टॉगल ON/OFF कर सकते हैं।'
+              '<strong>Notes</strong> में डायपर, दूध पाउडर या राशन की लिस्ट बनाएँ और पूरा होने पर टिक करें।',
+              '<strong>Partner</strong> टैब से पेंडिंग आइटम्स का एक-टैप WhatsApp मैसेज भेजें।'
+            ]
+          },
+          {
+            icon: 'book-marked',
+            title: '7. Theme, भाषा, Backup & Full Manual',
+            points: [
+              'ऊपर हेडर या Settings से <strong>4 भाषाएँ</strong> और <strong>Light / Dark थीम</strong> बदलें।',
+              '<strong>Backup</strong> में Export JSON से डेटा सुरक्षित रखें (सब कुछ आपके फ़ोन में ही प्राइवेट रहता है)।',
+              'हर फ़ीचर का पूरा Step-by-Step गाइड <strong>Settings → App Manual</strong> में कभी भी देखें।'
             ]
           }
         ]
@@ -1658,34 +1819,59 @@
             points: [
               'Set your daily milk baseline (e.g., 2 kg) and rate (₹65) once inside <strong>Settings</strong>.',
               'On the <strong>Today</strong> screen, tap <strong>Same</strong>, <strong>Change</strong>, or <strong>Skip (0)</strong>.',
-              'Tap <strong>Check-In</strong> at the top right to test the interactive reminder banner.'
+              'In <strong>Change</strong>, add AM/PM split, extras (Curd, Paneer, Ghee, Butter), and quality tags.'
             ]
           },
           {
             icon: 'mic',
-            title: '2. Speak or Type Smart Commands',
+            title: '2. Voice & Smart Commands',
             points: [
-              'Use the <strong>Voice / Smart Command</strong> bar in English, Hindi, or Hinglish.',
-              'Try: <em>“2.5 kg milk today”</em>, <em>“Kids diapers finished”</em>, or <em>“Message partner”</em>.',
-              'The app automatically routes your command to milk logs, notes, or partner messages.'
+              'Say or type: <em>"2.5 kg milk today"</em>, <em>"dahi 40"</em>, <em>"maid absent"</em>, or <em>"diapers over"</em>.',
+              'The app automatically routes your command to milk, notes, or staff.',
+              '<strong>iPhone tip:</strong> In home-screen PWA mode, tap the native keyboard 🎙️ mic for best results.'
+            ]
+          },
+          {
+            icon: 'users',
+            title: '3. Services & Staff Directory',
+            points: [
+              'Go to <strong>☰ Menu → Services & Staff</strong> to save Role, Person Name, Phone, Charge, Timing, and Pay Day.',
+              'Use direct <strong>Call</strong>, <strong>WhatsApp</strong>, <strong>Edit</strong>, and <strong>Present / Absent</strong> right on each card.',
+              'Track payouts cleanly with <strong>Custom Advance</strong> (+₹200/+₹500/+₹1000) and one-tap <strong>Paid ✓</strong>.'
+            ]
+          },
+          {
+            icon: 'package',
+            title: '4. Dairy Stock & Auto-Reorder',
+            points: [
+              'Adjust milk, curd, paneer, and ghee with <strong>− / +</strong> to see days left automatically.',
+              'When stock runs low, send a pre-drafted order via <strong>WhatsApp / SMS Vendor</strong>.'
             ]
           },
           {
             icon: 'calendar-days',
-            title: '3. Calendar, Auto-Fill & WhatsApp Bill',
+            title: '5. Ledger, Vacation Pause & Rate Revision',
             points: [
-              'Open <strong>Ledger</strong> to see your color-coded calendar and tap any date to edit.',
-              'Use <strong>Auto-fill empty past days</strong> to fill missed days in one click.',
-              'Track UPI/cash advances under <strong>Bill & Payments</strong> and share directly on <strong>WhatsApp</strong>.'
+              'Tap any date in <strong>Ledger</strong> to edit entries, search with voice, and share your WhatsApp bill.',
+              'Use <strong>Vacation Auto-Pause</strong> to stop billing automatically while you are away.',
+              'Use <strong>Mid-Month Rate Revision</strong> so new prices apply only from the effective date.'
             ]
           },
           {
             icon: 'send',
-            title: '4. Kids Notes & Quick Partner Message',
+            title: '6. Kids Notes & Partner Quick Message',
             points: [
-              'Save low-stock items under <strong>Notes</strong> with Kids, Essentials, or Grocery tags.',
-              'Open <strong>Partner</strong> to preview ready-made messages with pending items and send via WhatsApp/SMS.',
-              'Toggle this onboarding guide ON or OFF anytime inside <strong>Settings</strong>.'
+              'Keep a quick shopping list for diapers, formula, and groceries inside <strong>Notes</strong>.',
+              'Share pending items in one tap from the <strong>Partner</strong> tab.'
+            ]
+          },
+          {
+            icon: 'book-marked',
+            title: '7. Theme, Language, Backup & Full Manual',
+            points: [
+              'Switch across <strong>4 languages</strong> and <strong>Light / Dark theme</strong> from the header or Settings.',
+              'Save backups anytime via <strong>Export JSON</strong> (100% local & private on your phone).',
+              'Open <strong>Settings → App Manual</strong> anytime for the full searchable Step-by-Step guide.'
             ]
           }
         ]
@@ -1821,35 +2007,60 @@
             title: '1. Roz ka Doodh 1-Tap me Save Karein',
             points: [
               '<strong>Settings</strong> me ek baar roz ka doodh (jaise 2 kg) aur rate (₹65) set kar dein.',
-              '<strong>Aaj</strong> screen par bas <strong>Same</strong>, <strong>Change</strong> ya <strong>Chhutti (0)</strong> dabayein.',
-              'Upar <strong>Check-In</strong> button se reminder banner test kar sakte ho.'
+              '<strong>Today</strong> screen par bas <strong>Same</strong>, <strong>Change</strong> ya <strong>Skip (0)</strong> dabayein.',
+              '<strong>Change</strong> me AM/PM split, extras (Dahi/Paneer/Ghee/Butter) aur quality tag bhi add hote hain.'
             ]
           },
           {
             icon: 'mic',
-            title: '2. Bolkar ya Likhkar Command Dein',
+            title: '2. Voice & Smart Commands',
             points: [
-              'Home screen par <strong>Voice / Smart Command</strong> bar me Hinglish, Hindi ya English me bolein.',
-              'Example: <em>“Aaj 2.5 kg doodh aaya”</em>, <em>“Diapers khatam”</em> ya <em>“Partner ko msg”</em>.',
-              'App khud samajh kar sahi jagah entry save kar dega.'
+              'Bolein ya likhein: <em>"2.5 kg milk today"</em>, <em>"dahi 40"</em>, <em>"maid absent"</em>, ya <em>"diapers khatam"</em>.',
+              'App khud sahi section (doodh, notes ya staff) update kar deta hai.',
+              '<strong>iPhone tip:</strong> Home-screen PWA me keyboard wala 🎙️ mic press karke bolna sabse reliable hai.'
+            ]
+          },
+          {
+            icon: 'users',
+            title: '3. Services & Staff (Maid, Cook, Car Wash)',
+            points: [
+              '<strong>☰ Menu → Services & Staff</strong> me Role, Naam, Phone, Charge, Timing aur Pay Day add karein.',
+              'Card se seedhe <strong>Call</strong>, <strong>WhatsApp</strong>, <strong>Edit</strong> aur <strong>Present / Absent</strong> tap karein.',
+              '<strong>Custom Advance</strong> (+₹200/+₹500/+₹1000) aur <strong>Paid ✓ / Mark Paid</strong> se poora hisaab clear rakhein.'
+            ]
+          },
+          {
+            icon: 'package',
+            title: '4. Dairy Stock & Auto-Reorder',
+            points: [
+              'Doodh, dahi, paneer, ghee ka stock <strong>− / +</strong> se update karein — days left auto dikhte hain.',
+              'Stock kam hone par <strong>WhatsApp / SMS Vendor</strong> se ready order bhej dein.'
             ]
           },
           {
             icon: 'calendar-days',
-            title: '3. Calendar, Auto-Fill aur WhatsApp Bill',
+            title: '5. Ledger, Vacation Pause & Rate Revision',
             points: [
-              '<strong>Hisaab</strong> tab me poore mahine ka calendar dikhta hai — kisi bhi date par tap karke edit karein.',
-              '<strong>Khali beete din auto-fill</strong> se chhoote hue din 1 click me bhar jayenge.',
-              '<strong>Bill & Payments</strong> me advance jodein aur <strong>WhatsApp</strong> se doodhwale ko hisaab bhejein.'
+              '<strong>Ledger</strong> me koi bhi date tap karke edit karein, search/mic se khojein aur bill WhatsApp karein.',
+              'Ghoomne jayein to <strong>Vacation Auto-Pause</strong> lagayein taaki bill pause rahe.',
+              'Beech mahine rate badle to <strong>Mid-Month Rate Revision</strong> se effective date daalein.'
             ]
           },
           {
             icon: 'send',
-            title: '4. Kids Notes aur Partner Message',
+            title: '6. Kids Notes & Partner Quick Message',
             points: [
-              '<strong>Notes</strong> me khatam hua samaan (Kids, Essentials, Grocery) save karein.',
-              '<strong>Partner</strong> tab me ready-made message check karke 1-tap me WhatsApp/SMS bhejein.',
-              'Kabhi bhi <strong>Settings</strong> me jakar is guide ko ON/OFF kar sakte ho.'
+              '<strong>Notes</strong> me diapers, formula aur ration ki list rakhein aur done pe tick karein.',
+              '<strong>Partner</strong> tab se pending items ka one-tap WhatsApp message bhejein.'
+            ]
+          },
+          {
+            icon: 'book-marked',
+            title: '7. Theme, Language, Backup & Full Manual',
+            points: [
+              'Header ya Settings se <strong>4 languages</strong> aur <strong>Light / Dark theme</strong> change karein.',
+              '<strong>Export JSON</strong> se backup safe rakhein (saara data sirf aapke phone me private rehta hai).',
+              'Har page ka detailed Step-by-Step guide <strong>Settings → App Manual</strong> me kabhi bhi kholein.'
             ]
           }
         ]
@@ -1984,36 +2195,56 @@
             icon: 'milk',
             title: '1. రోజువారీ పాలు 1-ట్యాప్‌లో సేవ్ చేయండి',
             points: [
-              '<strong>సెట్టింగ్స్</strong>లో ఒకసారి రోజువారీ పాల పరిమాణం (ఉదా: 2 kg) మరియు ధర (₹65) సెట్ చేయండి.',
-              '<strong>ఈరోజు</strong> స్క్రీన్‌పై <strong>Same</strong>, <strong>Change</strong> లేదా <strong>రాలేదు (0)</strong> నొక్కండి.',
-              'పైన ఉన్న <strong>చెక్-ఇన్</strong> బటన్‌తో రిమైండర్ బ్యానర్ టెస్ట్ చేయవచ్చు.'
+              '<strong>సెట్టింగ్స్</strong>లో ఒకసారి రోజువారీ పాలు (ఉదా: 2 kg) మరియు ధర (₹65) సెట్ చేయండి.',
+              '<strong>ఈరోజు</strong> స్క్రీన్‌పై <strong>Same</strong>, <strong>Change</strong> లేదా <strong>Skip (0)</strong> నొక్కండి.',
+              '<strong>Change</strong> లో AM/PM షిఫ్ట్, అదనపు ఐటమ్స్ మరియు క్వాలిటీ ట్యాగ్ జోడించవచ్చు.'
             ]
           },
           {
             icon: 'mic',
-            title: '2. వాయిస్ / స్మార్ట్ కమాండ్ వాడండి',
+            title: '2. Voice & Smart కమాండ్స్',
             points: [
-              'హోమ్ స్క్రీన్‌పై తెలుగు, English లేదా Hinglishలో మాట్లాడండి లేదా టైప్ చేయండి.',
-              'ఉదాహరణ: <em>“ఈరోజు 2.5 kg పాలు”</em>, <em>“డైపర్లు అయిపోయాయి”</em> లేదా <em>“పార్ట్నర్‌కు మెసేజ్”</em>.',
-              'యాప్ స్వయంగా సరైన విభాగంలో సేవ్ చేస్తుంది.'
+              'మాట్లాడండి లేదా టైప్ చేయండి: <em>"2.5 kg milk today"</em>, <em>"dahi 40"</em>, <em>"maid absent"</em>.',
+              '<strong>iPhone టిప్:</strong> కీబోర్డ్‌లోని 🎙️ మైక్‌తో మాట్లాడటం సులభం.'
+            ]
+          },
+          {
+            icon: 'users',
+            title: '3. Services & Staff (మెయిడ్, కుక్, కార్ వాష్)',
+            points: [
+              '<strong>☰ మెనూ → Services & Staff</strong> లో రోల్, పేరు, నంబర్, చార్జ్, టైమింగ్, పే డే జోడించండి.',
+              'కార్డ్ నుండే <strong>Call</strong>, <strong>WhatsApp</strong>, <strong>Edit</strong>, <strong>Present / Absent</strong>, <strong>Custom Advance</strong> మరియు <strong>Paid ✓</strong> వాడండి.'
+            ]
+          },
+          {
+            icon: 'package',
+            title: '4. Dairy Stock & Auto-Reorder',
+            points: [
+              'పాలు, పెరుగు, పనీర్, నెయ్యి స్టాక్ <strong>− / +</strong> తో అప్‌డేట్ చేసి మిగిలిన రోజులు చూడండి.',
+              'తక్కువ స్టాక్ ఉంటే <strong>WhatsApp / SMS</strong> తో ఆర్డర్ పంపండి.'
             ]
           },
           {
             icon: 'calendar-days',
-            title: '3. క్యాలెండర్, ఆటో-ఫిల్ & WhatsApp బిల్లు',
+            title: '5. Ledger, Vacation Pause & Rate Revision',
             points: [
-              '<strong>లెక్క (Ledger)</strong>లో నెలవారీ క్యాలెండర్ కనిపిస్తుంది — ఏ తేదీనైనా ట్యాప్ చేసి మార్చవచ్చు.',
-              '<strong>ఖాళీ గత రోజులను ఆటో-ఫిల్</strong>తో మర్చిపోయిన రోజులను ఒకే క్లిక్‌లో నింపండి.',
-              '<strong>బిల్లు & చెల్లింపులు</strong>లో అడ్వాన్స్ జోడించి <strong>WhatsApp</strong> ద్వారా పాలవారికి పంపండి.'
+              '<strong>Ledger</strong> లో తేదీపై ట్యాప్ చేసి ఎడిట్ చేయండి మరియు బిల్ షేర్ చేయండి.',
+              'ఊరికి వెళ్ళినప్పుడు <strong>Vacation Auto-Pause</strong>, ధర మారినప్పుడు <strong>Mid-Month Rate Revision</strong> వాడండి.'
             ]
           },
           {
             icon: 'send',
-            title: '4. పిల్లల నోట్స్ & పార్ట్నర్ మెసేజ్',
+            title: '6. Kids Notes & Partner Message',
             points: [
-              '<strong>నోట్స్</strong>లో అయిపోయిన వస్తువులు (Kids, Essentials, Grocery) సేవ్ చేయండి.',
-              '<strong>పార్ట్నర్</strong> ట్యాబ్‌లో రెడీమేడ్ మెసేజ్ చూసి 1-ట్యాప్‌లో WhatsApp/SMS పంపండి.',
-              'ఎప్పుడైనా <strong>సెట్టింగ్స్</strong> నుండి ఈ గైడ్‌ను ON/OFF చేసుకోవచ్చు.'
+              '<strong>Notes</strong> లో ఇంటి అవసరాల లిస్ట్ ఉంచి, <strong>Partner</strong> ట్యాబ్ నుండి ఒక్క ట్యాప్‌లో పంపండి.'
+            ]
+          },
+          {
+            icon: 'book-marked',
+            title: '7. Theme, భాష, Backup & Full Manual',
+            points: [
+              '<strong>4 భాషలు</strong> మరియు <strong>Light / Dark థీమ్</strong> హెడర్ లేదా Settings నుండి మార్చండి.',
+              'పూర్తి Step-by-Step గైడ్ <strong>Settings → App Manual</strong> లో ఎప్పుడైనా చూడవచ్చు.'
             ]
           }
         ]
@@ -2184,6 +2415,7 @@
       saveState();
       renderAll();
       composePartnerMessage();
+      if (typeof renderManualPage === 'function') renderManualPage();
       showToast(LANG_TOAST[state.lang]);
     }
 
@@ -2673,14 +2905,14 @@
         const key = fmtKey(viewYear, viewMonth, d);
         const e = state.entries[key];
         let cls = 'h-11 rounded-xl border flex flex-col items-center justify-center leading-tight ';
-        if (!e) cls += 'bg-white border-dashed border-slate-200 text-slate-400';
-        else if (e.qty === 0) cls += 'bg-rose-50 border-rose-300 text-rose-800';
-        else if (e.status === 'changed') cls += 'bg-amber-50 border-amber-300 text-amber-900';
-        else cls += 'bg-teal-50 border-teal-300 text-teal-900';
+        if (!e) cls += 'cal-empty bg-white border-dashed border-slate-200 text-slate-400';
+        else if (e.qty === 0) cls += 'cal-skip bg-rose-50 border-rose-300 text-rose-800';
+        else if (e.status === 'changed') cls += 'cal-changed bg-amber-50 border-amber-300 text-amber-900';
+        else cls += 'cal-normal bg-teal-50 border-teal-300 text-teal-900';
         if (key === TODAY_STR) cls += ' ring-2 ring-teal-600 ring-offset-1';
         const btn = document.createElement('button');
         btn.className = cls;
-        btn.innerHTML = `<span class="text-xs font-bold">${d}</span><span class="text-[9px] font-semibold">${!e ? '·' : fmtQty(e.qty)}</span>`;
+        btn.innerHTML = `<span class="text-xs font-bold">${d}</span><span class="cal-qty text-[9px] font-semibold">${!e ? '·' : fmtQty(e.qty)}</span>`;
         btn.addEventListener('click', () => openEditModal(key));
         grid.appendChild(btn);
       }
@@ -2764,15 +2996,18 @@
         const r = document.createElement('div');
         r.className = 'px-4 py-2.5 flex items-center justify-between gap-2';
         r.innerHTML = `
-          <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
-            <input type="checkbox" ${n.done ? 'checked' : ''} class="accent-teal-600 w-4 h-4 shrink-0">
-            <span class="text-xs truncate ${n.done ? 'line-through text-slate-400' : 'font-medium text-slate-800'}">${escapeHtml(n.text)}</span>
-          </label>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-2.5 flex-1 min-w-0">
+            <input type="checkbox" ${n.done ? 'checked' : ''} aria-label="Toggle done" class="note-chk accent-teal-600 w-4 h-4 shrink-0 cursor-pointer">
+            <button type="button" class="view-note flex-1 min-w-0 text-left py-0.5 focus:outline-none">
+              <span class="block text-xs line-clamp-2 break-words leading-snug ${n.done ? 'line-through text-slate-400' : 'font-medium text-slate-800'}">${escapeHtml(n.text)}</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
             <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${catColor}">${n.cat}</span>
-            <button class="del-note text-slate-400 hover:text-rose-600 p-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            <button type="button" class="del-note text-slate-400 hover:text-rose-600 p-1" aria-label="Delete"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
           </div>`;
-        r.querySelector('input').addEventListener('change', () => { n.done = !n.done; saveState(); renderAll(); });
+        r.querySelector('.note-chk').addEventListener('change', () => { n.done = !n.done; saveState(); renderAll(); });
+        r.querySelector('.view-note').addEventListener('click', () => openNoteViewModal(n.id));
         r.querySelector('.del-note').addEventListener('click', () => { state.notes = state.notes.filter(x => x.id !== n.id); saveState(); renderAll(); });
         nList.appendChild(r);
       });
@@ -2862,8 +3097,8 @@
       if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
 
-    const ALL_PAGES = ['home','ledger','notes','partner','settings','stock','vacation','rates','backup','services'];
-    const SUBPAGE_PARENT = { stock: 'home', services: 'home', vacation: 'ledger', rates: 'settings', backup: 'settings' };
+    const ALL_PAGES = ['home','ledger','notes','partner','settings','stock','vacation','rates','backup','services','manual'];
+    const SUBPAGE_PARENT = { stock: 'home', services: 'home', vacation: 'ledger', rates: 'settings', backup: 'settings', manual: 'settings' };
 
     function switchTab(t) {
       currentTab = t;
@@ -2883,6 +3118,7 @@
       if (t === 'partner') composePartnerMessage();
       if (t === 'stock') renderStockReorder();
       if (t === 'services') renderServicesPage();
+      if (t === 'manual') renderManualPage();
       if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
 
@@ -2912,6 +3148,8 @@
     document.getElementById('openRatesPageBtn').addEventListener('click', () => switchTab('rates'));
     document.getElementById('openVacationPageBtn').addEventListener('click', () => switchTab('vacation'));
     document.getElementById('openBackupPageBtn').addEventListener('click', () => switchTab('backup'));
+    const openManualBtn = document.getElementById('openManualPageBtn');
+    if (openManualBtn) openManualBtn.addEventListener('click', () => switchTab('manual'));
     document.querySelectorAll('.subpage-back-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.backTo || 'home')));
     document.getElementById('goBillShortcut').addEventListener('click', () => { switchTab('ledger'); setLedgerSubTab('bill'); });
     document.getElementById('goNotesShortcut').addEventListener('click', () => switchTab('notes'));
@@ -3299,28 +3537,28 @@
         g1: 'रोज़ाना और परिवार', g2: 'हिसाब और बिल', g3: 'सेटिंग्स, बैकअप और गाइड',
         today: 'आज का दूध और वॉइस कमांड', checkin: 'चेक-इन रिमाइंडर टेस्ट', notes: 'बच्चों और घर के नोट्स', partner: 'पार्टनर को त्वरित मैसेज',
         calendar: 'मासिक कैलेंडर और एक्स्ट्रा', vacation: 'वेकेशन ऑटो-पॉज़ (छुट्टी)', bill: 'मासिक बिल और WhatsApp',
-        baseline: 'दूध बेसलाइन और AM/PM स्प्लिट', rates: 'मिड-मंथ रेट बदलाव', backup: 'JSON बैकअप और रीस्टोर', guide: '4-स्टेप ऑनबोर्डिंग गाइड'
+        baseline: 'दूध बेसलाइन और AM/PM स्प्लिट', rates: 'मिड-मंथ रेट बदलाव', backup: 'JSON बैकअप और रीस्टोर', guide: '7-स्टेप ऑनबोर्डिंग गाइड'
       },
       en: {
         sub: 'Quick Feature Menu',
         g1: 'Daily & Family', g2: 'Calendar & Billing', g3: 'Setup, Backup & Guide',
         today: 'Today & Voice Command', checkin: 'Test Check-In Reminder', notes: 'Kids Essentials & Notes', partner: 'Quick Partner Message',
         calendar: 'Monthly Calendar & Add-ons', vacation: 'Vacation Auto-Pause', bill: 'Monthly Bill & WhatsApp',
-        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'JSON Backup & Restore', guide: '4-Step Onboarding Guide'
+        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'JSON Backup & Restore', guide: '7-Step Onboarding Guide'
       },
       hinglish: {
         sub: 'Quick Feature Menu',
         g1: 'Daily & Family', g2: 'Calendar & Billing', g3: 'Setup, Backup & Guide',
         today: 'Aaj ka Doodh & Voice', checkin: 'Check-In Reminder Test', notes: 'Kids & Home Notes', partner: 'Partner Quick Message',
         calendar: 'Monthly Calendar & Add-ons', vacation: 'Vacation Auto-Pause', bill: 'Monthly Bill & WhatsApp',
-        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'JSON Backup & Restore', guide: '4-Step Onboarding Guide'
+        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'JSON Backup & Restore', guide: '7-Step Onboarding Guide'
       },
       te: {
         sub: 'త్వరిత ఫీచర్ మెనూ',
         g1: 'రోజువారీ & కుటుంబం', g2: 'క్యాలెండర్ & బిల్లు', g3: 'సెట్టింగ్స్, బ్యాకప్ & గైడ్',
         today: 'ఈరోజు పాలు & వాయిస్', checkin: 'చెక్-ఇన్ రిమైండర్ టెస్ట్', notes: 'పిల్లలు & ఇంటి నోట్స్', partner: 'పార్ట్నర్ త్వరిత మెసేజ్',
         calendar: 'నెలవారీ క్యాలెండర్', vacation: 'వెకేషన్ ఆటో-పాజ్', bill: 'నెలవారీ బిల్లు & WhatsApp',
-        baseline: 'పాల డిఫాల్ట్ & AM/PM', rates: 'మిడ్-మంత్ ధర మార్పు', backup: 'JSON బ్యాకప్ & రీస్టోర్', guide: '4-స్టెప్ గైడ్'
+        baseline: 'పాల డిఫాల్ట్ & AM/PM', rates: 'మిడ్-మంత్ ధర మార్పు', backup: 'JSON బ్యాకప్ & రీస్టోర్', guide: '7-స్టెప్ గైడ్'
       }
     };
 
@@ -3399,6 +3637,7 @@
         else if (act === 'baseline') { switchTab('settings'); scrollToElement('setBaselineTitle'); }
         else if (act === 'rates') { switchTab('rates'); }
         else if (act === 'backup') { switchTab('backup'); }
+        else if (act === 'manual') { switchTab('manual'); }
         else if (act === 'guide') { openOnboarding(0); }
       });
     });
@@ -3937,6 +4176,781 @@
         });
       }
     } catch (e) {}
+  
+    // =========================================================================
+    // FULL IN-APP MANUAL (STEP-BY-STEP) — 4 Languages (hi, en, hinglish, te)
+    // =========================================================================
+    const MANUAL_UI = {
+      hi: {
+        linkTitle: 'ऐप मैनुअल (Step-by-Step)',
+        linkSub: 'हर पेज और फ़ीचर को उपयोग करने का आसान तरीका',
+        title: 'ऐप मैनुअल (Step-by-Step)',
+        sub: 'हर पेज और फ़ीचर का सरल गाइड',
+        searchPh: 'फ़ीचर खोजें... (जैसे Maid, Bill, Voice, Backup)',
+        expandAll: 'सभी खोलें',
+        collapseAll: 'सभी बंद करें',
+        tipLbl: 'टिप:',
+        empty: 'कोई मैच नहीं मिला। दूसरा शब्द खोजें।',
+        cats: { all: 'सभी', daily: 'डेली', money: 'बिल & स्टाफ', setup: 'सेटिंग्स' },
+        drawerLbl: 'ऐप मैनुअल (Step-by-Step)'
+      },
+      en: {
+        linkTitle: 'App Manual (Step-by-Step)',
+        linkSub: 'Simple guide for every page and feature',
+        title: 'App Manual (Step-by-Step)',
+        sub: 'How to use every page and feature',
+        searchPh: 'Search features... (e.g. Maid, Bill, Voice, Backup)',
+        expandAll: 'Expand All',
+        collapseAll: 'Collapse All',
+        tipLbl: 'Tip:',
+        empty: 'No matching sections found. Try another keyword.',
+        cats: { all: 'All', daily: 'Daily', money: 'Bills & Staff', setup: 'Setup' },
+        drawerLbl: 'App Manual (Step-by-Step)'
+      },
+      hinglish: {
+        linkTitle: 'App Manual (Step-by-Step)',
+        linkSub: 'Har page aur feature ko use karne ka aasaan tarika',
+        title: 'App Manual (Step-by-Step)',
+        sub: 'Har page aur feature ka simple guide',
+        searchPh: 'Feature khojein... (e.g. Maid, Bill, Voice, Backup)',
+        expandAll: 'Sab Kholein',
+        collapseAll: 'Sab Band Karein',
+        tipLbl: 'Tip:',
+        empty: 'Koi match nahi mila. Doosra shabd search karein.',
+        cats: { all: 'All', daily: 'Daily', money: 'Bills & Staff', setup: 'Setup' },
+        drawerLbl: 'App Manual (Step-by-Step)'
+      },
+      te: {
+        linkTitle: 'యాప్ మాన్యువల్ (Step-by-Step)',
+        linkSub: 'ప్రతి పేజీ మరియు ఫీచర్ వాడే సులభమైన గైడ్',
+        title: 'యాప్ మాన్యువల్ (Step-by-Step)',
+        sub: 'ప్రతి పేజీ మరియు ఫీచర్ ఎలా వాడాలి',
+        searchPh: 'ఫీచర్ వెతకండి... (ఉదా. Maid, Bill, Voice)',
+        expandAll: 'అన్నీ తెరవండి',
+        collapseAll: 'అన్నీ మూయండి',
+        tipLbl: 'టిప్:',
+        empty: 'ఫలితాలు దొరకలేదు. వేరే పదంతో వెతకండి.',
+        cats: { all: 'అన్నీ', daily: 'రోజువారీ', money: 'బిల్లు & స్టాఫ్', setup: 'సెట్టింగ్స్' },
+        drawerLbl: 'యాప్ మాన్యువల్'
+      }
+    };
+
+    const MANUAL_SECTIONS = {
+      hi: [
+        {
+          id: 'today', cat: 'daily', icon: 'home', color: 'text-teal-600',
+          title: '1. Today (होम) और रोज़ का दूध चेक-इन',
+          summary: 'यहाँ रोज़ की तय मात्रा अपने-आप भर जाती है (Auto-Fill), ताकि रोज़ टाइप न करना पड़े।',
+          steps: [
+            'Today टैब खोलें — आज का दूध (जैसे 2 kg) और कीमत ऊपर कार्ड में दिखती है।',
+            'अगर आज वही दूध आया है, तो "Same" बटन दबाएँ।',
+            'अगर मात्रा बदली हो, दही/पनीर/घी लिया हो, या AM/PM शिफ्ट और क्वालिटी टैग (OK/Sour/Short) डालना हो, तो "Change" दबाकर सेव करें।',
+            'अगर आज दूध नहीं आया, तो "Skip" दबा दें — उस दिन का ₹0 जुड़ेगा।'
+          ],
+          tip: 'नीचे 2×2 शॉर्टकट से Dairy Stock, Monthly Bill, Notes और Partner सीधे खुलते हैं।'
+        },
+        {
+          id: 'voice', cat: 'daily', icon: 'mic', color: 'text-amber-600',
+          title: '2. Voice और Smart कमांड',
+          summary: 'बोलकर या लिखकर दूध, नोट्स और स्टाफ अपडेट तुरंत दर्ज करें।',
+          steps: [
+            'Today के ऊपर वाले Voice बॉक्स में माइक दबाएँ या लिखें — जैसे "2.5 kg milk today", "dahi 40", "maid absent", "car wash done", या "diapers khatam"।',
+            'Quick chip बटन पर एक टैप करके भी आम कमांड चला सकते हैं।',
+            'Enter / Send दबाते ही ऐप सही पेज (दूध, नोट्स या स्टाफ) अपने-आप अपडेट कर देता है।'
+          ],
+          tip: 'iPhone (iOS) होम-स्क्रीन ऐप में लाइव माइक कई बार Safari रोकता है — ऐसे में बॉक्स में फोकस आने पर कीबोर्ड वाला 🎙️ माइक दबाएँ।'
+        },
+        {
+          id: 'ledger', cat: 'money', icon: 'calendar-days', color: 'text-indigo-600',
+          title: '3. Ledger (कैलेंडर और मंथली बिल)',
+          summary: 'पूरे महीने का दूध हिसाब, दिन-वार एंट्री और कुल बिल एक जगह देखें।',
+          steps: [
+            'नीचे "Ledger" टैब खोलें और ऊपर "Calendar" या "Bill" चुनें।',
+            'किसी भी तारीख पर टैप करके उस दिन की मात्रा, एक्स्ट्रा आइटम या क्वालिटी टैग बदलें।',
+            'Search बॉक्स या माइक से किसी खास तारीख/नोट को तुरंत ढूँढें।',
+            'Bill व्यू में पिछले महीने का बकाया (Carry-Forward) और दूधवाले को WhatsApp बिल भेजने का बटन मिलता है।'
+          ],
+          tip: 'रंग देखकर ही पता चल जाता है कि किस दिन दूध आया, बदला, या छुट्टी (Pause) थी।'
+        },
+        {
+          id: 'services', cat: 'money', icon: 'users', color: 'text-emerald-600',
+          title: '4. Services & Staff (मेड, कुक, कार वॉश, अख़बार आदि)',
+          summary: 'घर आने वाले हर स्टाफ का नाम, नंबर, चार्ज, हाज़िरी और पेमेंट ट्रैक करें।',
+          steps: [
+            '☰ मेन्यू या Home से "Services & Staff" पेज खोलें।',
+            '"Add Staff" से Role (Maid, Cook, Car Wash, Newspaper, Driver), व्यक्ति का नाम, फोन नंबर, मंथली/पर-विज़िट चार्ज, आने का समय और Pay Day जोड़ें।',
+            'रोज़ की हाज़िरी के लिए कार्ड पर Present / Absent टैप करें — एक्स्ट्रा छुट्टी पर कटौती अपने-आप जुड़ती है।',
+            'कार्ड से सीधे Call, WhatsApp, Edit (नाम/नंबर/प्राइस बदलने के लिए), Custom Advance (+₹200/+₹500/+₹1000) और Paid ✓ / Mark Paid टॉगल करें।'
+          ],
+          tip: 'नीचे "Milk + Services" का कम्बाइंड मंथली ग्रैंड टोटल दिखता है।'
+        },
+        {
+          id: 'stock', cat: 'daily', icon: 'package', color: 'text-cyan-600',
+          title: '5. Dairy Stock & Auto-Reorder',
+          summary: 'घर में बचे दूध, दही, पनीर, घी के दिन-वार स्टॉक पर नज़र रखें।',
+          steps: [
+            'Home के "Low Stock" कार्ड या ☰ मेन्यू से "Dairy Stock" खोलें।',
+            'हर आइटम के सामने − / + से मौजूदा स्टॉक अपडेट करें — ऐप अपने-आप "कितने दिन बचा" दिखाता है।',
+            'स्टॉक कम होने पर "WhatsApp Vendor" या "SMS Vendor" से रेडीमेड ऑर्डर मैसेज भेजें।'
+          ],
+          tip: 'Low-Stock चेतावनी से पहले से ही ऑर्डर तैयार हो जाता है।'
+        },
+        {
+          id: 'vacation', cat: 'money', icon: 'plane', color: 'text-rose-500',
+          title: '6. Vacation Auto-Pause',
+          summary: 'बाहर घूमने जाएँ तो तारीख तय करें — उन दिनों दूध का बिल नहीं जुड़ेगा।',
+          steps: [
+            'Settings या ☰ मेन्यू से "Vacation Auto-Pause" खोलें।',
+            'शुरू और खत्म होने की तारीख चुनकर Pause सेव करें।',
+            'लौटने पर या ज़रूरत न होने पर Pause हटाएँ — बाकी दिन अपने-आप चलते रहेंगे।'
+          ],
+          tip: 'छुट्टी वाले दिन कैलेंडर में अलग से साफ़ दिखाई देते हैं।'
+        },
+        {
+          id: 'rates', cat: 'money', icon: 'trending-up', color: 'text-amber-600',
+          title: '7. Mid-Month Rate Revision',
+          summary: 'महीने के बीच में दूध का भाव बदले तो पुराने दिनों का हिसाब खराब किए बिना नया रेट लगाएँ।',
+          steps: [
+            'Settings या ☰ मेन्यू से "Mid-Month Rate Revision" खोलें।',
+            'नया रेट (₹/kg या ₹/L) और "Effective Date" डालकर Add करें।',
+            'उस तारीख से आगे का बिल नए रेट से और पहले का बिल पुराने रेट से जुड़ेगा।'
+          ],
+          tip: 'दोनों रेट का पूरा इतिहास लिस्ट में सुरक्षित रहता है।'
+        },
+        {
+          id: 'notes', cat: 'daily', icon: 'sticky-note', color: 'text-yellow-600',
+          title: '8. Kids & Home Notes',
+          summary: 'डायपर, दूध पाउडर, राशन या ज़रूरी घरेलू सामान की तुरंत लिस्ट बनाएँ।',
+          steps: [
+            'नीचे "Notes" टैब खोलें।',
+            'ऊपर टाइप करके या बोलकर नया आइटम जोड़ें (जैसे "Diapers M size")।',
+            'सामान आ जाने पर टिक करके Done मार्क करें, या Search/Mic से पुराना नोट ढूँढें।'
+          ],
+          tip: 'पेंडिंग नोट्स आप सीधे Partner मैसेज में भी शामिल कर सकते हैं।'
+        },
+        {
+          id: 'partner', cat: 'daily', icon: 'send', color: 'text-blue-600',
+          title: '9. Partner Quick Message',
+          summary: 'घर के पेंडिंग सामान और आज की अपडेट एक टैप में पार्टनर को भेजें।',
+          steps: [
+            'नीचे "Partner" टैब खोलें।',
+            'पेंडिंग नोट्स शामिल करने का ऑप्शन चुनें और मैसेज प्रीव्यू देखें।',
+            '"Copy" या WhatsApp बटन दबाकर कन्फर्म करके भेजें।'
+          ],
+          tip: 'पार्टनर का नंबर Settings में एक बार सेव कर दें।'
+        },
+        {
+          id: 'backup', cat: 'setup', icon: 'hard-drive-download', color: 'text-teal-600',
+          title: '10. Backup, Restore & डेटा प्राइवेसी',
+          summary: 'आपका पूरा डेटा आपके ही फोन में सुरक्षित (Local & Offline-First) रहता है।',
+          steps: [
+            'Settings → "Backup, Restore & Reset Data" खोलें।',
+            '"Export JSON" दबाकर अपनी बैकअप फ़ाइल सुरक्षित सेव करें।',
+            'फोन बदलने या डेटा वापस लाने पर "Import JSON" से वही फ़ाइल चुनें।'
+          ],
+          tip: 'ऐप का डेटा सर्वर पर नहीं जाता — हर फोन का हिसाब पूरी तरह अलग और प्राइवेट रहता है।'
+        },
+        {
+          id: 'settings', cat: 'setup', icon: 'settings', color: 'text-slate-600',
+          title: '11. Settings, भाषा, थीम और फोन इंस्टॉल',
+          summary: 'भाषा, डार्क थीम, डिफ़ॉल्ट दूध मात्रा और मोबाइल होम-स्क्रीन शॉर्टकट सेट करें।',
+          steps: [
+            'ऊपर हेडर या Settings से भाषा बदलें: हिंदी, English, Hinglish, తెలుగు।',
+            'Moon/Sun बटन या Settings से Light (नॉर्मल) और Dark थीम बदलें।',
+            'Baseline मात्रा, यूनिट (kg/L), रेट, Quiet Hours, और Vendor/Partner नंबर सेव करें।',
+            'Android Chrome में "Add to Home Screen / Install" और iPhone Safari में Share → "Add to Home Screen" दबाकर ऐप की तरह चलाएँ।'
+          ],
+          tip: '7-Step Onboarding Guide को Settings या हेडर के "?" बटन से कभी भी दोबारा खोल सकते हैं।'
+        }
+      ],
+      en: [
+        {
+          id: 'today', cat: 'daily', icon: 'home', color: 'text-teal-600',
+          title: '1. Today (Home) & Daily Milk Check-In',
+          summary: 'Your regular milk quantity auto-fills every day so you only tap to confirm or adjust.',
+          steps: [
+            'Open the Today tab — today’s quantity (e.g. 2 kg) and cost appear at the top.',
+            'Tap "Same" if delivery matched your regular baseline.',
+            'Tap "Change" to adjust quantity, pick AM/PM split, add extras (Curd, Paneer, Ghee, Butter), or mark quality (OK/Sour/Short).',
+            'Tap "Skip" if no milk arrived today (billed as ₹0).'
+          ],
+          tip: 'Use the 2×2 shortcut grid below to jump straight to Dairy Stock, Monthly Bill, Notes, or Partner.'
+        },
+        {
+          id: 'voice', cat: 'daily', icon: 'mic', color: 'text-amber-600',
+          title: '2. Voice & Smart Commands',
+          summary: 'Log milk, add-ons, notes, or staff attendance quickly by speaking or typing.',
+          steps: [
+            'Use the Voice bar at the top of Today — e.g. "2.5 kg milk today", "dahi 40", "maid absent", "car wash done", or "diapers over".',
+            'You can also tap the quick-command chips directly.',
+            'Submit to update the right section automatically.'
+          ],
+          tip: 'On iPhone (iOS) home-screen PWAs, Safari may restrict live mic — tap the native keyboard 🎙️ mic after the input focuses.'
+        },
+        {
+          id: 'ledger', cat: 'money', icon: 'calendar-days', color: 'text-indigo-600',
+          title: '3. Ledger (Calendar & Monthly Bill)',
+          summary: 'See the entire month at a glance, edit any day, and share the final bill.',
+          steps: [
+            'Open the "Ledger" tab and switch between "Calendar" and "Bill".',
+            'Tap any date to edit its quantity, extras, or quality tag.',
+            'Use the Search box or mic icon to find any entry quickly.',
+            'In Bill view, review carry-forward balance and tap WhatsApp to share the bill with your vendor.'
+          ],
+          tip: 'Color-coded days let you instantly spot regular, edited, and paused deliveries.'
+        },
+        {
+          id: 'services', cat: 'money', icon: 'users', color: 'text-emerald-600',
+          title: '4. Services & Staff Directory',
+          summary: 'Track household staff (Maid, Cook, Car Wash, Newspaper, Driver), contacts, attendance, and payouts.',
+          steps: [
+            'Open "Services & Staff" from the ☰ menu or Home shortcut.',
+            'Use "Add Staff" to save Role, Person Name, Phone Number, Monthly/Per-Visit charge, Arrival Timing, and Pay Day.',
+            'Tap Present / Absent on any card for automatic leave deductions.',
+            'Use direct Call, WhatsApp, Edit (update any detail anytime), Custom Advance (+₹200/+₹500/+₹1000), and Paid ✓ / Mark Paid.'
+          ],
+          tip: 'The bottom total combines Milk + Services for your full monthly household bill.'
+        },
+        {
+          id: 'stock', cat: 'daily', icon: 'package', color: 'text-cyan-600',
+          title: '5. Dairy Stock & Auto-Reorder',
+          summary: 'Track remaining days of milk, curd, paneer, and ghee and reorder before running out.',
+          steps: [
+            'Open "Dairy Stock" from Home or the ☰ menu.',
+            'Adjust current stock with − / + — the app calculates days left automatically.',
+            'Tap "WhatsApp Vendor" or "SMS Vendor" to send a pre-drafted reorder message.'
+          ],
+          tip: 'Low-stock alerts flag items early based on your usage threshold.'
+        },
+        {
+          id: 'vacation', cat: 'money', icon: 'plane', color: 'text-rose-500',
+          title: '6. Vacation Auto-Pause',
+          summary: 'Pause milk billing automatically across a date range while you are away.',
+          steps: [
+            'Open "Vacation Auto-Pause" from Settings or the ☰ menu.',
+            'Select start and end dates and save.',
+            'Remove the pause anytime to resume billing immediately.'
+          ],
+          tip: 'Paused dates appear clearly marked in your Ledger calendar.'
+        },
+        {
+          id: 'rates', cat: 'money', icon: 'trending-up', color: 'text-amber-600',
+          title: '7. Mid-Month Rate Revision',
+          summary: 'Update milk prices mid-month without affecting earlier days.',
+          steps: [
+            'Open "Mid-Month Rate Revision" from Settings or the ☰ menu.',
+            'Enter the new rate and the Effective Date.',
+            'Earlier days keep the old rate; days from the effective date onward use the new rate.'
+          ],
+          tip: 'All rate changes stay saved in your rate history list.'
+        },
+        {
+          id: 'notes', cat: 'daily', icon: 'sticky-note', color: 'text-yellow-600',
+          title: '8. Kids & Home Notes',
+          summary: 'Keep a quick list of diapers, formula, groceries, and household essentials.',
+          steps: [
+            'Open the "Notes" tab from the bottom bar.',
+            'Type or speak a new item to add it to the list.',
+            'Check items off once bought, or use Search/Mic to filter saved notes.'
+          ],
+          tip: 'Pending items can be automatically included in Partner messages.'
+        },
+        {
+          id: 'partner', cat: 'daily', icon: 'send', color: 'text-blue-600',
+          title: '9. Partner Quick Message',
+          summary: 'Send a clean, ready-to-share summary of pending home items in one tap.',
+          steps: [
+            'Open the "Partner" tab.',
+            'Toggle whether to include pending notes and review the preview.',
+            'Tap Copy or WhatsApp to send.'
+          ],
+          tip: 'Save your partner’s phone number once in Settings for one-tap WhatsApp opening.'
+        },
+        {
+          id: 'backup', cat: 'setup', icon: 'hard-drive-download', color: 'text-teal-600',
+          title: '10. Backup, Restore & Privacy',
+          summary: 'All data stays offline-first inside your own phone’s browser storage.',
+          steps: [
+            'Go to Settings → "Backup, Restore & Reset Data".',
+            'Tap "Export JSON" regularly to download a safe backup file.',
+            'Use "Import JSON" anytime to restore data on a new device.'
+          ],
+          tip: 'Nothing is uploaded to a central server — each user’s phone has completely private, separate data.'
+        },
+        {
+          id: 'settings', cat: 'setup', icon: 'settings', color: 'text-slate-600',
+          title: '11. Settings, Language, Theme & Install',
+          summary: 'Customize language, Light/Dark mode, default milk settings, and home-screen install.',
+          steps: [
+            'Switch between Hindi, English, Hinglish, and Telugu from the header badge or Settings.',
+            'Toggle Normal (Light) or Dark theme with the header Moon/Sun icon or Settings.',
+            'Update baseline quantity, unit, rate, Quiet Hours, and Vendor/Partner phone numbers, then save.',
+            'Install as an app via Chrome "Install / Add to Home Screen" (Android) or Safari Share → "Add to Home Screen" (iPhone).'
+          ],
+          tip: 'Re-open the 7-Step Onboarding Guide anytime from Settings or the "?" icon in the header.'
+        }
+      ],
+      hinglish: [
+        {
+          id: 'today', cat: 'daily', icon: 'home', color: 'text-teal-600',
+          title: '1. Today (Home) aur Daily Milk Check-In',
+          summary: 'Roz ki fixed milk quantity auto-fill hoti hai — sirf ek tap se confirm ya change karein.',
+          steps: [
+            'Today tab kholein — aaj ka doodh (e.g. 2 kg) aur price upar card mein dikhta hai.',
+            'Agar same doodh aaya hai to "Same" dabaiye.',
+            'Quantity change, AM/PM split, extras (Dahi, Paneer, Ghee, Butter), ya quality tag (OK/Sour/Short) ke liye "Change" dabaiye.',
+            'Agar doodh nahi aaya to "Skip" dabaiye (₹0 bill).'
+          ],
+          tip: 'Neeche 2×2 shortcuts se Dairy Stock, Monthly Bill, Notes aur Partner turant khulte hain.'
+        },
+        {
+          id: 'voice', cat: 'daily', icon: 'mic', color: 'text-amber-600',
+          title: '2. Voice aur Smart Commands',
+          summary: 'Bolkar ya likhkar doodh, notes aur staff attendance turant update karein.',
+          steps: [
+            'Today ke upar Voice bar mein mic dabaiye ya likhein — e.g. "2.5 kg milk today", "dahi 40", "maid absent", "car wash done", "diapers khatam".',
+            'Quick chip buttons pe tap karke bhi fast entry kar sakte hain.',
+            'Submit karte hi sahi page apne-aap update ho jata hai.'
+          ],
+          tip: 'iPhone (iOS) PWA mein agar live mic na chale, to box focus hone ke baad keyboard wala 🎙️ mic use karein.'
+        },
+        {
+          id: 'ledger', cat: 'money', icon: 'calendar-days', color: 'text-indigo-600',
+          title: '3. Ledger (Calendar aur Monthly Bill)',
+          summary: 'Poore mahine ka hisaab, date-wise edit aur WhatsApp bill ek jagah.',
+          steps: [
+            'Neeche "Ledger" tab kholein aur "Calendar" ya "Bill" chunein.',
+            'Kisi bhi date pe tap karke us din ka doodh, extras ya quality tag edit karein.',
+            'Search box ya mic icon se koi bhi entry turant khojein.',
+            'Bill view mein carry-forward balance aur vendor WhatsApp share button milta hai.'
+          ],
+          tip: 'Color-coded dates se regular, edited aur paused din ek nazar mein dikhte hain.'
+        },
+        {
+          id: 'services', cat: 'money', icon: 'users', color: 'text-emerald-600',
+          title: '4. Services & Staff Directory',
+          summary: 'Maid, Cook, Car Wash, Newspaper, Driver — sabka naam, number, charge aur payment track karein.',
+          steps: [
+            '☰ menu ya Home shortcut se "Services & Staff" kholein.',
+            '"Add Staff" se Role, Person Name, Phone Number, Monthly/Per-Visit charge, Timing aur Pay Day save karein.',
+            'Card pe Present / Absent tap karein — extra leave deduction auto calculate hoti hai.',
+            'Direct Call, WhatsApp, Edit (baad mein koi bhi detail update karein), Custom Advance (+₹200/+₹500/+₹1000) aur Paid ✓ toggle use karein.'
+          ],
+          tip: 'Neeche "Milk + Services" ka combined monthly grand total automatically dikhta hai.'
+        },
+        {
+          id: 'stock', cat: 'daily', icon: 'package', color: 'text-cyan-600',
+          title: '5. Dairy Stock & Auto-Reorder',
+          summary: 'Doodh, dahi, paneer, ghee ke bache din track karein aur time pe reorder bhejein.',
+          steps: [
+            'Home ya ☰ menu se "Dairy Stock" kholein.',
+            '− / + buttons se stock update karein — days left apne-aap update hota hai.',
+            'Kam stock hone par "WhatsApp Vendor" ya "SMS Vendor" se ready order bhejein.'
+          ],
+          tip: 'Low-stock threshold ke hisaab se app pehle hi alert kar deta hai.'
+        },
+        {
+          id: 'vacation', cat: 'money', icon: 'plane', color: 'text-rose-500',
+          title: '6. Vacation Auto-Pause',
+          summary: 'Ghoomne jayein to date range set karein — un dino ka bill pause rahega.',
+          steps: [
+            'Settings ya ☰ menu se "Vacation Auto-Pause" kholein.',
+            'Start aur End date chunkar save karein.',
+            'Wapas aane par pause hata dein.'
+          ],
+          tip: 'Paused dates Calendar mein alag se highlighted dikhti hain.'
+        },
+        {
+          id: 'rates', cat: 'money', icon: 'trending-up', color: 'text-amber-600',
+          title: '7. Mid-Month Rate Revision',
+          summary: 'Mahine ke beech mein rate change ho to purane din ka bill bina badle naya rate lagayein.',
+          steps: [
+            'Settings ya ☰ menu se "Mid-Month Rate Revision" kholein.',
+            'Naya rate aur Effective Date daalkar save karein.',
+            'Us date se aage naya rate aur usse pehle purana rate lagega.'
+          ],
+          tip: 'Saari rate history list mein saved rehti hai.'
+        },
+        {
+          id: 'notes', cat: 'daily', icon: 'sticky-note', color: 'text-yellow-600',
+          title: '8. Kids & Home Notes',
+          summary: 'Diapers, formula, grocery aur ghar ke zaroori samaan ki quick list.',
+          steps: [
+            'Neeche "Notes" tab kholein.',
+            'Type ya voice se naya item add karein.',
+            'Kharidne ke baad tick karke Done mark karein, ya Search/Mic se khojein.'
+          ],
+          tip: 'Pending notes seedhe Partner message mein include ho sakte hain.'
+        },
+        {
+          id: 'partner', cat: 'daily', icon: 'send', color: 'text-blue-600',
+          title: '9. Partner Quick Message',
+          summary: 'Pending list aur aaj ka update ek tap mein partner ko bhejein.',
+          steps: [
+            'Neeche "Partner" tab kholein.',
+            'Pending notes toggle check karein aur message preview dekh lein.',
+            'Copy ya WhatsApp dabakar confirm karke bhejein.'
+          ],
+          tip: 'Partner ka number Settings mein ek baar save kar lein.'
+        },
+        {
+          id: 'backup', cat: 'setup', icon: 'hard-drive-download', color: 'text-teal-600',
+          title: '10. Backup, Restore & Privacy',
+          summary: 'Aapka poora data sirf aapke phone mein locally saved rehta hai.',
+          steps: [
+            'Settings → "Backup, Restore & Reset Data" kholein.',
+            '"Export JSON" se backup file phone mein save karein.',
+            'Naye phone mein "Import JSON" se wahi file wapas load karein.'
+          ],
+          tip: 'Koi server upload nahi hota — har user ka data bilkul alag aur private rehta hai.'
+        },
+        {
+          id: 'settings', cat: 'setup', icon: 'settings', color: 'text-slate-600',
+          title: '11. Settings, Language, Theme & Install',
+          summary: 'Language, Light/Dark theme, milk baseline aur mobile app install setup.',
+          steps: [
+            'Header badge ya Settings se Hindi, English, Hinglish ya Telugu chunein.',
+            'Moon/Sun icon ya Settings se Normal (Light) / Dark theme badlein.',
+            'Default qty, unit, rate, Quiet Hours aur Vendor/Partner numbers save karein.',
+            'Android Chrome mein "Install / Add to Home Screen" aur iPhone Safari mein Share → "Add to Home Screen" use karein.'
+          ],
+          tip: '7-Step Onboarding Guide kabhi bhi "?" icon ya Settings se dobara dekh sakte hain.'
+        }
+      ],
+      te: [
+        {
+          id: 'today', cat: 'daily', icon: 'home', color: 'text-teal-600',
+          title: '1. Today (హోమ్) & రోజువారీ పాల చెక్-ఇన్',
+          summary: 'మీ రోజువారీ పాల పరిమాణం ఆటో-ఫిల్ అవుతుంది — ఒక ట్యాప్‌తో నిర్ధారించండి లేదా మార్చండి.',
+          steps: [
+            'Today ట్యాబ్ తెరవండి — ఈ రోజు పాలు మరియు ధర పై కార్డ్‌లో కనిపిస్తాయి.',
+            'అదే పరిమాణం వస్తే "Same" నొక్కండి.',
+            'పరిమాణం, AM/PM షిఫ్ట్, అదనపు ఐటమ్స్ లేదా క్వాలిటీ ట్యాగ్ కోసం "Change" నొక్కండి.',
+            'ఈ రోజు పాలు రాకపోతే "Skip" నొక్కండి (₹0 బిల్).'
+          ],
+          tip: 'కింద 2×2 షార్ట్‌కట్‌ల నుండి Stock, Monthly Bill, Notes, Partner వెంటనే తెరవవచ్చు.'
+        },
+        {
+          id: 'voice', cat: 'daily', icon: 'mic', color: 'text-amber-600',
+          title: '2. Voice & Smart కమాండ్స్',
+          summary: 'మాట్లాడుతూ లేదా టైప్ చేస్తూ పాలు, నోట్స్, స్టాఫ్ అప్‌డేట్ చేయండి.',
+          steps: [
+            'Today పై భాగంలోని Voice బాక్స్‌లో మైక్ నొక్కండి లేదా టైప్ చేయండి.',
+            'Quick chips పై ట్యాప్ చేసి కూడా వెంటనే నమోదు చేయవచ్చు.'
+          ],
+          tip: 'iPhone PWA లో లైవ్ మైక్ పనిచేయకపోతే కీబోర్డ్‌లోని 🎙️ మైక్ వాడండి.'
+        },
+        {
+          id: 'ledger', cat: 'money', icon: 'calendar-days', color: 'text-indigo-600',
+          title: '3. Ledger (క్యాలెండర్ & నెల బిల్)',
+          summary: 'నెల మొత్తం పాల లెక్క, తేదీ వారీ ఎడిట్ మరియు WhatsApp బిల్.',
+          steps: [
+            'Ledger ట్యాబ్‌లో Calendar లేదా Bill ఎంచుకోండి.',
+            'ఏదైనా తేదీపై ట్యాప్ చేసి మార్పులు చేయండి.',
+            'Bill వ్యూలో బకాయి మరియు WhatsApp షేర్ బటన్ ఉంటుంది.'
+          ],
+          tip: 'సెర్చ్ బాక్స్ లేదా మైక్‌తో పాత ఎంట్రీలు త్వరగా వెతకవచ్చు.'
+        },
+        {
+          id: 'services', cat: 'money', icon: 'users', color: 'text-emerald-600',
+          title: '4. Services & Staff (మెయిడ్, కుక్, కార్ వాష్ మొదలైనవి)',
+          summary: 'ఇంటి స్టాఫ్ పేరు, నంబర్, జీతం, హాజరు మరియు పేమెంట్ ట్రాక్ చేయండి.',
+          steps: [
+            '☰ మెనూ లేదా హోమ్ నుండి Services & Staff తెరవండి.',
+            'Add Staff తో రోల్, పేరు, నంబర్, చార్జ్, టైమింగ్, పే డే సేవ్ చేయండి.',
+            'Present / Absent, Call, WhatsApp, Edit, Custom Advance, Paid ✓ ఆప్షన్లను వాడండి.'
+          ],
+          tip: 'కింద Milk + Services కలిపి మొత్తం నెలవారీ ఖర్చు కనిపిస్తుంది.'
+        },
+        {
+          id: 'stock', cat: 'daily', icon: 'package', color: 'text-cyan-600',
+          title: '5. Dairy Stock & Auto-Reorder',
+          summary: 'పాలు, పెరుగు, పనీర్, నెయ్యి ఎన్ని రోజులు సరిపోతాయో తెలుసుకోండి.',
+          steps: [
+            '− / + బటన్లతో స్టాక్ అప్‌డేట్ చేయండి.',
+            'స్టాక్ తక్కువైతే WhatsApp లేదా SMS ద్వారా ఆర్డర్ పంపండి.'
+          ],
+          tip: 'లో-స్టాక్ అలర్ట్ ముందే ఆర్డర్ గుర్తు చేస్తుంది.'
+        },
+        {
+          id: 'vacation', cat: 'money', icon: 'plane', color: 'text-rose-500',
+          title: '6. Vacation Auto-Pause',
+          summary: 'ఊరికి వెళ్ళిన రోజుల్లో బిల్ ఆటోమేటిక్‌గా ఆపండి.',
+          steps: [
+            'ప్రారంభ మరియు ముగింపు తేదీలను ఎంచుకుని సేవ్ చేయండి.'
+          ],
+          tip: 'తిరిగి వచ్చాక ఎప్పుడైనా పాజ్ తీసేయవచ్చు.'
+        },
+        {
+          id: 'rates', cat: 'money', icon: 'trending-up', color: 'text-amber-600',
+          title: '7. Mid-Month Rate Revision',
+          summary: 'నెల మధ్యలో ధర మారితే పాత రోజుల లెక్క చెడకుండా కొత్త రేట్ పెట్టండి.',
+          steps: [
+            'కొత్త రేట్ మరియు Effective Date నమోదు చేయండి.'
+          ],
+          tip: 'పాత రేట్ల చరిత్ర కూడా లిస్ట్‌లో ఉంటుంది.'
+        },
+        {
+          id: 'notes', cat: 'daily', icon: 'sticky-note', color: 'text-yellow-600',
+          title: '8. Kids & Home Notes',
+          summary: 'ఇంటి అవసరాల కోసం క్విక్ లిస్ట్.',
+          steps: [
+            'Notes ట్యాబ్‌లో టైప్ లేదా వాయిస్‌తో ఐటమ్స్ జోడించండి.',
+            'కొన్నాక టిక్ చేసి Done మార్క్ చేయండి.'
+          ],
+          tip: 'పెండింగ్ ఐటమ్స్‌ను పార్ట్‌నర్ మెసేజ్‌లో చేర్చవచ్చు.'
+        },
+        {
+          id: 'partner', cat: 'daily', icon: 'send', color: 'text-blue-600',
+          title: '9. Partner Quick Message',
+          summary: 'పెండింగ్ లిస్ట్‌ను ఒక్క ట్యాప్‌తో పార్ట్‌నర్‌కు పంపండి.',
+          steps: [
+            'ప్రివ్యూ చూసి Copy లేదా WhatsApp నొక్కండి.'
+          ],
+          tip: 'పార్ట్‌నర్ నంబర్‌ను Settings లో ఒక్కసారి సేవ్ చేయండి.'
+        },
+        {
+          id: 'backup', cat: 'setup', icon: 'hard-drive-download', color: 'text-teal-600',
+          title: '10. Backup, Restore & Privacy',
+          summary: 'మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది.',
+          steps: [
+            'Export JSON తో బ్యాకప్ సేవ్ చేసి, అవసరం అయితే Import JSON తో రీస్టోర్ చేయండి.'
+          ],
+          tip: 'డేటా సర్వర్‌కు వెళ్లదు — పూర్తిగా ప్రైవేట్.'
+        },
+        {
+          id: 'settings', cat: 'setup', icon: 'settings', color: 'text-slate-600',
+          title: '11. Settings, భాష, థీమ్ & ఇన్‌స్టాల్',
+          summary: 'భాష, డార్క్ థీమ్, బేస్‌లైన్ సెట్టింగ్స్ మరియు హోమ్-స్క్రీన్ ఇన్‌స్టాల్.',
+          steps: [
+            '4 భాషలు మరియు Light/Dark థీమ్‌ను హెడర్ లేదా Settings నుండి మార్చండి.',
+            'Android Chrome లో Install / iPhone Safari లో Add to Home Screen నొక్కండి.'
+          ],
+          tip: '7-Step గైడ్‌ను "?" బటన్ నుండి ఎప్పుడైనా తెరవవచ్చు.'
+        }
+      ]
+    };
+
+    let manualCategory = 'all';
+    let manualOpenIds = new Set(['today']);
+
+    function renderManualPage() {
+      const lang = MANUAL_UI[state.lang] ? state.lang : 'hi';
+      const ui = MANUAL_UI[lang];
+      const sections = MANUAL_SECTIONS[lang] || MANUAL_SECTIONS.hi;
+
+      const lt = document.getElementById('setManualLinkTitle');
+      const ls = document.getElementById('setManualLinkSub');
+      const dm = document.getElementById('drwManual');
+      if (lt) lt.textContent = ui.linkTitle;
+      if (ls) ls.textContent = ui.linkSub;
+      if (dm) dm.textContent = ui.drawerLbl;
+
+      const titleEl = document.getElementById('manualPageTitle');
+      const subEl = document.getElementById('manualPageSub');
+      const searchEl = document.getElementById('manualSearchInput');
+      const toggleAllBtn = document.getElementById('manualToggleAllBtn');
+      const listEl = document.getElementById('manualList');
+      if (!listEl) return;
+
+      if (titleEl) titleEl.textContent = ui.title;
+      if (subEl) subEl.textContent = ui.sub;
+      if (searchEl) searchEl.placeholder = ui.searchPh;
+
+      document.querySelectorAll('.manual-cat-chip').forEach(btn => {
+        const c = btn.dataset.mcat;
+        btn.textContent = ui.cats[c] || c;
+        btn.className = c === manualCategory
+          ? 'manual-cat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-600 text-white'
+          : 'manual-cat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600';
+      });
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const filtered = sections.filter(sec => {
+        if (manualCategory !== 'all' && sec.cat !== manualCategory) return false;
+        if (!q) return true;
+        const hay = [sec.title, sec.summary, sec.tip, ...(sec.steps || [])].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      const allOpen = filtered.length > 0 && filtered.every(s => manualOpenIds.has(s.id));
+      if (toggleAllBtn) toggleAllBtn.textContent = allOpen ? ui.collapseAll : ui.expandAll;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">${ui.empty}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(sec => {
+        const isOpen = Boolean(q) || manualOpenIds.has(sec.id);
+        const stepsHtml = (sec.steps || []).map((st, idx) => `
+          <li class="flex items-start gap-2 text-xs text-slate-700 leading-relaxed">
+            <span class="w-4 h-4 rounded-full bg-teal-50 text-teal-700 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <span>${st}</span>
+          </li>`).join('');
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button type="button" data-manual-toggle="${sec.id}" class="w-full px-3.5 py-3 flex items-center gap-2.5 text-left hover:bg-slate-50 transition">
+              <i data-lucide="${sec.icon}" class="w-4 h-4 ${sec.color} shrink-0"></i>
+              <span class="min-w-0 flex-1">
+                <span class="block text-xs font-bold text-slate-900 leading-snug">${sec.title}</span>
+                <span class="block text-[11px] text-slate-500 leading-snug mt-0.5">${sec.summary}</span>
+              </span>
+              <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </button>
+            ${isOpen ? `
+              <div class="px-3.5 pb-3.5 pt-1 border-t border-slate-100 space-y-2.5">
+                <ol class="space-y-1.5">${stepsHtml}</ol>
+                ${sec.tip ? `<div class="bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2 text-[11px] text-amber-900 leading-snug"><strong>${ui.tipLbl}</strong> ${sec.tip}</div>` : ''}
+              </div>` : ''}
+          </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('[data-manual-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.manualToggle;
+          if (manualOpenIds.has(id)) manualOpenIds.delete(id);
+          else manualOpenIds.add(id);
+          renderManualPage();
+        });
+      });
+
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+      else if (window.lucide) lucide.createIcons();
+    }
+
+    (function initManualBindings() {
+      const searchEl = document.getElementById('manualSearchInput');
+      if (searchEl) searchEl.addEventListener('input', () => renderManualPage());
+      document.querySelectorAll('.manual-cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          manualCategory = btn.dataset.mcat || 'all';
+          renderManualPage();
+        });
+      });
+      const toggleAllBtn = document.getElementById('manualToggleAllBtn');
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          const lang = MANUAL_UI[state.lang] ? state.lang : 'hi';
+          const sections = MANUAL_SECTIONS[lang] || MANUAL_SECTIONS.hi;
+          const visible = sections.filter(s => manualCategory === 'all' || s.cat === manualCategory);
+          const allOpen = visible.length > 0 && visible.every(s => manualOpenIds.has(s.id));
+          if (allOpen) visible.forEach(s => manualOpenIds.delete(s.id));
+          else visible.forEach(s => manualOpenIds.add(s.id));
+          renderManualPage();
+        });
+      }
+      renderManualPage();
+    })();
+
+  
+    // =========================================================================
+    // FULL NOTE VIEWER / EDITOR POPUP MODAL
+    // =========================================================================
+    let activeViewNoteId = null;
+
+    function openNoteViewModal(id) {
+      const n = state.notes.find(x => String(x.id) === String(id));
+      if (!n) return;
+      activeViewNoteId = n.id;
+
+      const catBadge = document.getElementById('noteViewCatBadge');
+      const statusBadge = document.getElementById('noteViewStatusBadge');
+      const fullText = document.getElementById('noteViewFullText');
+      const doneLbl = document.getElementById('noteViewDoneLbl');
+      const readWrap = document.getElementById('noteViewReadWrap');
+      const editWrap = document.getElementById('noteViewEditWrap');
+
+      if (catBadge) {
+        catBadge.textContent = n.cat || 'General';
+        catBadge.className = n.cat === 'Kids'
+          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0'
+          : (n.cat === 'Grocery'
+            ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0'
+            : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 shrink-0');
+      }
+      if (statusBadge) {
+        statusBadge.textContent = n.done ? 'Done ✓' : 'Pending';
+        statusBadge.className = n.done
+          ? 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0'
+          : 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0';
+      }
+      if (fullText) fullText.textContent = n.text || '';
+      if (doneLbl) doneLbl.textContent = n.done ? 'Undo' : 'Done';
+      if (readWrap) readWrap.classList.remove('hidden');
+      if (editWrap) editWrap.classList.add('hidden');
+
+      document.getElementById('noteViewModal').classList.add('open');
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+      else if (window.lucide) lucide.createIcons();
+    }
+
+    function closeNoteViewModal() {
+      activeViewNoteId = null;
+      const modal = document.getElementById('noteViewModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    (function initNoteViewModal() {
+      const modal = document.getElementById('noteViewModal');
+      if (!modal) return;
+      document.getElementById('noteViewCloseBtn').addEventListener('click', closeNoteViewModal);
+      modal.addEventListener('click', e => { if (e.target.id === 'noteViewModal') closeNoteViewModal(); });
+
+      document.getElementById('noteViewCopyBtn').addEventListener('click', () => {
+        const n = state.notes.find(x => String(x.id) === String(activeViewNoteId));
+        if (!n) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(n.text || '').then(() => showToast('Note copied!')).catch(() => showToast('Copy failed'));
+        } else {
+          showToast('Copy not supported');
+        }
+      });
+
+      document.getElementById('noteViewEditBtn').addEventListener('click', () => {
+        const n = state.notes.find(x => String(x.id) === String(activeViewNoteId));
+        if (!n) return;
+        document.getElementById('noteViewEditInput').value = n.text || '';
+        document.getElementById('noteViewReadWrap').classList.add('hidden');
+        document.getElementById('noteViewEditWrap').classList.remove('hidden');
+        document.getElementById('noteViewEditInput').focus();
+      });
+
+      document.getElementById('noteViewCancelEditBtn').addEventListener('click', () => {
+        document.getElementById('noteViewEditWrap').classList.add('hidden');
+        document.getElementById('noteViewReadWrap').classList.remove('hidden');
+      });
+
+      document.getElementById('noteViewSaveEditBtn').addEventListener('click', () => {
+        const n = state.notes.find(x => String(x.id) === String(activeViewNoteId));
+        const val = document.getElementById('noteViewEditInput').value.trim();
+        if (!n || !val) return;
+        n.text = val;
+        saveState();
+        renderAll();
+        openNoteViewModal(n.id);
+        showToast('Note updated!');
+      });
+
+      document.getElementById('noteViewToggleDoneBtn').addEventListener('click', () => {
+        const n = state.notes.find(x => String(x.id) === String(activeViewNoteId));
+        if (!n) return;
+        n.done = !n.done;
+        saveState();
+        renderAll();
+        openNoteViewModal(n.id);
+      });
+
+      document.getElementById('noteViewDeleteBtn').addEventListener('click', () => {
+        if (activeViewNoteId === null) return;
+        state.notes = state.notes.filter(x => String(x.id) !== String(activeViewNoteId));
+        saveState();
+        renderAll();
+        closeNoteViewModal();
+        showToast('Note deleted');
+      });
+    })();
+
   </script>
 </body>
 </html>
