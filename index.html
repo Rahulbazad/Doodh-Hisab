@@ -136,6 +136,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="openGuideHeaderBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white p-1.5 rounded-xl transition" title="Onboarding Guide" aria-label="Onboarding Guide"><i data-lucide="help-circle" class="w-4 h-4"></i></button>
           <button id="langToggleBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition" title="Switch Language">
             EN
           </button>
@@ -441,6 +442,24 @@
           </div>
         </div>
 
+        <!-- Onboarding Guide Toggle Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 id="setOnboardTitle" class="text-sm font-bold text-slate-900">Onboarding Guide / कैसे यूज़ करें</h2>
+              <p id="setOnboardSub" class="text-[11px] text-slate-500">ऐप खुलने पर स्टेप-बाय-स्टेप गाइड दिखाएं</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="settingShowOnboarding" type="checkbox" class="sr-only peer">
+              <div class="w-10 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-teal-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
+            </label>
+          </div>
+          <button id="openGuideSettingsBtn" class="w-full bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-semibold py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            <span id="openGuideSettingsLbl">गाइड अभी खोलें</span>
+          </button>
+        </div>
+
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
             <i data-lucide="milk" class="w-4 h-4 text-teal-600"></i>
@@ -575,6 +594,36 @@
         <div class="flex gap-2">
           <button id="modalDeleteBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 p-3 rounded-xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           <button id="modalSaveBtn" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold py-3 rounded-xl">सेव करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Onboarding Guide Modal -->
+    <div id="onboardingModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+              <i id="onboardStepIcon" data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p id="onboardKicker" class="text-[11px] font-semibold text-teal-700">स्टेप 1 / 4</p>
+              <h3 id="onboardTitle" class="text-base font-bold text-slate-900">दिनचर्या असिस्टेंट में स्वागत है</h3>
+            </div>
+          </div>
+          <button id="onboardCloseBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div id="onboardBody" class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-xs text-slate-700 leading-relaxed space-y-2"></div>
+
+        <!-- Step Dots -->
+        <div id="onboardDots" class="flex items-center justify-center gap-1.5"></div>
+
+        <!-- Footer Controls -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="onboardPrevBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">पीछे</button>
+          <button id="onboardSkipBtn" class="text-xs font-medium text-slate-400 hover:text-slate-600 px-2 py-2">छोड़ें</button>
+          <button id="onboardNextBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition">आगे बढ़ें</button>
         </div>
       </div>
     </div>
@@ -716,7 +765,52 @@
         toastPayAdded: 'पेमेंट जोड़ा गया',
         toastPayDel: 'पेमेंट हटाया गया',
         toastNoEmpty: 'कोई खाली बीता दिन नहीं है',
-        toastAutoFilled: n => `${n} खाली दिन ऑटो-फिल हुए`
+        toastAutoFilled: n => `${n} खाली दिन ऑटो-फिल हुए`,
+        setOnboardTitle: 'Onboarding Guide / कैसे यूज़ करें',
+        setOnboardSub: 'ऐप खुलने पर स्टेप-बाय-स्टेप गाइड दिखाएं',
+        openGuideNow: 'गाइड अभी खोलें',
+        onboardPrev: 'पीछे',
+        onboardNext: 'आगे बढ़ें',
+        onboardDone: 'शुरू करें!',
+        onboardSkip: 'छोड़ें',
+        onboardSteps: [
+          {
+            icon: 'milk',
+            title: '1. रोज़ का दूध 1-टैप में सेव करें',
+            points: [
+              '<strong>Settings</strong> में एक बार अपना रोज़ का दूध (जैसे 2 kg) और रेट (₹65) सेट कर दें।',
+              '<strong>Today</strong> स्क्रीन पर बस <strong>Same</strong>, <strong>Change</strong> या <strong>छुट्टी (0)</strong> दबाएं।',
+              'ऊपर <strong>चेक-इन</strong> बटन से रिमाइंडर बैनर (Same / Change / Add Note / Snooze) टेस्ट कर सकते हैं।'
+            ]
+          },
+          {
+            icon: 'mic',
+            title: '2. बोलकर या लिखकर कमांड दें',
+            points: [
+              'होम स्क्रीन के ऊपर <strong>Voice / Smart Command</strong> बार में हिंदी, Hinglish या English में बोलें या लिखें।',
+              'उदाहरण: <em>“आज 2.5 किलो दूध आया”</em>, <em>“डायपर खत्म हो गए”</em> या <em>“पार्टनर को मैसेज भेजो”</em>।',
+              'ऐप अपने आप समझकर सही टैब में एंट्री कर देगा।'
+            ]
+          },
+          {
+            icon: 'calendar-days',
+            title: '3. कैलेंडर, ऑटो-फिल और WhatsApp बिल',
+            points: [
+              '<strong>हिसाब (Ledger)</strong> में पूरे महीने का रंगीन कैलेंडर दिखता है — किसी भी तारीख पर टैप करके बदलें।',
+              '<strong>खाली बीते दिन ऑटो-फिल</strong> बटन से छूटे हुए दिन एक क्लिक में भर जाएं।',
+              '<strong>मासिक बिल</strong> में एडवांस पेमेंट जोड़ें और सीधे <strong>WhatsApp</strong> से दूधवाले को हिसाब भेजें।'
+            ]
+          },
+          {
+            icon: 'send',
+            title: '4. बच्चों के नोट्स और पार्टनर मैसेज',
+            points: [
+              '<strong>नोट्स</strong> में खत्म हुए सामान (Kids, Essentials, Grocery) बोलकर या लिखकर जोड़ें।',
+              '<strong>पार्टनर</strong> टैब में रेडीमेड मैसेज चुनें, प्रीव्यू देखें और 1-टैप में WhatsApp या SMS भेजें।',
+              'आप कभी भी <strong>Settings</strong> से इस गाइड का टॉगल ON/OFF कर सकते हैं।'
+            ]
+          }
+        ]
       },
       en: {
         months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -835,7 +929,52 @@
         toastPayAdded: 'Payment added',
         toastPayDel: 'Payment removed',
         toastNoEmpty: 'No empty past days',
-        toastAutoFilled: n => `Auto-filled ${n} past days`
+        toastAutoFilled: n => `Auto-filled ${n} past days`,
+        setOnboardTitle: 'Onboarding Guide',
+        setOnboardSub: 'Show step-by-step walkthrough on app startup',
+        openGuideNow: 'Open Guide Now',
+        onboardPrev: 'Back',
+        onboardNext: 'Next',
+        onboardDone: 'Get Started!',
+        onboardSkip: 'Skip',
+        onboardSteps: [
+          {
+            icon: 'milk',
+            title: '1. Log Daily Milk in One Tap',
+            points: [
+              'Set your daily milk baseline (e.g., 2 kg) and rate (₹65) once inside <strong>Settings</strong>.',
+              'On the <strong>Today</strong> screen, tap <strong>Same</strong>, <strong>Change</strong>, or <strong>Skip (0)</strong>.',
+              'Tap <strong>Check-In</strong> at the top right to test the interactive reminder banner.'
+            ]
+          },
+          {
+            icon: 'mic',
+            title: '2. Speak or Type Smart Commands',
+            points: [
+              'Use the <strong>Voice / Smart Command</strong> bar in English, Hindi, or Hinglish.',
+              'Try: <em>“2.5 kg milk today”</em>, <em>“Kids diapers finished”</em>, or <em>“Message partner”</em>.',
+              'The app automatically routes your command to milk logs, notes, or partner messages.'
+            ]
+          },
+          {
+            icon: 'calendar-days',
+            title: '3. Calendar, Auto-Fill & WhatsApp Bill',
+            points: [
+              'Open <strong>Ledger</strong> to see your color-coded calendar and tap any date to edit.',
+              'Use <strong>Auto-fill empty past days</strong> to fill missed days in one click.',
+              'Track UPI/cash advances under <strong>Bill & Payments</strong> and share directly on <strong>WhatsApp</strong>.'
+            ]
+          },
+          {
+            icon: 'send',
+            title: '4. Kids Notes & Quick Partner Message',
+            points: [
+              'Save low-stock items under <strong>Notes</strong> with Kids, Essentials, or Grocery tags.',
+              'Open <strong>Partner</strong> to preview ready-made messages with pending items and send via WhatsApp/SMS.',
+              'Toggle this onboarding guide ON or OFF anytime inside <strong>Settings</strong>.'
+            ]
+          }
+        ]
       }
     };
 
@@ -870,7 +1009,8 @@
           partnerName: 'Partner',
           partnerPhone: '',
           vendorName: 'Ramesh',
-          vendorPhone: ''
+          vendorPhone: '',
+          showOnboarding: true
         },
         entries: createSampleEntries(defQty),
         payments: [{ id: 'pay1', date: '2026-12-05', month: '2026-12', amount: 1500, note: 'UPI Advance' }],
@@ -890,6 +1030,7 @@
           const parsed = JSON.parse(raw);
           if (parsed && parsed.settings && parsed.entries && parsed.notes) {
             if (!parsed.lang) parsed.lang = 'hi';
+            if (typeof parsed.settings.showOnboarding === 'undefined') parsed.settings.showOnboarding = true;
             return parsed;
           }
         }
@@ -1359,7 +1500,11 @@
       document.getElementById('partnerCopyLbl').textContent = tr.copyShort;
 
       // Settings
-      document.getElementById('setLangTitle').textContent = tr.setLangTitle;
+      document.getElementById('setOnboardTitle').textContent = tr.setOnboardTitle;
+      document.getElementById('setOnboardSub').textContent = tr.setOnboardSub;
+      document.getElementById('openGuideSettingsLbl').textContent = tr.openGuideNow;
+      document.getElementById('settingShowOnboarding').checked = Boolean(s.showOnboarding);
+            document.getElementById('setLangTitle').textContent = tr.setLangTitle;
       document.getElementById('setLangSub').textContent = tr.setLangSub;
       document.getElementById('setBaselineTitle').textContent = tr.setBaselineTitle;
       document.getElementById('lblSetQty').textContent = tr.lblSetQty;
@@ -1588,6 +1733,7 @@
       state.settings.partnerPhone = document.getElementById('settingPartnerPhone').value.trim();
       state.settings.vendorName = document.getElementById('settingVendorName').value.trim();
       state.settings.vendorPhone = document.getElementById('settingVendorPhone').value.trim();
+      state.settings.showOnboarding = document.getElementById('settingShowOnboarding').checked;
       saveState(); renderAll(); showToast(T().toastSettingsSaved);
     });
     document.getElementById('loadSampleBtn').addEventListener('click', () => {
@@ -1603,8 +1749,67 @@
       saveState(); renderAll(); document.getElementById('confirmModal').classList.remove('open'); showToast(T().toastCleared);
     });
 
+    // Onboarding Guide Logic
+    let onboardStep = 0;
+
+    function renderOnboardingStep() {
+      const tr = T();
+      const steps = tr.onboardSteps;
+      const step = steps[onboardStep] || steps[0];
+      document.getElementById('onboardKicker').textContent = `${state.lang === 'en' ? 'Step' : 'स्टेप'} ${onboardStep + 1} / ${steps.length}`;
+      document.getElementById('onboardTitle').textContent = step.title;
+      document.getElementById('onboardBody').innerHTML = step.points.map(p => `<p class="flex items-start gap-2"><span class="text-teal-600 font-bold">•</span><span>${p}</span></p>`).join('');
+      const iconEl = document.getElementById('onboardStepIcon');
+      iconEl.setAttribute('data-lucide', step.icon);
+
+      const dotsEl = document.getElementById('onboardDots');
+      dotsEl.innerHTML = steps.map((_, idx) =>
+        `<span class="h-1.5 rounded-full transition-all ${idx === onboardStep ? 'w-6 bg-teal-600' : 'w-1.5 bg-slate-300'}"></span>`
+      ).join('');
+
+      document.getElementById('onboardPrevBtn').textContent = tr.onboardPrev;
+      document.getElementById('onboardPrevBtn').style.visibility = onboardStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('onboardSkipBtn').textContent = tr.onboardSkip;
+      document.getElementById('onboardNextBtn').textContent = onboardStep === steps.length - 1 ? tr.onboardDone : tr.onboardNext;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openOnboarding(startAt = 0) {
+      onboardStep = startAt;
+      renderOnboardingStep();
+      document.getElementById('onboardingModal').classList.add('open');
+    }
+
+    function closeOnboarding() {
+      document.getElementById('onboardingModal').classList.remove('open');
+    }
+
+    document.getElementById('openGuideHeaderBtn').addEventListener('click', () => openOnboarding(0));
+    document.getElementById('openGuideSettingsBtn').addEventListener('click', () => openOnboarding(0));
+    document.getElementById('settingShowOnboarding').addEventListener('change', e => {
+      state.settings.showOnboarding = e.target.checked;
+      saveState();
+      showToast(e.target.checked
+        ? (state.lang === 'en' ? 'Onboarding guide ON' : 'Onboarding गाइड चालू हो गई')
+        : (state.lang === 'en' ? 'Onboarding guide OFF' : 'Onboarding गाइड बंद हो गई'));
+    });
+    document.getElementById('onboardCloseBtn').addEventListener('click', closeOnboarding);
+    document.getElementById('onboardSkipBtn').addEventListener('click', closeOnboarding);
+    document.getElementById('onboardingModal').addEventListener('click', e => { if (e.target.id === 'onboardingModal') closeOnboarding(); });
+    document.getElementById('onboardPrevBtn').addEventListener('click', () => {
+      if (onboardStep > 0) { onboardStep--; renderOnboardingStep(); }
+    });
+    document.getElementById('onboardNextBtn').addEventListener('click', () => {
+      const total = T().onboardSteps.length;
+      if (onboardStep < total - 1) { onboardStep++; renderOnboardingStep(); }
+      else closeOnboarding();
+    });
+
     renderAll();
     composePartnerMessage();
+    if (state.settings.showOnboarding) {
+      openOnboarding(0);
+    }
 
     // Register PWA Service Worker (enables Android Chrome Install app)
     try {
