@@ -2154,28 +2154,104 @@
       showToast(state.lang === 'en' ? `Added to ${cat} notes!` : `"${cat}" नोट्स में जोड़ा गया!`);
     }
 
+    const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const IS_STANDALONE = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    function focusPairedInputForMic(targetBtnId) {
+      const map = {
+        quickCmdMicBtn: 'quickCmdInput',
+        ledgerSearchMicBtn: 'ledgerSearchInput',
+        notesSearchMicBtn: 'notesSearchInput',
+        noteVoiceBtn: 'noteTextInput',
+        voiceMicBtn: 'modalNoteInput'
+      };
+      const inp = document.getElementById(map[targetBtnId]);
+      if (inp) {
+        inp.focus();
+      }
+    }
+
+    function showIosDictationHint(targetBtnId) {
+      focusPairedInputForMic(targetBtnId);
+      showToast(state.lang === 'en'
+        ? 'On iPhone: tap the keyboard mic (🎙️) to speak!'
+        : (state.lang === 'hinglish'
+          ? 'iPhone par keyboard mic (🎙️) dabakar bolein!'
+          : (state.lang === 'te'
+            ? 'iPhone లో కీబోర్డ్ మైక్ (🎙️) నొక్కి మాట్లాడండి!'
+            : 'iPhone पर कीबोर्ड माइक (🎙️) दबाकर बोलें!')));
+    }
+
     function runVoice(targetBtnId, onResult) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        showToast(state.lang === 'en' ? 'Voice input not supported in this browser' : 'इस ब्राउज़र में वॉइस सपोर्ट नहीं है');
+      // On iOS standalone Home Screen PWAs, Apple restricts Web Speech API — guide user straight to native keyboard dictation
+      if (!SR || (IS_IOS && IS_STANDALONE)) {
+        showIosDictationHint(targetBtnId);
         return;
       }
-      if (recognition && activeMicTarget === targetBtnId) { recognition.stop(); return; }
+      if (recognition && activeMicTarget === targetBtnId) {
+        try { recognition.stop(); } catch (e) {}
+        return;
+      }
       const btn = document.getElementById(targetBtnId);
+      let finalTranscript = '';
+      let gotResult = false;
       try {
         recognition = new SR();
+        // iOS Safari handles en-IN / hi-IN / te-IN more reliably with continuous=false & interimResults=true
         recognition.lang = state.lang === 'en' ? 'en-IN' : (state.lang === 'te' ? 'te-IN' : 'hi-IN');
-        recognition.interimResults = false;
+        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+
         recognition.onstart = () => {
           activeMicTarget = targetBtnId;
           btn.classList.add('mic-listening', 'bg-rose-600');
           showToast(state.lang === 'en' ? 'Listening...' : 'सुन रहा हूँ...');
         };
-        recognition.onresult = e => onResult(e.results[0][0].transcript);
-        recognition.onerror = () => showToast(state.lang === 'en' ? 'Could not hear clearly, retry' : 'आवाज़ साफ़ नहीं मिली');
-        recognition.onend = () => { activeMicTarget = null; btn.classList.remove('mic-listening', 'bg-rose-600'); };
+
+        recognition.onresult = e => {
+          let combined = '';
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            combined += e.results[i][0].transcript;
+            if (e.results[i].isFinal) {
+              finalTranscript += e.results[i][0].transcript;
+            }
+          }
+          if (combined.trim()) {
+            finalTranscript = finalTranscript.trim() || combined.trim();
+            gotResult = true;
+          }
+        };
+
+        recognition.onerror = (err) => {
+          const code = err && err.error ? err.error : '';
+          if (code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture') {
+            showIosDictationHint(targetBtnId);
+          } else if (code === 'no-speech') {
+            showToast(state.lang === 'en' ? 'No speech heard. Tap mic and try again.' : 'आवाज़ नहीं मिली — फिर से माइक दबाकर बोलें।');
+          } else if (IS_IOS) {
+            showIosDictationHint(targetBtnId);
+          } else {
+            showToast(state.lang === 'en' ? 'Could not hear clearly, retry' : 'आवाज़ साफ़ नहीं मिली');
+          }
+        };
+
+        recognition.onend = () => {
+          activeMicTarget = null;
+          btn.classList.remove('mic-listening', 'bg-rose-600');
+          if (gotResult && finalTranscript.trim()) {
+            onResult(finalTranscript.trim());
+          }
+        };
+
         recognition.start();
-      } catch (e) { showToast(state.lang === 'en' ? 'Mic unavailable' : 'माइक शुरू नहीं हो सका'); }
+      } catch (e) {
+        activeMicTarget = null;
+        if (btn) btn.classList.remove('mic-listening', 'bg-rose-600');
+        showIosDictationHint(targetBtnId);
+      }
     }
 
     function showNotificationBanner() {
