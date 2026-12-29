@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>दिनचर्या / Dincharya — Adaptive Routine & Family Assistant</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #f8fafc;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+    @media (min-width: 640px) {
+      body { padding: 14px 0; }
+      .app-shell {
+        min-height: calc(100vh - 28px);
+        border-radius: 28px;
+        border: 1px solid #cbd5e1;
+        overflow: hidden;
+      }
+    }
+    .notif-banner {
+      transform: translateY(-140%);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .notif-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      transform: translateY(32px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      70% { transform: scale(1.04); box-shadow: 0 0 0 11px rgba(225, 29, 72, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    .mic-listening { animation: pulse-ring 1.3s infinite; }
+    .toast-msg {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Simulated Adaptive Actionable Notification Banner -->
+    <div id="notifBanner" class="notif-banner fixed sm:absolute top-3 left-3 right-3 z-50 mx-auto max-w-[456px]">
+      <div class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl shadow-2xl p-3.5">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div class="leading-tight">
+              <p class="text-[11px] font-semibold text-teal-700 flex items-center gap-1.5">
+                <span id="notifAppTitle">दिनचर्या चेक-इन</span>
+                <span id="notifSlotTag" class="text-slate-400 font-normal">• 08:00</span>
+              </p>
+              <p id="notifQuestion" class="text-xs font-bold text-slate-900">क्या आज दूध या रूटीन में कोई बदलाव है?</p>
+            </div>
+          </div>
+          <button id="notifCloseBtn" class="text-slate-400 hover:text-slate-600 p-1 rounded-full" aria-label="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="notifSubtitle" class="text-[11px] text-slate-600 pl-10 mb-2.5 leading-relaxed"></p>
+        <div class="grid grid-cols-4 gap-1.5 pl-10">
+          <button id="notifSameBtn" class="bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-[11px] font-semibold py-2 px-1.5 rounded-xl transition truncate">Same</button>
+          <button id="notifChangeBtn" class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-[11px] font-semibold py-2 px-1.5 rounded-xl transition truncate">Change</button>
+          <button id="notifNoteBtn" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-[11px] font-semibold py-2 px-1.5 rounded-xl transition truncate">Add Note</button>
+          <button id="notifSnoozeBtn" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 border border-slate-200 text-[11px] font-semibold py-2 px-1.5 rounded-xl transition truncate">Snooze</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-teal-800 text-white px-4 pt-3.5 pb-3.5 sticky top-0 z-30 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="milk" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 id="headerTitle" class="text-sm sm:text-base font-bold leading-tight tracking-tight truncate">दिनचर्या असिस्टेंट</h1>
+            <p id="headerMeta" class="text-[11px] text-teal-100 truncate">दूध: 2 kg/दिन • ₹65/kg</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="langToggleBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition" title="Switch Language">
+            EN
+          </button>
+          <button id="simulateNotifBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white text-[11px] font-medium px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
+            <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+            <span id="simulateNotifLabel">चेक-इन</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 overflow-y-auto px-4 pt-3.5 pb-24 space-y-3.5">
+
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="space-y-3.5">
+
+        <!-- Voice & Smart Command Bar -->
+        <div class="bg-gradient-to-br from-teal-700 to-emerald-800 rounded-2xl p-3.5 text-white shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span id="voiceBarTitle">वॉइस / स्मार्ट कमांड (Hindi / Hinglish)</span>
+            </p>
+            <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full">Auto-Intent</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="quickCmdInput" type="text" placeholder="जैसे: आज 2.5 किलो दूध आया / डायपर खत्म" class="flex-1 bg-white/95 text-slate-900 placeholder-slate-400 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <button id="quickCmdSendBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold p-2 rounded-xl transition shrink-0" aria-label="Run Command">
+              <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            </button>
+            <button id="quickCmdMicBtn" class="bg-white/20 hover:bg-white/30 text-white p-2 rounded-xl transition shrink-0" aria-label="Voice Input">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="cmdChipsWrap" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+        </div>
+
+        <!-- Today's Auto-Fill Milk Routine Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p id="todayCardKicker" class="text-[11px] font-medium text-slate-500">ऑटो-फिल डेली रूटीन • आज</p>
+              <h2 id="todayDateLabel" class="text-base font-bold text-slate-900">29 दिसंबर 2026</h2>
+            </div>
+            <span id="todayStatusBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shrink-0"></span>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 flex items-center justify-between">
+            <div>
+              <p id="todayQtyCaption" class="text-[11px] text-slate-500">आज की मात्रा</p>
+              <div class="flex items-baseline gap-1">
+                <span id="todayQtyValue" class="text-2xl font-bold text-slate-900">—</span>
+                <span id="todayUnitLabel" class="text-xs font-medium text-slate-500">kg</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <p id="todayCostCaption" class="text-[11px] text-slate-500">आज का खर्च</p>
+              <p id="todayCostValue" class="text-lg font-bold text-teal-700">₹0</p>
+            </div>
+          </div>
+
+          <div id="todayNoteDisplay" class="hidden text-xs text-slate-700 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
+            <i data-lucide="sticky-note" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+            <span id="todayNoteText"></span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="homeSameBtn" class="bg-teal-600 hover:bg-teal-700 active:scale-[0.98] text-white rounded-xl py-2.5 px-2 text-xs font-semibold flex flex-col items-center gap-0.5 transition">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span id="homeSameLabel">Same (2)</span>
+            </button>
+            <button id="homeChangeBtn" class="bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white rounded-xl py-2.5 px-2 text-xs font-semibold flex flex-col items-center gap-0.5 transition">
+              <i data-lucide="edit-3" class="w-4 h-4"></i>
+              <span id="homeChangeLabel">Change</span>
+            </button>
+            <button id="homeSkipBtn" class="bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-700 border border-rose-200 rounded-xl py-2.5 px-2 text-xs font-semibold flex flex-col items-center gap-0.5 transition">
+              <i data-lucide="ban" class="w-4 h-4"></i>
+              <span id="homeSkipLabel">छुट्टी (0)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Adaptive Check-in & Quiet Hours Snapshot -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="clock-4" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="homeCheckinTitle" class="text-xs font-bold text-slate-900">फ़्लेक्सिबल चेक-इन विंडो</p>
+              <p id="homeCheckinSummary" class="text-[11px] text-slate-500 truncate"></p>
+              <p id="homeQuietSummary" class="text-[10px] text-slate-400 mt-0.5"></p>
+            </div>
+          </div>
+          <button id="openSettingsFromHome" class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg shrink-0 transition">
+            बदलें
+          </button>
+        </div>
+
+        <!-- Family Shortcuts Row -->
+        <div class="grid grid-cols-3 gap-2">
+          <button id="goBillShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-teal-300 transition">
+            <i data-lucide="indian-rupee" class="w-4 h-4 text-teal-600 mb-1"></i>
+            <p id="homeBillMini" class="text-sm font-bold text-slate-900">₹0</p>
+            <p id="homeBillMiniLabel" class="text-[10px] text-slate-500">मासिक बिल</p>
+          </button>
+          <button id="goNotesShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-amber-300 transition">
+            <i data-lucide="baby" class="w-4 h-4 text-amber-600 mb-1"></i>
+            <p id="homeKidsMini" class="text-sm font-bold text-slate-900">0</p>
+            <p id="homeKidsMiniLabel" class="text-[10px] text-slate-500">बच्चों/घर के नोट्स</p>
+          </button>
+          <button id="goPartnerShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-emerald-300 transition">
+            <i data-lucide="send" class="w-4 h-4 text-emerald-600 mb-1"></i>
+            <p id="homePartnerMiniTitle" class="text-sm font-bold text-slate-900">पार्टनर</p>
+            <p id="homePartnerMiniLabel" class="text-[10px] text-slate-500">त्वरित मैसेज</p>
+          </button>
+        </div>
+
+        <!-- Recent 5 Days Milk Log -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
+            <h3 id="recentHeading" class="text-xs font-bold text-slate-900">हाल का दूध रिकॉर्ड</h3>
+            <button id="goCalendarBtn" class="text-[11px] font-semibold text-teal-700 hover:underline">पूरा कैलेंडर</button>
+          </div>
+          <div id="recentList" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEDGER & BILL -->
+      <section id="tab-ledger" class="hidden space-y-3.5">
+        <div class="bg-slate-200/70 p-1 rounded-xl grid grid-cols-2 gap-1">
+          <button id="subTabCal" class="py-1.5 rounded-lg text-xs font-semibold bg-white text-teal-800 shadow-sm transition">कैलेंडर</button>
+          <button id="subTabBill" class="py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">मासिक बिल & पेमेंट</button>
+        </div>
+
+        <div id="view-calendar" class="space-y-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <button id="prevMonthBtn" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-700" aria-label="Previous Month">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              </button>
+              <div class="text-center">
+                <h2 id="calendarMonthLabel" class="text-sm font-bold text-slate-900">दिसंबर 2026</h2>
+                <p id="calendarTapHint" class="text-[11px] text-slate-500">तारीख टैप करके बदलें</p>
+              </div>
+              <button id="nextMonthBtn" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-700" aria-label="Next Month">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <div id="weekdaysRow" class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-400"></div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+            <div id="calendarLegend" class="flex items-center justify-between pt-2 border-t border-slate-100 text-[10px] text-slate-600 flex-wrap gap-2"></div>
+          </div>
+          <button id="autoFillPastBtn" class="w-full bg-white hover:bg-teal-50 border border-teal-300 text-teal-800 rounded-2xl py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-teal-600"></i>
+            <span id="autoFillPastLabel">खाली बीते दिन ऑटो-फिल करें</span>
+          </button>
+        </div>
+
+        <div id="view-bill" class="hidden space-y-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p id="billKicker" class="text-[11px] text-slate-500">मासिक बिल सारांश</p>
+                <h2 id="billMonthTitle" class="text-base font-bold text-slate-900">दिसंबर 2026</h2>
+              </div>
+              <p id="billRateLabel" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">₹65 / kg</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 space-y-1.5 text-xs border border-slate-100">
+              <div class="flex justify-between"><span id="lblDeliveredDays" class="text-slate-600">दूध आने के दिन</span><span id="billDeliveredDays" class="font-semibold">0</span></div>
+              <div class="flex justify-between"><span id="lblTotalQty" class="text-slate-600">कुल मात्रा</span><span id="billTotalQty" class="font-semibold">0 kg</span></div>
+              <div class="flex justify-between"><span id="lblSkippedDays" class="text-slate-600">छुट्टी वाले दिन</span><span id="billSkippedDays" class="font-semibold text-rose-600">0</span></div>
+              <div class="border-t border-slate-200 pt-1.5 flex justify-between text-sm"><span id="lblTotalBill" class="font-bold">कुल बिल</span><span id="billTotalAmount" class="font-bold text-teal-700">₹0</span></div>
+              <div class="flex justify-between text-emerald-700"><span id="lblPaidAdvance">जमा / एडवांस</span><span id="billPaidAmount" class="font-semibold">- ₹0</span></div>
+              <div class="border-t border-slate-200 pt-1.5 flex justify-between text-sm"><span id="lblBalance" class="font-bold">बाकी रकम</span><span id="billBalanceAmount" class="font-bold text-amber-600">₹0</span></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <h3 id="addPayHeading" class="text-xs font-bold text-slate-900">पेमेंट / एडवांस जोड़ें</h3>
+            <div class="flex gap-2">
+              <input id="paymentAmountInput" type="number" min="1" placeholder="रकम (₹)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <input id="paymentNoteInput" type="text" placeholder="नोट (UPI/Cash)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <button id="addPaymentBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">पेमेंट सेव करें</button>
+            <div id="paymentsList" class="divide-y divide-slate-100 text-xs"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <h3 id="vendorShareHeading" class="text-xs font-bold text-slate-900">दूधवाले को हिसाब भेजें</h3>
+            <pre id="whatsappBillPreview" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs text-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="copyBillBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-2 rounded-xl transition">कॉपी करें</button>
+              <a id="sendBillWaBtn" href="#" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-xl text-center transition">WhatsApp भेजें</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KIDS ESSENTIALS & QUICK NOTES -->
+      <section id="tab-notes" class="hidden space-y-3.5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="notesTitle" class="text-base font-bold text-slate-900">बच्चों और घर के नोट्स</h2>
+              <p id="notesSubtitle" class="text-[11px] text-slate-500">खत्म हुए सामान बोलकर या लिखकर जोड़ें</p>
+            </div>
+            <button id="sendNotesToPartnerBtn" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
+              <i data-lucide="send" class="w-3 h-3"></i>
+              <span id="sendNotesBtnLabel">लिस्ट भेजें</span>
+            </button>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="noteTextInput" type="text" placeholder="जैसे: डायपर, बच्चों की कॉपी, चीनी..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <button id="noteVoiceBtn" class="bg-amber-500 hover:bg-amber-600 text-white p-2 rounded-xl shrink-0 transition" title="Voice">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </button>
+            <button id="noteAddBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-3 rounded-xl shrink-0 transition">जोड़ें</button>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="tagPrefixLbl" class="text-[10px] text-slate-500 mr-1">टैग:</span>
+            <button data-add-cat="Kids" class="add-cat-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300">Kids</button>
+            <button data-add-cat="Essentials" class="add-cat-btn text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">Essentials</button>
+            <button data-add-cat="Grocery" class="add-cat-btn text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">Grocery</button>
+            <button data-add-cat="General" class="add-cat-btn text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">General</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <button data-filter-cat="All" id="filterAllBtn" class="filter-cat-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-teal-700 text-white shrink-0">सभी</button>
+          <button data-filter-cat="Kids" class="filter-cat-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shrink-0">Kids</button>
+          <button data-filter-cat="Essentials" class="filter-cat-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shrink-0">Essentials</button>
+          <button data-filter-cat="Grocery" class="filter-cat-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shrink-0">Grocery</button>
+          <button data-filter-cat="General" class="filter-cat-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shrink-0">General</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
+            <h3 id="notesListHeading" class="text-xs font-bold text-slate-900">सामान की लिस्ट</h3>
+            <button id="clearDoneNotesBtn" class="text-[11px] font-medium text-rose-600 hover:underline">पूरे हुए हटाएं</button>
+          </div>
+          <div id="notesList" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUICK PARTNER MESSAGE -->
+      <section id="tab-partner" class="hidden space-y-3.5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="partnerTitle" class="text-base font-bold text-slate-900">पार्टनर को त्वरित मैसेज</h2>
+              <p id="partnerTargetLabel" class="text-[11px] text-slate-500"></p>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button data-tpl="evening" id="tplEveningBtn" class="tpl-btn text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg">शाम को आते समय</button>
+            <button data-tpl="kids" id="tplKidsBtn" class="tpl-btn text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">बच्चों का सामान</button>
+            <button data-tpl="milk" id="tplMilkBtn" class="tpl-btn text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">दूध अपडेट</button>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+            <input id="includePendingNotesChk" type="checkbox" checked class="accent-teal-600 w-4 h-4 rounded">
+            <span id="includePendingLabel">बाकी Kids & Essentials आइटम अपने आप जोड़ें</span>
+          </label>
+
+          <div>
+            <label for="partnerMsgBox" id="partnerPreviewLbl" class="block text-[11px] font-medium text-slate-500 mb-1">मैसेज प्रीव्यू (भेजने से पहले बदल सकते हैं)</label>
+            <textarea id="partnerMsgBox" rows="5" class="w-full bg-emerald-50/50 border border-emerald-200 rounded-xl p-3 text-xs text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="partnerCopyBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span id="partnerCopyLbl">कॉपी</span>
+            </button>
+            <a id="partnerSmsBtn" href="#" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-1">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i> SMS
+            </a>
+            <a id="partnerWaBtn" href="#" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-1">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SETTINGS -->
+      <section id="tab-settings" class="hidden space-y-3.5">
+        <!-- Language Switcher Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
+          <div>
+            <h2 id="setLangTitle" class="text-sm font-bold text-slate-900">भाषा / Language</h2>
+            <p id="setLangSub" class="text-[11px] text-slate-500">हिंदी या English चुनें</p>
+          </div>
+          <div class="bg-slate-100 p-1 rounded-xl flex gap-1">
+            <button id="setLangHiBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white">हिंदी</button>
+            <button id="setLangEnBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600">English</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="milk" class="w-4 h-4 text-teal-600"></i>
+            <span id="setBaselineTitle">डेली बेसलाइन (Auto-Fill)</span>
+          </h2>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="settingDefaultQty" id="lblSetQty" class="block text-[11px] text-slate-500 mb-1">मात्रा</label>
+              <input id="settingDefaultQty" type="number" min="0.25" max="20" step="0.25" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+            </div>
+            <div>
+              <label for="settingUnit" id="lblSetUnit" class="block text-[11px] text-slate-500 mb-1">यूनिट</label>
+              <select id="settingUnit" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-semibold">
+                <option value="kg">kg</option>
+                <option value="L">L</option>
+                <option value="packet">packet</option>
+              </select>
+            </div>
+            <div>
+              <label for="settingRate" id="lblSetRate" class="block text-[11px] text-slate-500 mb-1">रेट (₹)</label>
+              <input id="settingRate" type="number" min="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="clock-4" class="w-4 h-4 text-indigo-600"></i>
+            <span id="setCheckinTitle">फ़्लेक्सिबल चेक-इन और शांत समय</span>
+          </h2>
+          <div class="space-y-2 text-xs" id="checkinWindowsList"></div>
+
+          <div class="border-t border-slate-100 pt-3 space-y-2">
+            <p id="setQuietHeading" class="text-xs font-semibold text-slate-800">शांत समय (Work / Busy Quiet Hours)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="quietStart" id="lblQuietStart" class="block text-[11px] text-slate-500 mb-1">शुरू</label>
+                <input id="quietStart" type="time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+              </div>
+              <div>
+                <label for="quietEnd" id="lblQuietEnd" class="block text-[11px] text-slate-500 mb-1">ख़त्म</label>
+                <input id="quietEnd" type="time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h2 id="setContactsTitle" class="text-sm font-bold text-slate-900">संपर्क जानकारी</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="settingPartnerName" id="lblPartnerName" class="block text-[11px] text-slate-500 mb-1">पार्टनर का नाम</label>
+              <input id="settingPartnerName" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            </div>
+            <div>
+              <label for="settingPartnerPhone" id="lblPartnerPhone" class="block text-[11px] text-slate-500 mb-1">पार्टनर नंबर</label>
+              <input id="settingPartnerPhone" type="tel" placeholder="9198XXXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            </div>
+            <div>
+              <label for="settingVendorName" id="lblVendorName" class="block text-[11px] text-slate-500 mb-1">दूधवाले का नाम</label>
+              <input id="settingVendorName" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            </div>
+            <div>
+              <label for="settingVendorPhone" id="lblVendorPhone" class="block text-[11px] text-slate-500 mb-1">दूधवाले का नंबर</label>
+              <input id="settingVendorPhone" type="tel" placeholder="9198XXXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            </div>
+          </div>
+          <button id="saveSettingsBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">सभी सेटिंग्स सेव करें</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="loadSampleBtn" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold py-2.5 rounded-xl">सैंपल डेटा रीलोड</button>
+          <button id="clearDataBtn" class="bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-semibold py-2.5 rounded-xl">सारा डेटा मिटाएं</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bg-white border-t border-slate-200 px-1.5 py-1.5 grid grid-cols-5 gap-1 sticky bottom-0 z-30">
+      <button data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-teal-700 bg-teal-50 font-semibold text-[10px] gap-0.5 transition">
+        <i data-lucide="home" class="w-5 h-5"></i><span id="navHome">आज</span>
+      </button>
+      <button data-tab="ledger" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium text-[10px] gap-0.5 transition">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i><span id="navLedger">हिसाब</span>
+      </button>
+      <button data-tab="notes" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium text-[10px] gap-0.5 transition">
+        <i data-lucide="check-square" class="w-5 h-5"></i><span id="navNotes">नोट्स</span>
+      </button>
+      <button data-tab="partner" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium text-[10px] gap-0.5 transition">
+        <i data-lucide="send" class="w-5 h-5"></i><span id="navPartner">पार्टनर</span>
+      </button>
+      <button data-tab="settings" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium text-[10px] gap-0.5 transition">
+        <i data-lucide="settings" class="w-5 h-5"></i><span id="navSettings">सेटिंग्स</span>
+      </button>
+    </nav>
+
+    <!-- Edit Milk Quantity Modal -->
+    <div id="editModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-start justify-between">
+          <div>
+            <p id="modalKicker" class="text-xs font-medium text-teal-700">दूध की मात्रा बदलें</p>
+            <h3 id="modalDateTitle" class="text-lg font-bold text-slate-900">29 दिसंबर 2026</h3>
+          </div>
+          <button id="modalCloseBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div class="text-xs">
+            <p id="modalVoiceTitle" class="font-semibold text-amber-900">बोलकर बताएं</p>
+            <p id="voiceStatusText" class="text-amber-800/80"></p>
+          </div>
+          <button id="voiceMicBtn" class="w-10 h-10 rounded-full bg-amber-500 hover:bg-amber-600 text-white flex items-center justify-center shrink-0 shadow transition">
+            <i data-lucide="mic" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div id="quickChips" class="grid grid-cols-4 gap-2"></div>
+
+        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl p-2">
+          <button id="qtyMinusBtn" class="w-10 h-10 rounded-xl bg-white border border-slate-200 font-bold text-lg text-slate-700">−</button>
+          <div class="flex items-baseline gap-1">
+            <input id="modalQtyInput" type="number" min="0" max="20" step="0.25" class="w-20 text-center bg-transparent text-2xl font-bold text-slate-900 focus:outline-none">
+            <span id="modalUnitLabel" class="text-sm font-medium text-slate-500">kg</span>
+          </div>
+          <button id="qtyPlusBtn" class="w-10 h-10 rounded-xl bg-white border border-slate-200 font-bold text-lg text-slate-700">+</button>
+        </div>
+
+        <input id="modalNoteInput" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+
+        <div class="flex gap-2">
+          <button id="modalDeleteBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 p-3 rounded-xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <button id="modalSaveBtn" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold py-3 rounded-xl">सेव करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Clear Modal -->
+    <div id="confirmModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="modal-sheet bg-white w-full max-w-xs rounded-2xl p-5 space-y-4 shadow-2xl">
+        <h3 id="confirmTitle" class="text-base font-bold text-slate-900">सारा डेटा मिटाएं?</h3>
+        <p id="confirmBody" class="text-xs text-slate-600"></p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="confirmCancelBtn" class="bg-slate-100 text-slate-700 text-xs font-semibold py-2.5 rounded-xl">रद्द करें</button>
+          <button id="confirmOkBtn" class="bg-rose-600 text-white text-xs font-semibold py-2.5 rounded-xl">हाँ, मिटाएं</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastMsg" class="toast-msg fixed bottom-20 left-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap max-w-[90vw] truncate"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'dincharya_prd_app_v3';
+    const TODAY_STR = '2026-12-29';
+
+    const I18N = {
+      hi: {
+        months: ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],
+        daysShort: ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'],
+        weekdaysMonFirst: ['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि'],
+        appTitle: 'दिनचर्या असिस्टेंट',
+        milkMeta: (q, u, r) => `दूध: ${q} ${u}/दिन • ₹${r}/${u}`,
+        checkInBtn: 'चेक-इन',
+        notifAppTitle: 'दिनचर्या चेक-इन',
+        notifQuestion: 'क्या आज दूध या रूटीन में कोई बदलाव है?',
+        notifSub: (q, u, qs, qe) => `डिफ़ॉल्ट: <span class="font-semibold text-slate-800">${q} ${u}</span> • शांत समय (${qs}–${qe}) के बाहर।`,
+        voiceBarTitle: 'वॉइस / स्मार्ट कमांड (Hindi / Hinglish)',
+        cmdPlaceholder: 'जैसे: आज 2.5 किलो दूध आया / डायपर खत्म',
+        cmdChips: [
+          { label: '“आज 2.5 किलो दूध”', cmd: 'आज 2.5 किलो दूध आया' },
+          { label: '“डायपर खत्म हो गए”', cmd: 'बच्चों के डायपर खत्म हो गए' },
+          { label: '“आज दूध नहीं आया”', cmd: 'आज दूध नहीं आया' },
+          { label: '“पार्टनर को मैसेज”', cmd: 'पार्टनर को मैसेज भेजो' }
+        ],
+        todayCardKicker: 'ऑटो-फिल डेली रूटीन • आज',
+        todayQtyCaption: 'आज की मात्रा',
+        todayCostCaption: 'आज का खर्च',
+        statusPending: 'बाकी है',
+        statusSkipped: 'छुट्टी',
+        statusChanged: 'बदला हुआ',
+        statusSaved: 'सेव हो गया',
+        homeSkip: 'छुट्टी (0)',
+        homeCheckinTitle: 'फ़्लेक्सिबल चेक-इन विंडो',
+        homeQuietPrefix: 'शांत समय (Quiet Hours)',
+        noCheckinOn: 'कोई चेक-इन चालू नहीं',
+        editBtn: 'बदलें',
+        billMini: 'मासिक बिल',
+        kidsMini: 'बच्चों/घर के नोट्स',
+        itemsCount: n => `${n} आइटम`,
+        partnerMiniTitle: 'पार्टनर',
+        partnerMiniSub: 'त्वरित मैसेज',
+        recentHeading: 'हाल का दूध रिकॉर्ड',
+        fullCalBtn: 'पूरा कैलेंडर',
+        todayPrefix: 'आज, ',
+        subTabCal: 'कैलेंडर',
+        subTabBill: 'मासिक बिल & पेमेंट',
+        calTapHint: 'तारीख टैप करके बदलें',
+        legend: ['सामान्य','बदला हुआ','छुट्टी','बाकी'],
+        autoFillPast: 'खाली बीते दिन ऑटो-फिल करें',
+        billKicker: 'मासिक बिल सारांश',
+        deliveredDays: 'दूध आने के दिन',
+        totalQty: 'कुल मात्रा',
+        skippedDays: 'छुट्टी वाले दिन',
+        totalBill: 'कुल बिल',
+        paidAdv: 'जमा / एडवांस',
+        balance: 'बाकी रकम',
+        daysSuffix: n => `${n} दिन`,
+        addPayHeading: 'पेमेंट / एडवांस जोड़ें',
+        payAmtPh: 'रकम (₹)',
+        payNotePh: 'नोट (UPI/Cash)',
+        paySaveBtn: 'पेमेंट सेव करें',
+        noPayments: 'कोई पेमेंट दर्ज नहीं',
+        vendorShareHeading: 'दूधवाले को हिसाब भेजें',
+        copy: 'कॉपी करें',
+        copyShort: 'कॉपी',
+        sendWa: 'WhatsApp भेजें',
+        notesTitle: 'बच्चों और घर के नोट्स',
+        notesSub: 'खत्म हुए सामान बोलकर या लिखकर जोड़ें',
+        sendList: 'लिस्ट भेजें',
+        notePh: 'जैसे: डायपर, बच्चों की कॉपी, चीनी...',
+        addBtn: 'जोड़ें',
+        tagLbl: 'टैग:',
+        filterAll: 'सभी',
+        notesListHeading: 'सामान की लिस्ट',
+        clearDone: 'पूरे हुए हटाएं',
+        noNotes: 'इस श्रेणी में कोई नोट नहीं है।',
+        partnerTitle: 'पार्टनर को त्वरित मैसेज',
+        partnerTo: 'भेजने वाला',
+        tplEvening: 'शाम को आते समय',
+        tplKids: 'बच्चों का सामान',
+        tplMilk: 'दूध अपडेट',
+        includePending: 'बाकी Kids & Essentials आइटम अपने आप जोड़ें',
+        partnerPreviewLbl: 'मैसेज प्रीव्यू (भेजने से पहले बदल सकते हैं)',
+        setLangTitle: 'भाषा / Language',
+        setLangSub: 'हिंदी या English चुनें',
+        setBaselineTitle: 'डेली बेसलाइन (Auto-Fill)',
+        lblSetQty: 'मात्रा',
+        lblSetUnit: 'यूनिट',
+        lblSetRate: 'रेट (₹)',
+        setCheckinTitle: 'फ़्लेक्सिबल चेक-इन और शांत समय',
+        winLabels: { morning: 'सुबह चेक-इन', evening: 'शाम चेक-इन', night: 'सोने से पहले' },
+        setQuietHeading: 'शांत समय (Work / Busy Quiet Hours)',
+        lblQuietStart: 'शुरू',
+        lblQuietEnd: 'ख़त्म',
+        setContactsTitle: 'संपर्क जानकारी',
+        lblPartnerName: 'पार्टनर का नाम',
+        lblPartnerPhone: 'पार्टनर नंबर',
+        lblVendorName: 'दूधवाले का नाम',
+        lblVendorPhone: 'दूधवाले का नंबर',
+        saveSettings: 'सभी सेटिंग्स सेव करें',
+        loadSample: 'सैंपल डेटा रीलोड',
+        clearData: 'सारा डेटा मिटाएं',
+        nav: { home: 'आज', ledger: 'हिसाब', notes: 'नोट्स', partner: 'पार्टनर', settings: 'सेटिंग्स' },
+        modalKicker: 'दूध की मात्रा बदलें',
+        modalVoiceTitle: 'बोलकर बताएं',
+        modalVoiceHint: '“आज दो किलो आया” या “डेढ़” या “नहीं आया”',
+        modalNotePh: 'नोट (वैकल्पिक)',
+        save: 'सेव करें',
+        skipChip: '0 (छुट्टी)',
+        confirmTitle: 'सारा डेटा मिटाएं?',
+        confirmBody: 'दूध रिकॉर्ड, पेमेंट और नोट्स मिट जाएंगे। सेटिंग्स सुरक्षित रहेंगी।',
+        cancel: 'रद्द करें',
+        confirmOk: 'हाँ, मिटाएं',
+        toastSaved: 'सेव हो गया!',
+        toastCopied: 'कॉपी हो गया!',
+        toastSettingsSaved: 'सेटिंग्स सेव हो गईं!',
+        toastSnooze: '15 मिनट के लिए Snooze किया गया',
+        toastCleared: 'डेटा मिटा दिया गया',
+        toastSample: 'सैंपल डेटा रीलोड हो गया',
+        toastNoteAdded: 'नोट जोड़ा गया',
+        toastPayAdded: 'पेमेंट जोड़ा गया',
+        toastPayDel: 'पेमेंट हटाया गया',
+        toastNoEmpty: 'कोई खाली बीता दिन नहीं है',
+        toastAutoFilled: n => `${n} खाली दिन ऑटो-फिल हुए`
+      },
+      en: {
+        months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+        daysShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+        weekdaysMonFirst: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        appTitle: 'Dincharya Assistant',
+        milkMeta: (q, u, r) => `Milk: ${q} ${u}/day • ₹${r}/${u}`,
+        checkInBtn: 'Check-In',
+        notifAppTitle: 'Dincharya Check-In',
+        notifQuestion: 'Any change in milk or routine today?',
+        notifSub: (q, u, qs, qe) => `Default: <span class="font-semibold text-slate-800">${q} ${u}</span> • Outside quiet hours (${qs}–${qe}).`,
+        voiceBarTitle: 'Voice / Smart Command (EN / Hinglish)',
+        cmdPlaceholder: 'e.g. Today 2.5 kg milk / diapers finished',
+        cmdChips: [
+          { label: '“2.5 kg milk today”', cmd: '2.5 kg milk today' },
+          { label: '“Kids diapers over”', cmd: 'Kids diapers finished' },
+          { label: '“No milk today”', cmd: 'No milk today' },
+          { label: '“Message partner”', cmd: 'Send message to partner' }
+        ],
+        todayCardKicker: 'Auto-Fill Daily Routine • Today',
+        todayQtyCaption: "Today's Quantity",
+        todayCostCaption: "Today's Cost",
+        statusPending: 'Pending',
+        statusSkipped: 'Skipped',
+        statusChanged: 'Changed',
+        statusSaved: 'Logged',
+        homeSkip: 'Skip (0)',
+        homeCheckinTitle: 'Flexible Check-In Windows',
+        homeQuietPrefix: 'Quiet Hours',
+        noCheckinOn: 'No check-in active',
+        editBtn: 'Edit',
+        billMini: 'Monthly Bill',
+        kidsMini: 'Kids & Home Notes',
+        itemsCount: n => `${n} items`,
+        partnerMiniTitle: 'Partner',
+        partnerMiniSub: 'Quick Message',
+        recentHeading: 'Recent Milk Log',
+        fullCalBtn: 'Full Calendar',
+        todayPrefix: 'Today, ',
+        subTabCal: 'Calendar',
+        subTabBill: 'Bill & Payments',
+        calTapHint: 'Tap any date to edit',
+        legend: ['Default','Changed','Skipped','Pending'],
+        autoFillPast: 'Auto-fill empty past days',
+        billKicker: 'Monthly Bill Summary',
+        deliveredDays: 'Delivered days',
+        totalQty: 'Total quantity',
+        skippedDays: 'Skipped days',
+        totalBill: 'Total bill',
+        paidAdv: 'Paid / Advance',
+        balance: 'Balance due',
+        daysSuffix: n => `${n} days`,
+        addPayHeading: 'Add Payment / Advance',
+        payAmtPh: 'Amount (₹)',
+        payNotePh: 'Note (UPI/Cash)',
+        paySaveBtn: 'Save Payment',
+        noPayments: 'No payments recorded yet',
+        vendorShareHeading: 'Send Summary to Milkman',
+        copy: 'Copy',
+        copyShort: 'Copy',
+        sendWa: 'WhatsApp',
+        notesTitle: 'Kids Essentials & Notes',
+        notesSub: 'Speak or type items as they run out',
+        sendList: 'Send List',
+        notePh: 'e.g. Diapers, notebooks, sugar...',
+        addBtn: 'Add',
+        tagLbl: 'Tag:',
+        filterAll: 'All',
+        notesListHeading: 'Checklist',
+        clearDone: 'Clear done',
+        noNotes: 'No notes in this category.',
+        partnerTitle: 'Quick Partner Message',
+        partnerTo: 'Recipient',
+        tplEvening: 'On the way home',
+        tplKids: 'Kids essentials',
+        tplMilk: 'Milk update',
+        includePending: 'Auto-include pending Kids & Essentials items',
+        partnerPreviewLbl: 'Message preview (editable before sending)',
+        setLangTitle: 'Language / भाषा',
+        setLangSub: 'Choose English or Hindi',
+        setBaselineTitle: 'Daily Baseline (Auto-Fill)',
+        lblSetQty: 'Quantity',
+        lblSetUnit: 'Unit',
+        lblSetRate: 'Rate (₹)',
+        setCheckinTitle: 'Flexible Check-In & Quiet Hours',
+        winLabels: { morning: 'Morning check-in', evening: 'Evening check-in', night: 'Before sleep' },
+        setQuietHeading: 'Quiet Hours (Work / Busy)',
+        lblQuietStart: 'Start',
+        lblQuietEnd: 'End',
+        setContactsTitle: 'Contacts',
+        lblPartnerName: 'Partner name',
+        lblPartnerPhone: 'Partner phone',
+        lblVendorName: 'Milkman name',
+        lblVendorPhone: 'Milkman phone',
+        saveSettings: 'Save All Settings',
+        loadSample: 'Reload Sample Data',
+        clearData: 'Clear All Data',
+        nav: { home: 'Today', ledger: 'Ledger', notes: 'Notes', partner: 'Partner', settings: 'Settings' },
+        modalKicker: 'Change Milk Quantity',
+        modalVoiceTitle: 'Speak to Update',
+        modalVoiceHint: 'Say “2 kg today”, “1.5”, or “no milk”',
+        modalNotePh: 'Note (optional)',
+        save: 'Save',
+        skipChip: '0 (Skip)',
+        confirmTitle: 'Clear all data?',
+        confirmBody: 'Milk logs, payments and notes will be cleared. Settings remain safe.',
+        cancel: 'Cancel',
+        confirmOk: 'Yes, clear',
+        toastSaved: 'Saved!',
+        toastCopied: 'Copied!',
+        toastSettingsSaved: 'Settings saved!',
+        toastSnooze: 'Snoozed for 15 minutes',
+        toastCleared: 'All data cleared',
+        toastSample: 'Sample data reloaded',
+        toastNoteAdded: 'Note added',
+        toastPayAdded: 'Payment added',
+        toastPayDel: 'Payment removed',
+        toastNoEmpty: 'No empty past days',
+        toastAutoFilled: n => `Auto-filled ${n} past days`
+      }
+    };
+
+    function createSampleEntries(defQty) {
+      const entries = {};
+      for (let d = 1; d <= 28; d++) {
+        const key = `2026-12-${String(d).padStart(2, '0')}`;
+        if (d === 6 || d === 19) entries[key] = { qty: 0, status: 'skipped', note: 'Skipped / out of town' };
+        else if (d === 10) entries[key] = { qty: 3, status: 'changed', note: 'Guests at home' };
+        else if (d === 15) entries[key] = { qty: 1, status: 'changed', note: 'Took less' };
+        else if (d === 22) entries[key] = { qty: 2.5, status: 'changed', note: 'Extra milk' };
+        else entries[key] = { qty: defQty, status: 'default', note: '' };
+      }
+      return entries;
+    }
+
+    function createInitialState() {
+      const defQty = 2;
+      return {
+        lang: 'hi',
+        settings: {
+          defaultQty: defQty,
+          unit: 'kg',
+          rate: 65,
+          checkInWindows: [
+            { id: 'morning', time: '08:00', enabled: true },
+            { id: 'evening', time: '19:30', enabled: true },
+            { id: 'night', time: '22:00', enabled: false }
+          ],
+          quietStart: '10:00',
+          quietEnd: '18:00',
+          partnerName: 'Partner',
+          partnerPhone: '',
+          vendorName: 'Ramesh',
+          vendorPhone: ''
+        },
+        entries: createSampleEntries(defQty),
+        payments: [{ id: 'pay1', date: '2026-12-05', month: '2026-12', amount: 1500, note: 'UPI Advance' }],
+        notes: [
+          { id: 'n1', text: 'Kids diapers (L size)', cat: 'Kids', done: false, createdAt: TODAY_STR },
+          { id: 'n2', text: 'Drawing book & crayons', cat: 'Kids', done: false, createdAt: TODAY_STR },
+          { id: 'n3', text: 'Atta & Sugar (5 kg)', cat: 'Grocery', done: false, createdAt: '2026-12-28' },
+          { id: 'n4', text: 'Dishwash liquid', cat: 'Essentials', done: true, createdAt: '2026-12-27' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.settings && parsed.entries && parsed.notes) {
+            if (!parsed.lang) parsed.lang = 'hi';
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return createInitialState();
+    }
+    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} };
+
+    let state = loadState();
+    let currentTab = 'home';
+    let ledgerSubTab = 'calendar';
+    let viewYear = 2026;
+    let viewMonth = 11;
+    let editingDateKey = TODAY_STR;
+    let selectedAddCat = 'Kids';
+    let filterCat = 'All';
+    let partnerTpl = 'evening';
+    let toastTimer = null;
+    let recognition = null;
+    let activeMicTarget = null;
+
+    const T = () => I18N[state.lang || 'hi'];
+    const fmtQty = n => { const x = Number(n) || 0; return Number.isInteger(x) ? String(x) : String(Math.round(x * 100) / 100); };
+    const fmtMoney = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+    const pad = n => String(n).padStart(2, '0');
+    const fmtKey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+    const fmtMonth = (y, m) => `${y}-${pad(m + 1)}`;
+    const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+    const fmtReadable = k => { const dt = parseKey(k); return `${dt.getDate()} ${T().months[dt.getMonth()]} ${dt.getFullYear()}`; };
+    const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(T().toastCopied); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(T().toastCopied)).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang === 'en' ? 'en' : 'hi';
+      document.documentElement.lang = state.lang;
+      saveState();
+      renderAll();
+      composePartnerMessage();
+      showToast(state.lang === 'en' ? 'Switched to English' : 'हिंदी भाषा चालू हो गई');
+    }
+
+    function getMonthStats(y, m) {
+      const prefix = fmtMonth(y, m);
+      const days = new Date(y, m + 1, 0).getDate();
+      let totalQty = 0, deliveredDays = 0, skippedDays = 0;
+      for (let d = 1; d <= days; d++) {
+        const e = state.entries[`${prefix}-${pad(d)}`];
+        if (!e) continue;
+        if (e.qty === 0 || e.status === 'skipped') skippedDays++;
+        else { totalQty += Number(e.qty); deliveredDays++; }
+      }
+      const totalBill = totalQty * Number(state.settings.rate || 0);
+      const monthPayments = state.payments.filter(p => p.month === prefix);
+      const paidTotal = monthPayments.reduce((a, b) => a + Number(b.amount || 0), 0);
+      return { totalQty, deliveredDays, skippedDays, totalBill, paidTotal, balance: Math.max(0, totalBill - paidTotal), monthPayments };
+    }
+
+    function setEntry(key, qty, note = '') {
+      const q = Math.max(0, Math.round(Number(qty) * 100) / 100);
+      let status = 'default';
+      if (q === 0) status = 'skipped';
+      else if (Math.abs(q - Number(state.settings.defaultQty)) > 0.001) status = 'changed';
+      state.entries[key] = { qty: q, status, note: (note || '').trim() };
+      saveState();
+      renderAll();
+    }
+
+    function parseSpokenQty(text) {
+      const t = text.toLowerCase();
+      if (/नहीं आया|छुट्टी|बंद|zero|skip|nahi aaya|no milk/.test(t)) return 0;
+      const m = t.match(/(\d+(?:\.\d+)?)/);
+      if (m) return parseFloat(m[1]);
+      if (/ढाई|dhai/.test(t)) return 2.5;
+      if (/डेढ़|डेढ|dedh/.test(t)) return 1.5;
+      if (/आधा|पाव|aadha|half/.test(t)) return 0.5;
+      if (/साढ़े\s*तीन|sadhe teen/.test(t)) return 3.5;
+      if (/सवा|sawa/.test(t)) return 1.25;
+      if (/तीन|teen|three/.test(t)) return 3;
+      if (/दो|\bdo\b|two/.test(t)) return 2;
+      if (/एक|\bek\b|one/.test(t)) return 1;
+      if (/चार|char|four/.test(t)) return 4;
+      return null;
+    }
+
+    function handleSmartCommand(raw) {
+      const text = (raw || '').trim();
+      if (!text) return;
+      const lower = text.toLowerCase();
+      if (/पार्टनर|मैसेज|message|partner|bhej|भेजो/.test(lower)) {
+        switchTab('partner');
+        composePartnerMessage();
+        showToast(state.lang === 'en' ? 'Partner message draft ready' : 'पार्टनर मैसेज प्रीव्यू तैयार है');
+        return;
+      }
+      if (/दूध|milk|doodh|किलो|लीटर|पैकेट|kg|litre/.test(lower)) {
+        const qty = parseSpokenQty(lower);
+        if (qty !== null) {
+          setEntry(TODAY_STR, qty, text);
+          showToast(qty === 0
+            ? (state.lang === 'en' ? 'Marked skipped (0) for today' : 'आज दूध की छुट्टी (0) दर्ज हुई')
+            : (state.lang === 'en' ? `Logged ${fmtQty(qty)} ${state.settings.unit} today!` : `आज ${fmtQty(qty)} ${state.settings.unit} दूध दर्ज हुआ!`));
+          return;
+        }
+      }
+      const isKids = /बच्च|डायपर|कॉपी|पेंसिल|स्कूल|खिलौने|kids|diaper|school/.test(lower);
+      const isGrocery = /चीनी|आटा|दाल|चावल|सब्जी|फल|grocery|sugar/.test(lower);
+      const cat = isKids ? 'Kids' : (isGrocery ? 'Grocery' : 'Essentials');
+      state.notes.unshift({ id: 'n_' + Date.now(), text, cat, done: false, createdAt: TODAY_STR });
+      saveState();
+      renderAll();
+      showToast(state.lang === 'en' ? `Added to ${cat} notes!` : `"${cat}" नोट्स में जोड़ा गया!`);
+    }
+
+    function runVoice(targetBtnId, onResult) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast(state.lang === 'en' ? 'Voice input not supported in this browser' : 'इस ब्राउज़र में वॉइस सपोर्ट नहीं है');
+        return;
+      }
+      if (recognition && activeMicTarget === targetBtnId) { recognition.stop(); return; }
+      const btn = document.getElementById(targetBtnId);
+      try {
+        recognition = new SR();
+        recognition.lang = state.lang === 'en' ? 'en-IN' : 'hi-IN';
+        recognition.interimResults = false;
+        recognition.onstart = () => {
+          activeMicTarget = targetBtnId;
+          btn.classList.add('mic-listening', 'bg-rose-600');
+          showToast(state.lang === 'en' ? 'Listening...' : 'सुन रहा हूँ...');
+        };
+        recognition.onresult = e => onResult(e.results[0][0].transcript);
+        recognition.onerror = () => showToast(state.lang === 'en' ? 'Could not hear clearly, retry' : 'आवाज़ साफ़ नहीं मिली');
+        recognition.onend = () => { activeMicTarget = null; btn.classList.remove('mic-listening', 'bg-rose-600'); };
+        recognition.start();
+      } catch (e) { showToast(state.lang === 'en' ? 'Mic unavailable' : 'माइक शुरू नहीं हो सका'); }
+    }
+
+    function showNotificationBanner() {
+      const tr = T();
+      const activeWin = state.settings.checkInWindows.find(w => w.enabled);
+      document.getElementById('notifAppTitle').textContent = tr.notifAppTitle;
+      document.getElementById('notifQuestion').textContent = tr.notifQuestion;
+      document.getElementById('notifSlotTag').textContent = activeWin ? `• ${tr.winLabels[activeWin.id]} ${activeWin.time}` : '';
+      document.getElementById('notifSubtitle').innerHTML = tr.notifSub(fmtQty(state.settings.defaultQty), state.settings.unit, state.settings.quietStart, state.settings.quietEnd);
+      document.getElementById('notifSameBtn').textContent = `Same (${fmtQty(state.settings.defaultQty)})`;
+      document.getElementById('notifBanner').classList.add('show');
+    }
+    const hideNotificationBanner = () => document.getElementById('notifBanner').classList.remove('show');
+
+    function highlightQuickChip(val) {
+      document.querySelectorAll('#quickChips button').forEach(btn => {
+        const match = Math.abs(parseFloat(btn.dataset.qty) - parseFloat(val)) < 0.001;
+        btn.className = match
+          ? 'py-2 rounded-xl text-xs font-bold border border-teal-600 bg-teal-600 text-white'
+          : 'py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700';
+      });
+    }
+    function openEditModal(dateKey) {
+      const tr = T();
+      editingDateKey = dateKey;
+      const ex = state.entries[dateKey];
+      const q = ex ? ex.qty : state.settings.defaultQty;
+      document.getElementById('modalKicker').textContent = tr.modalKicker;
+      document.getElementById('modalDateTitle').textContent = fmtReadable(dateKey);
+      document.getElementById('modalVoiceTitle').textContent = tr.modalVoiceTitle;
+      document.getElementById('voiceStatusText').textContent = tr.modalVoiceHint;
+      document.getElementById('modalUnitLabel').textContent = state.settings.unit;
+      document.getElementById('modalQtyInput').value = q;
+      document.getElementById('modalNoteInput').value = ex ? (ex.note || '') : '';
+      document.getElementById('modalNoteInput').placeholder = tr.modalNotePh;
+      document.getElementById('modalSaveBtn').textContent = tr.save;
+      const chips = document.getElementById('quickChips');
+      chips.innerHTML = '';
+      [0, 0.5, 1, 1.5, 2, 2.5, 3, 4].forEach(v => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.qty = v;
+        b.textContent = v === 0 ? tr.skipChip : `${fmtQty(v)} ${state.settings.unit}`;
+        b.addEventListener('click', () => { document.getElementById('modalQtyInput').value = v; highlightQuickChip(v); });
+        chips.appendChild(b);
+      });
+      highlightQuickChip(q);
+      document.getElementById('editModal').classList.add('open');
+    }
+    const closeEditModal = () => document.getElementById('editModal').classList.remove('open');
+
+    function composePartnerMessage() {
+      const name = state.settings.partnerName || (state.lang === 'en' ? 'Partner' : 'पार्टनर');
+      const pending = state.notes.filter(n => !n.done);
+      const includeItems = document.getElementById('includePendingNotesChk').checked;
+      let msg = '';
+      if (state.lang === 'en') {
+        if (partnerTpl === 'evening') msg = `Hi ${name}, please pick these up on your way home this evening:`;
+        else if (partnerTpl === 'kids') msg = `Hi ${name}, we are running low on a few kids essentials:`;
+        else {
+          const te = state.entries[TODAY_STR];
+          msg = `Hi ${name}, milk update: ${te ? (te.qty === 0 ? 'No milk today.' : `Logged ${fmtQty(te.qty)} ${state.settings.unit} today.`) : `Default ${fmtQty(state.settings.defaultQty)} ${state.settings.unit} planned today.`}`;
+        }
+        if (includeItems && partnerTpl !== 'milk') {
+          msg += pending.length ? '\n' + pending.map(n => `• ${n.text} (${n.cat})`).join('\n') : '\n(No pending items in checklist)';
+        }
+      } else {
+        if (partnerTpl === 'evening') msg = `${name}, शाम को घर आते समय याद से देख लेना:`;
+        else if (partnerTpl === 'kids') msg = `${name}, बच्चों का कुछ ज़रूरी सामान खत्म हो गया है:`;
+        else {
+          const te = state.entries[TODAY_STR];
+          msg = `${name}, दूध अपडेट: ${te ? (te.qty === 0 ? 'आज दूध नहीं आया।' : `आज दूध ${fmtQty(te.qty)} ${state.settings.unit} लिया है।`) : `आज डिफ़ॉल्ट ${fmtQty(state.settings.defaultQty)} ${state.settings.unit} दूध का प्लान है।`}`;
+        }
+        if (includeItems && partnerTpl !== 'milk') {
+          msg += pending.length ? '\n' + pending.map(n => `• ${n.text} (${n.cat})`).join('\n') : '\n(अभी कोई पेंडिंग सामान लिस्ट में नहीं है)';
+        }
+      }
+      document.getElementById('partnerMsgBox').value = msg;
+      updatePartnerLinks();
+    }
+
+    function updatePartnerLinks() {
+      const msg = document.getElementById('partnerMsgBox').value;
+      const phone = (state.settings.partnerPhone || '').replace(/[^\d]/g, '');
+      document.getElementById('partnerWaBtn').href = `${phone ? `https://wa.me/${phone}` : 'https://wa.me/'}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('partnerSmsBtn').href = `sms:${phone}?body=${encodeURIComponent(msg)}`;
+    }
+
+    function renderAll() {
+      const tr = T();
+      const s = state.settings;
+
+      // Header & Lang toggle
+      document.getElementById('headerTitle').textContent = tr.appTitle;
+      document.getElementById('headerMeta').textContent = tr.milkMeta(fmtQty(s.defaultQty), s.unit, s.rate);
+      document.getElementById('simulateNotifLabel').textContent = tr.checkInBtn;
+      document.getElementById('langToggleBtn').textContent = state.lang === 'hi' ? 'EN' : 'हिं';
+      document.getElementById('setLangHiBtn').className = state.lang === 'hi' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+      document.getElementById('setLangEnBtn').className = state.lang === 'en' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+
+      // Bottom Nav
+      document.getElementById('navHome').textContent = tr.nav.home;
+      document.getElementById('navLedger').textContent = tr.nav.ledger;
+      document.getElementById('navNotes').textContent = tr.nav.notes;
+      document.getElementById('navPartner').textContent = tr.nav.partner;
+      document.getElementById('navSettings').textContent = tr.nav.settings;
+
+      // Home Voice bar & chips
+      document.getElementById('voiceBarTitle').textContent = tr.voiceBarTitle;
+      document.getElementById('quickCmdInput').placeholder = tr.cmdPlaceholder;
+      const chipWrap = document.getElementById('cmdChipsWrap');
+      chipWrap.innerHTML = '';
+      tr.cmdChips.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'text-[10px] bg-white/15 hover:bg-white/25 px-2 py-1 rounded-lg whitespace-nowrap transition';
+        b.textContent = c.label;
+        b.addEventListener('click', () => handleSmartCommand(c.cmd));
+        chipWrap.appendChild(b);
+      });
+
+      // Home Today card
+      document.getElementById('todayCardKicker').textContent = tr.todayCardKicker;
+      document.getElementById('todayQtyCaption').textContent = tr.todayQtyCaption;
+      document.getElementById('todayCostCaption').textContent = tr.todayCostCaption;
+      document.getElementById('todayDateLabel').textContent = fmtReadable(TODAY_STR);
+      document.getElementById('todayUnitLabel').textContent = s.unit;
+      document.getElementById('homeSameLabel').textContent = `Same (${fmtQty(s.defaultQty)})`;
+      document.getElementById('homeSkipLabel').textContent = tr.homeSkip;
+      const te = state.entries[TODAY_STR];
+      const badge = document.getElementById('todayStatusBadge');
+      const qtyEl = document.getElementById('todayQtyValue');
+      const costEl = document.getElementById('todayCostValue');
+      if (!te) {
+        badge.textContent = tr.statusPending;
+        badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200';
+        qtyEl.textContent = '—'; costEl.textContent = '₹0';
+      } else if (te.qty === 0 || te.status === 'skipped') {
+        badge.textContent = tr.statusSkipped;
+        badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+        qtyEl.textContent = '0'; costEl.textContent = '₹0';
+      } else if (te.status === 'changed') {
+        badge.textContent = tr.statusChanged;
+        badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+        qtyEl.textContent = fmtQty(te.qty); costEl.textContent = fmtMoney(te.qty * s.rate);
+      } else {
+        badge.textContent = tr.statusSaved;
+        badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200';
+        qtyEl.textContent = fmtQty(te.qty); costEl.textContent = fmtMoney(te.qty * s.rate);
+      }
+      const nWrap = document.getElementById('todayNoteDisplay');
+      if (te && te.note) { document.getElementById('todayNoteText').textContent = te.note; nWrap.classList.remove('hidden'); }
+      else nWrap.classList.add('hidden');
+
+      document.getElementById('homeCheckinTitle').textContent = tr.homeCheckinTitle;
+      const activeWindows = s.checkInWindows.filter(w => w.enabled).map(w => `${tr.winLabels[w.id].split(' ')[0]} ${w.time}`).join(' • ');
+      document.getElementById('homeCheckinSummary').textContent = activeWindows || tr.noCheckinOn;
+      document.getElementById('homeQuietSummary').textContent = `${tr.homeQuietPrefix}: ${s.quietStart} – ${s.quietEnd}`;
+      document.getElementById('openSettingsFromHome').textContent = tr.editBtn;
+
+      const tDt = parseKey(TODAY_STR);
+      const tStats = getMonthStats(tDt.getFullYear(), tDt.getMonth());
+      document.getElementById('homeBillMini').textContent = fmtMoney(tStats.totalBill);
+      document.getElementById('homeBillMiniLabel').textContent = tr.billMini;
+      document.getElementById('homeKidsMini').textContent = tr.itemsCount(state.notes.filter(n => !n.done).length);
+      document.getElementById('homeKidsMiniLabel').textContent = tr.kidsMini;
+      document.getElementById('homePartnerMiniTitle').textContent = tr.partnerMiniTitle;
+      document.getElementById('homePartnerMiniLabel').textContent = tr.partnerMiniSub;
+      document.getElementById('recentHeading').textContent = tr.recentHeading;
+      document.getElementById('goCalendarBtn').textContent = tr.fullCalBtn;
+
+      const recentEl = document.getElementById('recentList');
+      recentEl.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const d = new Date(tDt); d.setDate(tDt.getDate() - i);
+        const key = fmtKey(d.getFullYear(), d.getMonth(), d.getDate());
+        const e = state.entries[key];
+        const dot = !e ? 'bg-blue-400' : (e.qty === 0 ? 'bg-rose-500' : (e.status === 'changed' ? 'bg-amber-500' : 'bg-teal-500'));
+        const row = document.createElement('button');
+        row.className = 'w-full px-4 py-2 flex items-center justify-between hover:bg-slate-50 text-left';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full ${dot} shrink-0"></span>
+            <p class="text-xs font-semibold text-slate-800 truncate">${i === 0 ? tr.todayPrefix : ''}${d.getDate()} ${tr.months[d.getMonth()]} <span class="text-slate-400 font-normal">(${tr.daysShort[d.getDay()]})</span></p>
+          </div>
+          <span class="text-xs font-bold text-slate-900 shrink-0">${!e ? tr.statusPending : (e.qty === 0 ? tr.statusSkipped : `${fmtQty(e.qty)} ${s.unit}`)}</span>`;
+        row.addEventListener('click', () => openEditModal(key));
+        recentEl.appendChild(row);
+      }
+
+      // Ledger & Calendar
+      document.getElementById('subTabCal').textContent = tr.subTabCal;
+      document.getElementById('subTabBill').textContent = tr.subTabBill;
+      document.getElementById('calendarMonthLabel').textContent = `${tr.months[viewMonth]} ${viewYear}`;
+      document.getElementById('calendarTapHint').textContent = tr.calTapHint;
+      document.getElementById('weekdaysRow').innerHTML = tr.weekdaysMonFirst.map(w => `<span>${w}</span>`).join('');
+      document.getElementById('calendarLegend').innerHTML = `
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-teal-100 border border-teal-400"></span>${tr.legend[0]}</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-100 border border-amber-400"></span>${tr.legend[1]}</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-100 border border-rose-400"></span>${tr.legend[2]}</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-white border border-dashed border-blue-400"></span>${tr.legend[3]}</span>`;
+      document.getElementById('autoFillPastLabel').textContent = tr.autoFillPast;
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+      const startOff = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+      for (let i = 0; i < startOff; i++) grid.appendChild(document.createElement('div'));
+      const daysInM = new Date(viewYear, viewMonth + 1, 0).getDate();
+      for (let d = 1; d <= daysInM; d++) {
+        const key = fmtKey(viewYear, viewMonth, d);
+        const e = state.entries[key];
+        let cls = 'h-11 rounded-xl border flex flex-col items-center justify-center leading-tight ';
+        if (!e) cls += 'bg-white border-dashed border-slate-200 text-slate-400';
+        else if (e.qty === 0) cls += 'bg-rose-50 border-rose-300 text-rose-800';
+        else if (e.status === 'changed') cls += 'bg-amber-50 border-amber-300 text-amber-900';
+        else cls += 'bg-teal-50 border-teal-300 text-teal-900';
+        if (key === TODAY_STR) cls += ' ring-2 ring-teal-600 ring-offset-1';
+        const btn = document.createElement('button');
+        btn.className = cls;
+        btn.innerHTML = `<span class="text-xs font-bold">${d}</span><span class="text-[9px] font-semibold">${!e ? '·' : fmtQty(e.qty)}</span>`;
+        btn.addEventListener('click', () => openEditModal(key));
+        grid.appendChild(btn);
+      }
+
+      // Bill
+      const st = getMonthStats(viewYear, viewMonth);
+      document.getElementById('billKicker').textContent = tr.billKicker;
+      document.getElementById('billMonthTitle').textContent = `${tr.months[viewMonth]} ${viewYear}`;
+      document.getElementById('billRateLabel').textContent = `₹${s.rate} / ${s.unit}`;
+      document.getElementById('lblDeliveredDays').textContent = tr.deliveredDays;
+      document.getElementById('lblTotalQty').textContent = tr.totalQty;
+      document.getElementById('lblSkippedDays').textContent = tr.skippedDays;
+      document.getElementById('lblTotalBill').textContent = tr.totalBill;
+      document.getElementById('lblPaidAdvance').textContent = tr.paidAdv;
+      document.getElementById('lblBalance').textContent = tr.balance;
+      document.getElementById('billDeliveredDays').textContent = tr.daysSuffix(st.deliveredDays);
+      document.getElementById('billTotalQty').textContent = `${fmtQty(st.totalQty)} ${s.unit}`;
+      document.getElementById('billSkippedDays').textContent = tr.daysSuffix(st.skippedDays);
+      document.getElementById('billTotalAmount').textContent = fmtMoney(st.totalBill);
+      document.getElementById('billPaidAmount').textContent = `- ${fmtMoney(st.paidTotal)}`;
+      document.getElementById('billBalanceAmount').textContent = fmtMoney(st.balance);
+      document.getElementById('addPayHeading').textContent = tr.addPayHeading;
+      document.getElementById('paymentAmountInput').placeholder = tr.payAmtPh;
+      document.getElementById('paymentNoteInput').placeholder = tr.payNotePh;
+      document.getElementById('addPaymentBtn').textContent = tr.paySaveBtn;
+      document.getElementById('vendorShareHeading').textContent = tr.vendorShareHeading;
+      document.getElementById('copyBillBtn').textContent = tr.copy;
+      document.getElementById('sendBillWaBtn').textContent = tr.sendWa;
+
+      const pList = document.getElementById('paymentsList');
+      pList.innerHTML = '';
+      if (st.monthPayments.length === 0) pList.innerHTML = `<p class="text-slate-400 text-center py-2">${tr.noPayments}</p>`;
+      else st.monthPayments.forEach(p => {
+        const r = document.createElement('div');
+        r.className = 'py-2 flex items-center justify-between';
+        r.innerHTML = `<div><p class="font-semibold text-slate-800">${escapeHtml(p.note)}</p><p class="text-[10px] text-slate-400">${fmtReadable(p.date)}</p></div>
+          <div class="flex items-center gap-2"><span class="font-bold text-emerald-700">${fmtMoney(p.amount)}</span>
+          <button class="text-slate-400 hover:text-rose-600 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>`;
+        r.querySelector('button').addEventListener('click', () => { state.payments = state.payments.filter(x => x.id !== p.id); saveState(); renderAll(); showToast(tr.toastPayDel); });
+        pList.appendChild(r);
+      });
+
+      const billText = state.lang === 'en'
+        ? `Hello ${s.vendorName || ''},\n*Milk Summary (${tr.months[viewMonth]} ${viewYear}):*\n• Delivered: ${st.deliveredDays} days (Skipped: ${st.skippedDays})\n• Total: ${fmtQty(st.totalQty)} ${s.unit} × ₹${s.rate}\n• Total Bill: ${fmtMoney(st.totalBill)}\n• Paid: ${fmtMoney(st.paidTotal)}\n• *Balance: ${fmtMoney(st.balance)}*`
+        : `${s.vendorName ? s.vendorName + ', ' : ''}नमस्ते!\n*${tr.months[viewMonth]} ${viewYear} का दूध हिसाब:*\n• दूध आया: ${st.deliveredDays} दिन (छुट्टी: ${st.skippedDays})\n• कुल दूध: ${fmtQty(st.totalQty)} ${s.unit} × ₹${s.rate}\n• कुल बिल: ${fmtMoney(st.totalBill)}\n• जमा: ${fmtMoney(st.paidTotal)}\n• *बाकी: ${fmtMoney(st.balance)}*`;
+      document.getElementById('whatsappBillPreview').textContent = billText;
+      const vPhone = (s.vendorPhone || '').replace(/[^\d]/g, '');
+      document.getElementById('sendBillWaBtn').href = `${vPhone ? `https://wa.me/${vPhone}` : 'https://wa.me/'}?text=${encodeURIComponent(billText)}`;
+
+      // Notes
+      document.getElementById('notesTitle').textContent = tr.notesTitle;
+      document.getElementById('notesSubtitle').textContent = tr.notesSub;
+      document.getElementById('sendNotesBtnLabel').textContent = tr.sendList;
+      document.getElementById('noteTextInput').placeholder = tr.notePh;
+      document.getElementById('noteAddBtn').textContent = tr.addBtn;
+      document.getElementById('tagPrefixLbl').textContent = tr.tagLbl;
+      document.getElementById('filterAllBtn').textContent = tr.filterAll;
+      document.getElementById('notesListHeading').textContent = tr.notesListHeading;
+      document.getElementById('clearDoneNotesBtn').textContent = tr.clearDone;
+
+      const nList = document.getElementById('notesList');
+      nList.innerHTML = '';
+      const filtered = filterCat === 'All' ? state.notes : state.notes.filter(n => n.cat === filterCat);
+      if (filtered.length === 0) nList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">${tr.noNotes}</p>`;
+      else filtered.forEach(n => {
+        const catColor = n.cat === 'Kids' ? 'bg-amber-100 text-amber-800' : (n.cat === 'Grocery' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700');
+        const r = document.createElement('div');
+        r.className = 'px-4 py-2.5 flex items-center justify-between gap-2';
+        r.innerHTML = `
+          <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+            <input type="checkbox" ${n.done ? 'checked' : ''} class="accent-teal-600 w-4 h-4 shrink-0">
+            <span class="text-xs truncate ${n.done ? 'line-through text-slate-400' : 'font-medium text-slate-800'}">${escapeHtml(n.text)}</span>
+          </label>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${catColor}">${n.cat}</span>
+            <button class="del-note text-slate-400 hover:text-rose-600 p-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>`;
+        r.querySelector('input').addEventListener('change', () => { n.done = !n.done; saveState(); renderAll(); });
+        r.querySelector('.del-note').addEventListener('click', () => { state.notes = state.notes.filter(x => x.id !== n.id); saveState(); renderAll(); });
+        nList.appendChild(r);
+      });
+
+      // Partner
+      document.getElementById('partnerTitle').textContent = tr.partnerTitle;
+      document.getElementById('partnerTargetLabel').textContent = `${tr.partnerTo}: ${s.partnerName || tr.partnerMiniTitle} ${s.partnerPhone ? `(${s.partnerPhone})` : ''}`;
+      document.getElementById('tplEveningBtn').textContent = tr.tplEvening;
+      document.getElementById('tplKidsBtn').textContent = tr.tplKids;
+      document.getElementById('tplMilkBtn').textContent = tr.tplMilk;
+      document.getElementById('includePendingLabel').textContent = tr.includePending;
+      document.getElementById('partnerPreviewLbl').textContent = tr.partnerPreviewLbl;
+      document.getElementById('partnerCopyLbl').textContent = tr.copyShort;
+
+      // Settings
+      document.getElementById('setLangTitle').textContent = tr.setLangTitle;
+      document.getElementById('setLangSub').textContent = tr.setLangSub;
+      document.getElementById('setBaselineTitle').textContent = tr.setBaselineTitle;
+      document.getElementById('lblSetQty').textContent = tr.lblSetQty;
+      document.getElementById('lblSetUnit').textContent = tr.lblSetUnit;
+      document.getElementById('lblSetRate').textContent = tr.lblSetRate;
+      document.getElementById('setCheckinTitle').textContent = tr.setCheckinTitle;
+      document.getElementById('setQuietHeading').textContent = tr.setQuietHeading;
+      document.getElementById('lblQuietStart').textContent = tr.lblQuietStart;
+      document.getElementById('lblQuietEnd').textContent = tr.lblQuietEnd;
+      document.getElementById('setContactsTitle').textContent = tr.setContactsTitle;
+      document.getElementById('lblPartnerName').textContent = tr.lblPartnerName;
+      document.getElementById('lblPartnerPhone').textContent = tr.lblPartnerPhone;
+      document.getElementById('lblVendorName').textContent = tr.lblVendorName;
+      document.getElementById('lblVendorPhone').textContent = tr.lblVendorPhone;
+      document.getElementById('saveSettingsBtn').textContent = tr.saveSettings;
+      document.getElementById('loadSampleBtn').textContent = tr.loadSample;
+      document.getElementById('clearDataBtn').textContent = tr.clearData;
+
+      document.getElementById('settingDefaultQty').value = s.defaultQty;
+      document.getElementById('settingUnit').value = s.unit;
+      document.getElementById('settingRate').value = s.rate;
+      document.getElementById('quietStart').value = s.quietStart;
+      document.getElementById('quietEnd').value = s.quietEnd;
+      document.getElementById('settingPartnerName').value = s.partnerName || '';
+      document.getElementById('settingPartnerPhone').value = s.partnerPhone || '';
+      document.getElementById('settingVendorName').value = s.vendorName || '';
+      document.getElementById('settingVendorPhone').value = s.vendorPhone || '';
+
+      const wList = document.getElementById('checkinWindowsList');
+      wList.innerHTML = '';
+      s.checkInWindows.forEach(w => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2';
+        row.innerHTML = `
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" ${w.enabled ? 'checked' : ''} class="accent-indigo-600 w-4 h-4">
+            <span class="font-medium text-slate-800">${tr.winLabels[w.id]}</span>
+          </label>
+          <input type="time" value="${w.time}" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold">`;
+        row.querySelector('input[type=checkbox]').addEventListener('change', e => { w.enabled = e.target.checked; saveState(); renderAll(); });
+        row.querySelector('input[type=time]').addEventListener('change', e => { w.time = e.target.value; saveState(); renderAll(); });
+        wList.appendChild(row);
+      });
+
+      document.getElementById('confirmTitle').textContent = tr.confirmTitle;
+      document.getElementById('confirmBody').textContent = tr.confirmBody;
+      document.getElementById('confirmCancelBtn').textContent = tr.cancel;
+      document.getElementById('confirmOkBtn').textContent = tr.confirmOk;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchTab(t) {
+      currentTab = t;
+      ['home','ledger','notes','partner','settings'].forEach(id => {
+        document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== t);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const act = b.dataset.tab === t;
+        b.className = act
+          ? 'nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-teal-700 bg-teal-50 font-semibold text-[10px] gap-0.5 transition'
+          : 'nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium text-[10px] gap-0.5 transition';
+      });
+      if (t === 'partner') composePartnerMessage();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setLedgerSubTab(sub) {
+      ledgerSubTab = sub;
+      document.getElementById('view-calendar').classList.toggle('hidden', sub !== 'calendar');
+      document.getElementById('view-bill').classList.toggle('hidden', sub !== 'bill');
+      document.getElementById('subTabCal').className = sub === 'calendar' ? 'py-1.5 rounded-lg text-xs font-semibold bg-white text-teal-800 shadow-sm' : 'py-1.5 rounded-lg text-xs font-medium text-slate-600';
+      document.getElementById('subTabBill').className = sub === 'bill' ? 'py-1.5 rounded-lg text-xs font-semibold bg-white text-teal-800 shadow-sm' : 'py-1.5 rounded-lg text-xs font-medium text-slate-600';
+    }
+
+    // Event Listeners
+    document.getElementById('langToggleBtn').addEventListener('click', () => setLanguage(state.lang === 'hi' ? 'en' : 'hi'));
+    document.getElementById('setLangHiBtn').addEventListener('click', () => setLanguage('hi'));
+    document.getElementById('setLangEnBtn').addEventListener('click', () => setLanguage('en'));
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('subTabCal').addEventListener('click', () => setLedgerSubTab('calendar'));
+    document.getElementById('subTabBill').addEventListener('click', () => setLedgerSubTab('bill'));
+    document.getElementById('goCalendarBtn').addEventListener('click', () => { switchTab('ledger'); setLedgerSubTab('calendar'); });
+    document.getElementById('goBillShortcut').addEventListener('click', () => { switchTab('ledger'); setLedgerSubTab('bill'); });
+    document.getElementById('goNotesShortcut').addEventListener('click', () => switchTab('notes'));
+    document.getElementById('goPartnerShortcut').addEventListener('click', () => switchTab('partner'));
+    document.getElementById('openSettingsFromHome').addEventListener('click', () => switchTab('settings'));
+
+    document.getElementById('quickCmdSendBtn').addEventListener('click', () => {
+      const inp = document.getElementById('quickCmdInput'); handleSmartCommand(inp.value); inp.value = '';
+    });
+    document.getElementById('quickCmdInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { handleSmartCommand(e.target.value); e.target.value = ''; }
+    });
+    document.getElementById('quickCmdMicBtn').addEventListener('click', () => {
+      runVoice('quickCmdMicBtn', t => { document.getElementById('quickCmdInput').value = t; handleSmartCommand(t); });
+    });
+
+    document.getElementById('simulateNotifBtn').addEventListener('click', showNotificationBanner);
+    document.getElementById('notifCloseBtn').addEventListener('click', hideNotificationBanner);
+    document.getElementById('notifSameBtn').addEventListener('click', () => { setEntry(TODAY_STR, state.settings.defaultQty, 'Check-in Same'); hideNotificationBanner(); showToast(T().toastSaved); });
+    document.getElementById('notifChangeBtn').addEventListener('click', () => { hideNotificationBanner(); openEditModal(TODAY_STR); });
+    document.getElementById('notifNoteBtn').addEventListener('click', () => { hideNotificationBanner(); switchTab('notes'); document.getElementById('noteTextInput').focus(); });
+    document.getElementById('notifSnoozeBtn').addEventListener('click', () => { hideNotificationBanner(); showToast(T().toastSnooze); });
+
+    document.getElementById('homeSameBtn').addEventListener('click', () => { setEntry(TODAY_STR, state.settings.defaultQty, ''); showToast(T().toastSaved); });
+    document.getElementById('homeChangeBtn').addEventListener('click', () => openEditModal(TODAY_STR));
+    document.getElementById('homeSkipBtn').addEventListener('click', () => { setEntry(TODAY_STR, 0, 'Skipped'); showToast(T().toastSaved); });
+
+    document.getElementById('prevMonthBtn').addEventListener('click', () => { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderAll(); });
+    document.getElementById('nextMonthBtn').addEventListener('click', () => { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderAll(); });
+    document.getElementById('autoFillPastBtn').addEventListener('click', () => {
+      const days = new Date(viewYear, viewMonth + 1, 0).getDate();
+      let count = 0;
+      for (let d = 1; d <= days; d++) {
+        const k = fmtKey(viewYear, viewMonth, d);
+        if (k < TODAY_STR && !state.entries[k]) { state.entries[k] = { qty: Number(state.settings.defaultQty), status: 'default', note: 'Auto-fill' }; count++; }
+      }
+      if (count) { saveState(); renderAll(); showToast(T().toastAutoFilled(count)); } else showToast(T().toastNoEmpty);
+    });
+    document.getElementById('addPaymentBtn').addEventListener('click', () => {
+      const amt = parseFloat(document.getElementById('paymentAmountInput').value);
+      const note = document.getElementById('paymentNoteInput').value.trim() || 'Payment';
+      if (isNaN(amt) || amt <= 0) return;
+      state.payments.push({ id: 'p_' + Date.now(), date: TODAY_STR, month: fmtMonth(viewYear, viewMonth), amount: amt, note });
+      document.getElementById('paymentAmountInput').value = '';
+      document.getElementById('paymentNoteInput').value = '';
+      saveState(); renderAll(); showToast(T().toastPayAdded);
+    });
+    document.getElementById('copyBillBtn').addEventListener('click', () => copyText(document.getElementById('whatsappBillPreview').textContent));
+
+    document.querySelectorAll('.add-cat-btn').forEach(b => b.addEventListener('click', () => {
+      selectedAddCat = b.dataset.addCat;
+      document.querySelectorAll('.add-cat-btn').forEach(x => {
+        x.className = x.dataset.addCat === selectedAddCat
+          ? 'add-cat-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300'
+          : 'add-cat-btn text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200';
+      });
+    }));
+    document.querySelectorAll('.filter-cat-btn').forEach(b => b.addEventListener('click', () => {
+      filterCat = b.dataset.filterCat;
+      document.querySelectorAll('.filter-cat-btn').forEach(x => {
+        x.className = x.dataset.filterCat === filterCat
+          ? 'filter-cat-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-teal-700 text-white shrink-0'
+          : 'filter-cat-btn text-xs font-medium px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shrink-0';
+      });
+      renderAll();
+    }));
+    document.getElementById('noteAddBtn').addEventListener('click', () => {
+      const txt = document.getElementById('noteTextInput').value.trim();
+      if (!txt) return;
+      state.notes.unshift({ id: 'n_' + Date.now(), text: txt, cat: selectedAddCat, done: false, createdAt: TODAY_STR });
+      document.getElementById('noteTextInput').value = '';
+      saveState(); renderAll(); showToast(T().toastNoteAdded);
+    });
+    document.getElementById('noteVoiceBtn').addEventListener('click', () => {
+      runVoice('noteVoiceBtn', t => {
+        state.notes.unshift({ id: 'n_' + Date.now(), text: t, cat: selectedAddCat, done: false, createdAt: TODAY_STR });
+        saveState(); renderAll(); showToast(T().toastNoteAdded);
+      });
+    });
+    document.getElementById('clearDoneNotesBtn').addEventListener('click', () => {
+      state.notes = state.notes.filter(n => !n.done);
+      saveState(); renderAll();
+    });
+    document.getElementById('sendNotesToPartnerBtn').addEventListener('click', () => { partnerTpl = 'evening'; switchTab('partner'); });
+
+    document.querySelectorAll('.tpl-btn').forEach(b => b.addEventListener('click', () => {
+      partnerTpl = b.dataset.tpl;
+      document.querySelectorAll('.tpl-btn').forEach(x => {
+        x.className = x.dataset.tpl === partnerTpl
+          ? 'tpl-btn text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg'
+          : 'tpl-btn text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg';
+      });
+      composePartnerMessage();
+    }));
+    document.getElementById('includePendingNotesChk').addEventListener('change', composePartnerMessage);
+    document.getElementById('partnerMsgBox').addEventListener('input', updatePartnerLinks);
+    document.getElementById('partnerCopyBtn').addEventListener('click', () => copyText(document.getElementById('partnerMsgBox').value));
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeEditModal);
+    document.getElementById('editModal').addEventListener('click', e => { if (e.target.id === 'editModal') closeEditModal(); });
+    document.getElementById('voiceMicBtn').addEventListener('click', () => {
+      runVoice('voiceMicBtn', t => {
+        const q = parseSpokenQty(t);
+        if (q !== null) {
+          document.getElementById('modalQtyInput').value = q;
+          document.getElementById('modalNoteInput').value = t;
+          document.getElementById('voiceStatusText').textContent = `"${t}" → ${fmtQty(q)} ${state.settings.unit}`;
+          highlightQuickChip(q);
+        }
+      });
+    });
+    document.getElementById('qtyMinusBtn').addEventListener('click', () => {
+      const i = document.getElementById('modalQtyInput');
+      i.value = Math.max(0, Math.round(((parseFloat(i.value) || 0) - 0.5) * 100) / 100);
+      highlightQuickChip(i.value);
+    });
+    document.getElementById('qtyPlusBtn').addEventListener('click', () => {
+      const i = document.getElementById('modalQtyInput');
+      i.value = Math.min(20, Math.round(((parseFloat(i.value) || 0) + 0.5) * 100) / 100);
+      highlightQuickChip(i.value);
+    });
+    document.getElementById('modalSaveBtn').addEventListener('click', () => {
+      const q = parseFloat(document.getElementById('modalQtyInput').value);
+      if (isNaN(q) || q < 0) return;
+      setEntry(editingDateKey, q, document.getElementById('modalNoteInput').value);
+      closeEditModal(); showToast(T().toastSaved);
+    });
+    document.getElementById('modalDeleteBtn').addEventListener('click', () => {
+      delete state.entries[editingDateKey];
+      saveState(); renderAll(); closeEditModal();
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      const dq = parseFloat(document.getElementById('settingDefaultQty').value);
+      const rt = parseFloat(document.getElementById('settingRate').value);
+      if (isNaN(dq) || dq <= 0 || isNaN(rt) || rt <= 0) return;
+      state.settings.defaultQty = dq;
+      state.settings.unit = document.getElementById('settingUnit').value;
+      state.settings.rate = rt;
+      state.settings.quietStart = document.getElementById('quietStart').value;
+      state.settings.quietEnd = document.getElementById('quietEnd').value;
+      state.settings.partnerName = document.getElementById('settingPartnerName').value.trim() || 'Partner';
+      state.settings.partnerPhone = document.getElementById('settingPartnerPhone').value.trim();
+      state.settings.vendorName = document.getElementById('settingVendorName').value.trim();
+      state.settings.vendorPhone = document.getElementById('settingVendorPhone').value.trim();
+      saveState(); renderAll(); showToast(T().toastSettingsSaved);
+    });
+    document.getElementById('loadSampleBtn').addEventListener('click', () => {
+      const keepLang = state.lang;
+      state = createInitialState();
+      state.lang = keepLang;
+      saveState(); renderAll(); showToast(T().toastSample);
+    });
+    document.getElementById('clearDataBtn').addEventListener('click', () => document.getElementById('confirmModal').classList.add('open'));
+    document.getElementById('confirmCancelBtn').addEventListener('click', () => document.getElementById('confirmModal').classList.remove('open'));
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      state.entries = {}; state.payments = []; state.notes = [];
+      saveState(); renderAll(); document.getElementById('confirmModal').classList.remove('open'); showToast(T().toastCleared);
+    });
+
+    renderAll();
+    composePartnerMessage();
+  </script>
+</body>
+</html>
