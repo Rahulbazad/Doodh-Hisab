@@ -82,6 +82,22 @@
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
     }
     .mic-listening { animation: pulse-ring 1.3s infinite; }
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
     .toast-msg {
       opacity: 0;
       transform: translate(-50%, 16px);
@@ -140,9 +156,9 @@
     <header class="bg-teal-800 text-white px-4 pt-3.5 pb-3.5 shrink-0 z-30 shadow-sm">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-            <i data-lucide="milk" class="w-5 h-5 text-white"></i>
-          </div>
+          <button id="openDrawerBtn" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/20 flex items-center justify-center shrink-0 transition" aria-label="Open Menu">
+            <i data-lucide="menu" class="w-5 h-5 text-white"></i>
+          </button>
           <div class="min-w-0">
             <h1 id="headerTitle" class="text-sm sm:text-base font-bold leading-tight tracking-tight truncate">दिनचर्या असिस्टेंट</h1>
             <p id="headerMeta" class="text-[11px] text-teal-100 truncate">दूध: 2 kg/दिन • ₹65/kg</p>
@@ -778,6 +794,95 @@
           <button id="confirmOkBtn" class="bg-rose-600 text-white text-xs font-semibold py-2.5 rounded-xl">हाँ, मिटाएं</button>
         </div>
       </div>
+    </div>
+
+    <!-- Left Side Drawer Menu -->
+    <div id="sideDrawer" class="drawer-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] flex justify-start">
+      <aside class="drawer-panel bg-white w-[82%] max-w-[310px] h-full flex flex-col shadow-2xl overflow-hidden">
+        <!-- Drawer Header -->
+        <div class="bg-teal-800 text-white px-4 py-4 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="milk" class="w-5 h-5 text-white"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="drawerAppTitle" class="text-sm font-bold leading-tight truncate">दिनचर्या असिस्टेंट</p>
+              <p id="drawerAppSub" class="text-[11px] text-teal-100 truncate">Quick Feature Menu</p>
+            </div>
+          </div>
+          <button id="closeDrawerBtn" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" aria-label="Close Menu">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Drawer Body (Categorized Direct Feature Shortcuts) -->
+        <div class="flex-1 overflow-y-auto p-3 space-y-4">
+          <!-- Group 1: Daily & Family -->
+          <div class="space-y-1">
+            <p id="drwGrp1" class="px-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Daily & Family</p>
+            <button data-drawer-action="today" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="home" class="w-4 h-4 text-teal-600 shrink-0"></i>
+              <span id="drwToday">Today & Voice Command</span>
+            </button>
+            <button data-drawer-action="checkin" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+              <span id="drwCheckin">Test Check-In Reminder</span>
+            </button>
+            <button data-drawer-action="notes" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="baby" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <span id="drwNotes">Kids Essentials & Notes</span>
+            </button>
+            <button data-drawer-action="partner" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="send" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span id="drwPartner">Quick Partner Message</span>
+            </button>
+          </div>
+
+          <!-- Group 2: Calendar & Billing -->
+          <div class="space-y-1 border-t border-slate-100 pt-3">
+            <p id="drwGrp2" class="px-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Calendar & Billing</p>
+            <button data-drawer-action="calendar" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="calendar-days" class="w-4 h-4 text-teal-600 shrink-0"></i>
+              <span id="drwCalendar">Monthly Calendar & Add-ons</span>
+            </button>
+            <button data-drawer-action="vacation" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="plane" class="w-4 h-4 text-rose-500 shrink-0"></i>
+              <span id="drwVacation">Vacation Auto-Pause</span>
+            </button>
+            <button data-drawer-action="bill" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="receipt-indian-rupee" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span id="drwBill">Monthly Bill & WhatsApp Share</span>
+            </button>
+          </div>
+
+          <!-- Group 3: Setup, Backup & Guide -->
+          <div class="space-y-1 border-t border-slate-100 pt-3">
+            <p id="drwGrp3" class="px-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Setup, Backup & Guide</p>
+            <button data-drawer-action="baseline" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-600 shrink-0"></i>
+              <span id="drwBaseline">Milk Baseline & AM/PM Split</span>
+            </button>
+            <button data-drawer-action="rates" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="trending-up" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <span id="drwRates">Mid-Month Rate Revision</span>
+            </button>
+            <button data-drawer-action="backup" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-600 shrink-0"></i>
+              <span id="drwBackup">JSON Backup & Restore</span>
+            </button>
+            <button data-drawer-action="guide" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="book-open" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+              <span id="drwGuide">4-Step Onboarding Guide</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="border-t border-slate-100 px-4 py-2.5 bg-slate-50 flex items-center justify-between text-[11px] text-slate-500 shrink-0">
+          <span>Offline-First • Local Data</span>
+          <span id="drawerLangPill" class="font-bold text-teal-700">हिं</span>
+        </div>
+      </aside>
     </div>
 
     <div id="toastMsg" class="toast-msg fixed bottom-20 left-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap max-w-[90vw] truncate"></div>
@@ -2563,6 +2668,115 @@
       sheet.addEventListener('mousedown', e => { startX = e.clientX; });
       sheet.addEventListener('mouseup', e => handleSwipeEnd(e.clientX));
     })();
+
+    // Left Side Drawer Logic
+    const DRAWER_LABELS = {
+      hi: {
+        sub: 'क्विक फ़ीचर मेन्यू',
+        g1: 'रोज़ाना और परिवार', g2: 'हिसाब और बिल', g3: 'सेटिंग्स, बैकअप और गाइड',
+        today: 'आज का दूध और वॉइस कमांड', checkin: 'चेक-इन रिमाइंडर टेस्ट', notes: 'बच्चों और घर के नोट्स', partner: 'पार्टनर को त्वरित मैसेज',
+        calendar: 'मासिक कैलेंडर और एक्स्ट्रा', vacation: 'वेकेशन ऑटो-पॉज़ (छुट्टी)', bill: 'मासिक बिल और WhatsApp',
+        baseline: 'दूध बेसलाइन और AM/PM स्प्लिट', rates: 'मिड-मंथ रेट बदलाव', backup: 'JSON बैकअप और रीस्टोर', guide: '4-स्टेप ऑनबोर्डिंग गाइड'
+      },
+      en: {
+        sub: 'Quick Feature Menu',
+        g1: 'Daily & Family', g2: 'Calendar & Billing', g3: 'Setup, Backup & Guide',
+        today: 'Today & Voice Command', checkin: 'Test Check-In Reminder', notes: 'Kids Essentials & Notes', partner: 'Quick Partner Message',
+        calendar: 'Monthly Calendar & Add-ons', vacation: 'Vacation Auto-Pause', bill: 'Monthly Bill & WhatsApp',
+        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'JSON Backup & Restore', guide: '4-Step Onboarding Guide'
+      },
+      hinglish: {
+        sub: 'Quick Feature Menu',
+        g1: 'Daily & Family', g2: 'Calendar & Billing', g3: 'Setup, Backup & Guide',
+        today: 'Aaj ka Doodh & Voice', checkin: 'Check-In Reminder Test', notes: 'Kids & Home Notes', partner: 'Partner Quick Message',
+        calendar: 'Monthly Calendar & Add-ons', vacation: 'Vacation Auto-Pause', bill: 'Monthly Bill & WhatsApp',
+        baseline: 'Milk Baseline & AM/PM Split', rates: 'Mid-Month Rate Revision', backup: 'JSON Backup & Restore', guide: '4-Step Onboarding Guide'
+      },
+      te: {
+        sub: 'త్వరిత ఫీచర్ మెనూ',
+        g1: 'రోజువారీ & కుటుంబం', g2: 'క్యాలెండర్ & బిల్లు', g3: 'సెట్టింగ్స్, బ్యాకప్ & గైడ్',
+        today: 'ఈరోజు పాలు & వాయిస్', checkin: 'చెక్-ఇన్ రిమైండర్ టెస్ట్', notes: 'పిల్లలు & ఇంటి నోట్స్', partner: 'పార్ట్నర్ త్వరిత మెసేజ్',
+        calendar: 'నెలవారీ క్యాలెండర్', vacation: 'వెకేషన్ ఆటో-పాజ్', bill: 'నెలవారీ బిల్లు & WhatsApp',
+        baseline: 'పాల డిఫాల్ట్ & AM/PM', rates: 'మిడ్-మంత్ ధర మార్పు', backup: 'JSON బ్యాకప్ & రీస్టోర్', guide: '4-స్టెప్ గైడ్'
+      }
+    };
+
+    function updateDrawerLabels() {
+      const dl = DRAWER_LABELS[state.lang] || DRAWER_LABELS.hi;
+      document.getElementById('drawerAppTitle').textContent = T().appTitle;
+      document.getElementById('drawerAppSub').textContent = dl.sub;
+      document.getElementById('drawerLangPill').textContent = LANG_BADGE[state.lang] || 'हिं';
+      document.getElementById('drwGrp1').textContent = dl.g1;
+      document.getElementById('drwGrp2').textContent = dl.g2;
+      document.getElementById('drwGrp3').textContent = dl.g3;
+      document.getElementById('drwToday').textContent = dl.today;
+      document.getElementById('drwCheckin').textContent = dl.checkin;
+      document.getElementById('drwNotes').textContent = dl.notes;
+      document.getElementById('drwPartner').textContent = dl.partner;
+      document.getElementById('drwCalendar').textContent = dl.calendar;
+      document.getElementById('drwVacation').textContent = dl.vacation;
+      document.getElementById('drwBill').textContent = dl.bill;
+      document.getElementById('drwBaseline').textContent = dl.baseline;
+      document.getElementById('drwRates').textContent = dl.rates;
+      document.getElementById('drwBackup').textContent = dl.backup;
+      document.getElementById('drwGuide').textContent = dl.guide;
+    }
+
+    function openDrawer() {
+      updateDrawerLabels();
+      document.getElementById('sideDrawer').classList.add('open');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeDrawer() {
+      document.getElementById('sideDrawer').classList.remove('open');
+    }
+
+    function scrollToElement(id) {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('sideDrawer').addEventListener('click', e => {
+      if (e.target.id === 'sideDrawer') closeDrawer();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // Swipe-left on drawer to close
+    (function attachDrawerSwipe() {
+      const panel = document.querySelector('#sideDrawer .drawer-panel');
+      if (!panel) return;
+      let sx = null;
+      panel.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; }, { passive: true });
+      panel.addEventListener('touchend', e => {
+        if (sx !== null && (e.changedTouches[0].clientX - sx) < -45) closeDrawer();
+        sx = null;
+      }, { passive: true });
+    })();
+
+    document.querySelectorAll('.drawer-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.drawerAction;
+        closeDrawer();
+        const mainEl = document.querySelector('main');
+        if (act === 'today') { switchTab('home'); if (mainEl) mainEl.scrollTop = 0; }
+        else if (act === 'checkin') { switchTab('home'); showNotificationBanner(); }
+        else if (act === 'notes') { switchTab('notes'); if (mainEl) mainEl.scrollTop = 0; }
+        else if (act === 'partner') { switchTab('partner'); if (mainEl) mainEl.scrollTop = 0; }
+        else if (act === 'calendar') { switchTab('ledger'); setLedgerSubTab('calendar'); if (mainEl) mainEl.scrollTop = 0; }
+        else if (act === 'vacation') { switchTab('ledger'); setLedgerSubTab('calendar'); scrollToElement('vacTitle'); }
+        else if (act === 'bill') { switchTab('ledger'); setLedgerSubTab('bill'); if (mainEl) mainEl.scrollTop = 0; }
+        else if (act === 'baseline') { switchTab('settings'); scrollToElement('setBaselineTitle'); }
+        else if (act === 'rates') { switchTab('settings'); scrollToElement('revDateInput'); }
+        else if (act === 'backup') { switchTab('settings'); scrollToElement('exportBackupBtn'); }
+        else if (act === 'guide') { openOnboarding(0); }
+      });
+    });
 
     renderAll();
     composePartnerMessage();
