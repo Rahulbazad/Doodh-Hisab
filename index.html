@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>दिनचर्या / Dincharya — Adaptive Routine & Family Assistant</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="if(window.lucide)lucide.createIcons();"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2673,7 +2673,7 @@
       document.getElementById('confirmCancelBtn').textContent = tr.cancel;
       document.getElementById('confirmOkBtn').textContent = tr.confirmOk;
 
-      if (window.lucide) lucide.createIcons();
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
 
     const ALL_PAGES = ['home','ledger','notes','partner','settings','stock','vacation','rates','backup','services'];
@@ -2697,7 +2697,7 @@
       if (t === 'partner') composePartnerMessage();
       if (t === 'stock') renderStockReorder();
       if (t === 'services') renderServicesPage();
-      if (window.lucide) lucide.createIcons();
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
 
     function setLedgerSubTab(sub) {
@@ -2925,7 +2925,7 @@
       document.getElementById('onboardPrevBtn').style.visibility = onboardStep === 0 ? 'hidden' : 'visible';
       document.getElementById('onboardSkipBtn').textContent = tr.onboardSkip;
       document.getElementById('onboardNextBtn').textContent = onboardStep === steps.length - 1 ? tr.onboardDone : tr.onboardNext;
-      if (window.lucide) lucide.createIcons();
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
 
     function openOnboarding(startAt = 0) {
@@ -3162,7 +3162,7 @@
     function openDrawer() {
       updateDrawerLabels();
       document.getElementById('sideDrawer').classList.add('open');
-      if (window.lucide) lucide.createIcons();
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
     function closeDrawer() {
       document.getElementById('sideDrawer').classList.remove('open');
@@ -3513,7 +3513,7 @@
       // Update Home banner summary
       const hmSub = document.getElementById('homeServicesSub');
       if (hmSub) hmSub.textContent = `${list.length} active • Services: ${fmtMoney(svcTotalGross)} • Total due: ${fmtMoney(grandDue)}`;
-      if (window.lucide) lucide.createIcons();
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
 
     document.getElementById('goServicesShortcut').addEventListener('click', () => switchTab('services'));
@@ -3547,11 +3547,28 @@
       showToast(`${name} added!`);
     });
 
+    // Guaranteed Icon Rendering Fix (prevents blank icons on first load on Android/iOS)
+    function ensureLucideIcons(attempt = 0) {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try { window.lucide.createIcons(); } catch (e) {}
+        return;
+      }
+      if (attempt < 40) {
+        setTimeout(() => ensureLucideIcons(attempt + 1), 150);
+      }
+    }
+    window.addEventListener('DOMContentLoaded', () => ensureLucideIcons());
+    window.addEventListener('load', () => ensureLucideIcons());
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) ensureLucideIcons();
+    });
+
     renderAll();
     composePartnerMessage();
     if (state.settings.showOnboarding) {
       openOnboarding(0);
     }
+    ensureLucideIcons();
 
     // Register PWA Service Worker (enables Android Chrome Install app)
     try {
