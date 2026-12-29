@@ -249,44 +249,6 @@
           </div>
         </div>
 
-        <!-- Dairy Stock, Consumption & Auto-Reorder Card -->
-        <div id="stockReorderCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-semibold text-teal-700 flex items-center gap-1">
-                <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
-                <span id="stockCardTitle">डेयरी स्टॉक और ऑटो-रीऑर्डर</span>
-              </p>
-              <p id="stockCardSub" class="text-[11px] text-slate-500">खपत के हिसाब से बचे दिन और वेंडर ऑर्डर</p>
-            </div>
-            <span id="stockAlertBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">OK</span>
-          </div>
-
-          <!-- Smart Consumption / Wastage Insight Pill -->
-          <div id="wastageInsightPill" class="hidden text-[11px] bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 flex items-start gap-2">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5"></i>
-            <span id="wastageInsightText"></span>
-          </div>
-
-          <!-- 4 Stock Items Grid -->
-          <div id="stockItemsGrid" class="grid grid-cols-2 gap-2"></div>
-
-          <!-- Auto-Draft Vendor Reorder Actions -->
-          <div id="reorderActionBox" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-2">
-            <p id="reorderDraftPreview" class="text-[11px] text-slate-700 leading-relaxed whitespace-pre-wrap"></p>
-            <div class="grid grid-cols-2 gap-2">
-              <a id="reorderWaBtn" href="#" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
-                <i data-lucide="send" class="w-3 h-3"></i>
-                <span id="reorderWaLbl">वेंडर को WhatsApp</span>
-              </a>
-              <a id="reorderSmsBtn" href="#" class="bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
-                <i data-lucide="message-square" class="w-3 h-3"></i>
-                <span id="reorderSmsLbl">वेंडर को SMS</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
         <!-- Adaptive Check-in & Quiet Hours Snapshot -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-center justify-between gap-3">
           <div class="flex items-start gap-2.5 min-w-0">
@@ -304,22 +266,39 @@
           </button>
         </div>
 
-        <!-- Family Shortcuts Row -->
-        <div class="grid grid-cols-3 gap-2">
-          <button id="goBillShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-teal-300 transition">
-            <i data-lucide="indian-rupee" class="w-4 h-4 text-teal-600 mb-1"></i>
-            <p id="homeBillMini" class="text-sm font-bold text-slate-900">₹0</p>
-            <p id="homeBillMiniLabel" class="text-[10px] text-slate-500">मासिक बिल</p>
+        <!-- Clean 2x2 Quick Page Cards -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="goStockShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-teal-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
+            <div>
+              <i data-lucide="package-check" class="w-4 h-4 text-emerald-600 mb-1"></i>
+              <p id="homeStockMini" class="text-sm font-bold text-slate-900">Stock</p>
+              <p class="text-[10px] text-slate-500">Dairy & Reorder</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0 mt-0.5"></i>
           </button>
-          <button id="goNotesShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-amber-300 transition">
-            <i data-lucide="baby" class="w-4 h-4 text-amber-600 mb-1"></i>
-            <p id="homeKidsMini" class="text-sm font-bold text-slate-900">0</p>
-            <p id="homeKidsMiniLabel" class="text-[10px] text-slate-500">बच्चों/घर के नोट्स</p>
+          <button id="goBillShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-teal-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
+            <div>
+              <i data-lucide="indian-rupee" class="w-4 h-4 text-teal-600 mb-1"></i>
+              <p id="homeBillMini" class="text-sm font-bold text-slate-900">₹0</p>
+              <p id="homeBillMiniLabel" class="text-[10px] text-slate-500">मासिक बिल</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0 mt-0.5"></i>
           </button>
-          <button id="goPartnerShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-emerald-300 transition">
-            <i data-lucide="send" class="w-4 h-4 text-emerald-600 mb-1"></i>
-            <p id="homePartnerMiniTitle" class="text-sm font-bold text-slate-900">पार्टनर</p>
-            <p id="homePartnerMiniLabel" class="text-[10px] text-slate-500">त्वरित मैसेज</p>
+          <button id="goNotesShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-amber-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
+            <div>
+              <i data-lucide="baby" class="w-4 h-4 text-amber-600 mb-1"></i>
+              <p id="homeKidsMini" class="text-sm font-bold text-slate-900">0</p>
+              <p id="homeKidsMiniLabel" class="text-[10px] text-slate-500">बच्चों/घर के नोट्स</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0 mt-0.5"></i>
+          </button>
+          <button id="goPartnerShortcut" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm text-left hover:border-emerald-400 active:scale-[0.98] transition flex items-start justify-between gap-2">
+            <div>
+              <i data-lucide="send" class="w-4 h-4 text-emerald-600 mb-1"></i>
+              <p id="homePartnerMiniTitle" class="text-sm font-bold text-slate-900">पार्टनर</p>
+              <p id="homePartnerMiniLabel" class="text-[10px] text-slate-500">त्वरित मैसेज</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0 mt-0.5"></i>
           </button>
         </div>
 
@@ -363,29 +342,7 @@
             <span id="autoFillPastLabel">खाली बीते दिन ऑटो-फिल करें</span>
           </button>
 
-          <!-- Vacation Auto-Pause Card -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 id="vacTitle" class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                <i data-lucide="plane" class="w-4 h-4 text-rose-500"></i>
-                <span>वेकेशन ऑटो-पॉज़ (Vacation Pause)</span>
-              </h3>
-              <span class="text-[10px] text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full font-semibold">Auto 0</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label for="vacStartInput" class="block text-[10px] text-slate-500 mb-0.5">From</label>
-                <input id="vacStartInput" type="date" value="2026-12-30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
-              </div>
-              <div>
-                <label for="vacEndInput" class="block text-[10px] text-slate-500 mb-0.5">To</label>
-                <input id="vacEndInput" type="date" value="2027-01-02" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
-              </div>
-            </div>
-            <button id="applyVacationBtn" class="w-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold py-2 rounded-xl transition">
-              छुट्टी / पॉज़ लागू करें (Apply Pause)
-            </button>
-          </div>
+
         </div>
 
         <div id="view-bill" class="hidden space-y-3.5">
@@ -614,18 +571,6 @@
             </div>
           </div>
 
-          <!-- Mid-Month Rate Revision -->
-          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2">
-            <p class="text-xs font-bold text-amber-900">मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)</p>
-            <p class="text-[10px] text-amber-800/80">पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।</p>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="revDateInput" type="date" value="2026-12-16" class="bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-medium">
-              <input id="revRateInput" type="number" min="1" placeholder="नया रेट (₹)" class="bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
-            </div>
-            <button type="button" id="addRateRevBtn" class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-1.5 rounded-lg transition">नया रेट जोड़ें</button>
-            <div id="rateHistoryList" class="text-[11px] text-slate-700 space-y-1"></div>
-          </div>
-
           <!-- Auto-Reorder Alert Threshold -->
           <div class="flex items-center justify-between gap-3 pt-1 border-t border-slate-100">
             <div>
@@ -690,6 +635,161 @@
           <button id="saveSettingsBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">सभी सेटिंग्स सेव करें</button>
         </div>
 
+        <!-- Sub-Pages Quick Links -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100 overflow-hidden">
+          <button id="openRatesPageBtn" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 text-left transition">
+            <span class="flex items-center gap-2.5 text-xs font-semibold text-slate-800">
+              <i data-lucide="trending-up" class="w-4 h-4 text-amber-600"></i>
+              Mid-Month Rate Revision
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </button>
+          <button id="openVacationPageBtn" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 text-left transition">
+            <span class="flex items-center gap-2.5 text-xs font-semibold text-slate-800">
+              <i data-lucide="plane" class="w-4 h-4 text-rose-500"></i>
+              Vacation Auto-Pause
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </button>
+          <button id="openBackupPageBtn" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 text-left transition">
+            <span class="flex items-center gap-2.5 text-xs font-semibold text-slate-800">
+              <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-600"></i>
+              Backup, Restore & Reset Data
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </button>
+        </div>
+
+
+      </section>
+
+      <!-- DEDICATED PAGE: DAIRY STOCK & AUTO-REORDER -->
+      <section id="tab-stock" class="hidden space-y-3.5">
+        <div class="flex items-center gap-2">
+          <button data-back-to="home" class="subpage-back-btn p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition" aria-label="Back">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Dairy Stock & Auto-Reorder</h2>
+            <p class="text-[11px] text-slate-500">Dedicated stock & vendor order page</p>
+          </div>
+        </div>
+        <!-- Dairy Stock, Consumption & Auto-Reorder Card -->
+        <div id="stockReorderCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold text-teal-700 flex items-center gap-1">
+                <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
+                <span id="stockCardTitle">डेयरी स्टॉक और ऑटो-रीऑर्डर</span>
+              </p>
+              <p id="stockCardSub" class="text-[11px] text-slate-500">खपत के हिसाब से बचे दिन और वेंडर ऑर्डर</p>
+            </div>
+            <span id="stockAlertBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">OK</span>
+          </div>
+
+          <!-- Smart Consumption / Wastage Insight Pill -->
+          <div id="wastageInsightPill" class="hidden text-[11px] bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 flex items-start gap-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5"></i>
+            <span id="wastageInsightText"></span>
+          </div>
+
+          <!-- 4 Stock Items Grid -->
+          <div id="stockItemsGrid" class="grid grid-cols-2 gap-2"></div>
+
+          <!-- Auto-Draft Vendor Reorder Actions -->
+          <div id="reorderActionBox" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-2">
+            <p id="reorderDraftPreview" class="text-[11px] text-slate-700 leading-relaxed whitespace-pre-wrap"></p>
+            <div class="grid grid-cols-2 gap-2">
+              <a id="reorderWaBtn" href="#" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+                <i data-lucide="send" class="w-3 h-3"></i>
+                <span id="reorderWaLbl">वेंडर को WhatsApp</span>
+              </a>
+              <a id="reorderSmsBtn" href="#" class="bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+                <i data-lucide="message-square" class="w-3 h-3"></i>
+                <span id="reorderSmsLbl">वेंडर को SMS</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+
+      </section>
+
+      <!-- DEDICATED PAGE: VACATION AUTO-PAUSE -->
+      <section id="tab-vacation" class="hidden space-y-3.5">
+        <div class="flex items-center gap-2">
+          <button data-back-to="ledger" class="subpage-back-btn p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition" aria-label="Back">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Vacation Auto-Pause</h2>
+            <p class="text-[11px] text-slate-500">Pause multiple dates in one click</p>
+          </div>
+        </div>
+          <!-- Vacation Auto-Pause Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 id="vacTitle" class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                <i data-lucide="plane" class="w-4 h-4 text-rose-500"></i>
+                <span>वेकेशन ऑटो-पॉज़ (Vacation Pause)</span>
+              </h3>
+              <span class="text-[10px] text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full font-semibold">Auto 0</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="vacStartInput" class="block text-[10px] text-slate-500 mb-0.5">From</label>
+                <input id="vacStartInput" type="date" value="2026-12-30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
+              </div>
+              <div>
+                <label for="vacEndInput" class="block text-[10px] text-slate-500 mb-0.5">To</label>
+                <input id="vacEndInput" type="date" value="2027-01-02" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
+              </div>
+            </div>
+            <button id="applyVacationBtn" class="w-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold py-2 rounded-xl transition">
+              छुट्टी / पॉज़ लागू करें (Apply Pause)
+            </button>
+          </div>
+      </section>
+
+      <!-- DEDICATED PAGE: MID-MONTH RATE REVISION -->
+      <section id="tab-rates" class="hidden space-y-3.5">
+        <div class="flex items-center gap-2">
+          <button data-back-to="settings" class="subpage-back-btn p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition" aria-label="Back">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Mid-Month Rate Revision</h2>
+            <p class="text-[11px] text-slate-500">Change milk price from a specific date</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <!-- Mid-Month Rate Revision -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2">
+            <p class="text-xs font-bold text-amber-900">मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)</p>
+            <p class="text-[10px] text-amber-800/80">पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="revDateInput" type="date" value="2026-12-16" class="bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-medium">
+              <input id="revRateInput" type="number" min="1" placeholder="नया रेट (₹)" class="bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
+            </div>
+            <button type="button" id="addRateRevBtn" class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-1.5 rounded-lg transition">नया रेट जोड़ें</button>
+            <div id="rateHistoryList" class="text-[11px] text-slate-700 space-y-1"></div>
+          </div>
+
+
+        </div>
+      </section>
+
+      <!-- DEDICATED PAGE: BACKUP & DATA -->
+      <section id="tab-backup" class="hidden space-y-3.5">
+        <div class="flex items-center gap-2">
+          <button data-back-to="settings" class="subpage-back-btn p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition" aria-label="Back">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Backup, Restore & Data</h2>
+            <p class="text-[11px] text-slate-500">Export JSON backup or reset records</p>
+          </div>
+        </div>
         <!-- JSON Backup & Restore -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
           <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
@@ -710,7 +810,6 @@
           <button id="clearDataBtn" class="bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-semibold py-2.5 rounded-xl">सारा डेटा मिटाएं</button>
         </div>
       </section>
-
     </main>
 
     <!-- Bottom Navigation Bar -->
@@ -2323,18 +2422,26 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    const ALL_PAGES = ['home','ledger','notes','partner','settings','stock','vacation','rates','backup'];
+    const SUBPAGE_PARENT = { stock: 'home', vacation: 'ledger', rates: 'settings', backup: 'settings' };
+
     function switchTab(t) {
       currentTab = t;
-      ['home','ledger','notes','partner','settings'].forEach(id => {
-        document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== t);
+      ALL_PAGES.forEach(id => {
+        const el = document.getElementById(`tab-${id}`);
+        if (el) el.classList.toggle('hidden', id !== t);
       });
+      const navActive = SUBPAGE_PARENT[t] || t;
       document.querySelectorAll('.nav-btn').forEach(b => {
-        const act = b.dataset.tab === t;
+        const act = b.dataset.tab === navActive;
         b.className = act
           ? 'nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-teal-700 bg-teal-50 font-semibold text-[10px] gap-0.5 transition'
           : 'nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium text-[10px] gap-0.5 transition';
       });
+      const mainEl = document.querySelector('main');
+      if (mainEl) mainEl.scrollTop = 0;
       if (t === 'partner') composePartnerMessage();
+      if (t === 'stock') renderStockReorder();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2360,6 +2467,11 @@
     document.getElementById('subTabCal').addEventListener('click', () => setLedgerSubTab('calendar'));
     document.getElementById('subTabBill').addEventListener('click', () => setLedgerSubTab('bill'));
     document.getElementById('goCalendarBtn').addEventListener('click', () => { switchTab('ledger'); setLedgerSubTab('calendar'); });
+    document.getElementById('goStockShortcut').addEventListener('click', () => switchTab('stock'));
+    document.getElementById('openRatesPageBtn').addEventListener('click', () => switchTab('rates'));
+    document.getElementById('openVacationPageBtn').addEventListener('click', () => switchTab('vacation'));
+    document.getElementById('openBackupPageBtn').addEventListener('click', () => switchTab('backup'));
+    document.querySelectorAll('.subpage-back-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.backTo || 'home')));
     document.getElementById('goBillShortcut').addEventListener('click', () => { switchTab('ledger'); setLedgerSubTab('bill'); });
     document.getElementById('goNotesShortcut').addEventListener('click', () => switchTab('notes'));
     document.getElementById('goPartnerShortcut').addEventListener('click', () => switchTab('partner'));
@@ -2834,17 +2946,17 @@
         const act = btn.dataset.drawerAction;
         closeDrawer();
         const mainEl = document.querySelector('main');
-        if (act === 'today') { switchTab('home'); if (mainEl) mainEl.scrollTop = 0; }
-        else if (act === 'stock') { switchTab('home'); scrollToElement('stockReorderCard'); }
+        if (act === 'today') { switchTab('home'); }
+        else if (act === 'stock') { switchTab('stock'); }
         else if (act === 'checkin') { switchTab('home'); showNotificationBanner(); }
-        else if (act === 'notes') { switchTab('notes'); if (mainEl) mainEl.scrollTop = 0; }
-        else if (act === 'partner') { switchTab('partner'); if (mainEl) mainEl.scrollTop = 0; }
-        else if (act === 'calendar') { switchTab('ledger'); setLedgerSubTab('calendar'); if (mainEl) mainEl.scrollTop = 0; }
-        else if (act === 'vacation') { switchTab('ledger'); setLedgerSubTab('calendar'); scrollToElement('vacTitle'); }
-        else if (act === 'bill') { switchTab('ledger'); setLedgerSubTab('bill'); if (mainEl) mainEl.scrollTop = 0; }
+        else if (act === 'notes') { switchTab('notes'); }
+        else if (act === 'partner') { switchTab('partner'); }
+        else if (act === 'calendar') { switchTab('ledger'); setLedgerSubTab('calendar'); }
+        else if (act === 'vacation') { switchTab('vacation'); }
+        else if (act === 'bill') { switchTab('ledger'); setLedgerSubTab('bill'); }
         else if (act === 'baseline') { switchTab('settings'); scrollToElement('setBaselineTitle'); }
-        else if (act === 'rates') { switchTab('settings'); scrollToElement('revDateInput'); }
-        else if (act === 'backup') { switchTab('settings'); scrollToElement('exportBackupBtn'); }
+        else if (act === 'rates') { switchTab('rates'); }
+        else if (act === 'backup') { switchTab('backup'); }
         else if (act === 'guide') { openOnboarding(0); }
       });
     });
@@ -2905,11 +3017,14 @@
       });
 
       const badge = document.getElementById('stockAlertBadge');
+      const hmStk = document.getElementById('homeStockMini');
       if (lowItems.length > 0) {
         badge.textContent = `${sl.low} (${lowItems.length})`;
+        if (hmStk) hmStk.textContent = `${sl.low} (${lowItems.length})`;
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 shrink-0';
       } else {
         badge.textContent = sl.ok;
+        if (hmStk) hmStk.textContent = sl.ok;
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
       }
 
