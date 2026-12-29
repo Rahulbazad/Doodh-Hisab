@@ -8,10 +8,10 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Inter', system-ui, -apple-system, sans-serif;
       background: #e2e8f0;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
@@ -308,6 +308,30 @@
             <i data-lucide="sparkles" class="w-4 h-4 text-teal-600"></i>
             <span id="autoFillPastLabel">खाली बीते दिन ऑटो-फिल करें</span>
           </button>
+
+          <!-- Vacation Auto-Pause Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 id="vacTitle" class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                <i data-lucide="plane" class="w-4 h-4 text-rose-500"></i>
+                <span>वेकेशन ऑटो-पॉज़ (Vacation Pause)</span>
+              </h3>
+              <span class="text-[10px] text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full font-semibold">Auto 0</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="vacStartInput" class="block text-[10px] text-slate-500 mb-0.5">From</label>
+                <input id="vacStartInput" type="date" value="2026-12-30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
+              </div>
+              <div>
+                <label for="vacEndInput" class="block text-[10px] text-slate-500 mb-0.5">To</label>
+                <input id="vacEndInput" type="date" value="2027-01-02" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-medium">
+              </div>
+            </div>
+            <button id="applyVacationBtn" class="w-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold py-2 rounded-xl transition">
+              छुट्टी / पॉज़ लागू करें (Apply Pause)
+            </button>
+          </div>
         </div>
 
         <div id="view-bill" class="hidden space-y-3.5">
@@ -323,6 +347,9 @@
               <div class="flex justify-between"><span id="lblDeliveredDays" class="text-slate-600">दूध आने के दिन</span><span id="billDeliveredDays" class="font-semibold">0</span></div>
               <div class="flex justify-between"><span id="lblTotalQty" class="text-slate-600">कुल मात्रा</span><span id="billTotalQty" class="font-semibold">0 kg</span></div>
               <div class="flex justify-between"><span id="lblSkippedDays" class="text-slate-600">छुट्टी वाले दिन</span><span id="billSkippedDays" class="font-semibold text-rose-600">0</span></div>
+              <div class="flex justify-between"><span id="lblAddonsTotal" class="text-slate-600">डेयरी एक्स्ट्रा (दही/पनीर/घी)</span><span id="billAddonsAmount" class="font-semibold text-indigo-700">₹0</span></div>
+              <div class="flex justify-between"><span id="lblPrevBal" class="text-slate-600">पिछला बाकी (Carry-forward)</span><span id="billPrevBalAmount" class="font-semibold text-slate-700">₹0</span></div>
+              <div id="billIssuesRow" class="hidden flex justify-between text-amber-700"><span>क्वालिटी अलर्ट (Sour/Short)</span><span id="billIssuesCount" class="font-semibold">0</span></div>
               <div class="border-t border-slate-200 pt-1.5 flex justify-between text-sm"><span id="lblTotalBill" class="font-bold">कुल बिल</span><span id="billTotalAmount" class="font-bold text-teal-700">₹0</span></div>
               <div class="flex justify-between text-emerald-700"><span id="lblPaidAdvance">जमा / एडवांस</span><span id="billPaidAmount" class="font-semibold">- ₹0</span></div>
               <div class="border-t border-slate-200 pt-1.5 flex justify-between text-sm"><span id="lblBalance" class="font-bold">बाकी रकम</span><span id="billBalanceAmount" class="font-bold text-amber-600">₹0</span></div>
@@ -443,15 +470,17 @@
 
       <!-- TAB 5: SETTINGS -->
       <section id="tab-settings" class="hidden space-y-3.5">
-        <!-- Language Switcher Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
+        <!-- Language Switcher Card (4 Languages) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
           <div>
-            <h2 id="setLangTitle" class="text-sm font-bold text-slate-900">भाषा / Language</h2>
-            <p id="setLangSub" class="text-[11px] text-slate-500">हिंदी या English चुनें</p>
+            <h2 id="setLangTitle" class="text-sm font-bold text-slate-900">भाषा / Language / భాష</h2>
+            <p id="setLangSub" class="text-[11px] text-slate-500">हिंदी, English, Hinglish या తెలుగు चुनें</p>
           </div>
-          <div class="bg-slate-100 p-1 rounded-xl flex gap-1">
-            <button id="setLangHiBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white">हिंदी</button>
-            <button id="setLangEnBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600">English</button>
+          <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-4 gap-1">
+            <button id="setLangHiBtn" class="py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition">हिंदी</button>
+            <button id="setLangEnBtn" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">English</button>
+            <button id="setLangHinglishBtn" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">Hinglish</button>
+            <button id="setLangTeBtn" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">తెలుగు</button>
           </div>
         </div>
 
@@ -495,6 +524,61 @@
               <label for="settingRate" id="lblSetRate" class="block text-[11px] text-slate-500 mb-1">रेट (₹)</label>
               <input id="settingRate" type="number" min="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
             </div>
+          </div>
+
+          <!-- Milk Type Presets -->
+          <div class="pt-1">
+            <p class="text-[11px] text-slate-500 mb-1.5">दूध का प्रकार (Milk Type Preset)</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-mtype="buffalo" class="mtype-btn py-1.5 rounded-xl text-[11px] font-semibold border border-teal-600 bg-teal-50 text-teal-800">भैंस (₹70)</button>
+              <button type="button" data-mtype="cow" class="mtype-btn py-1.5 rounded-xl text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-700">गाय (₹60)</button>
+              <button type="button" data-mtype="packet" class="mtype-btn py-1.5 rounded-xl text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-700">पैकेट (₹66)</button>
+            </div>
+          </div>
+
+          <!-- AM/PM Split Shifts Toggle -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold text-slate-900">सुबह-शाम अलग डिलीवरी (AM / PM Split)</p>
+                <p class="text-[10px] text-slate-500">सुबह और शाम की मात्रा अलग-अलग लॉग करें</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="settingSplitShifts" type="checkbox" class="sr-only peer">
+                <div class="w-10 h-6 bg-slate-300 rounded-full peer peer-checked:bg-teal-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <div id="splitQtyInputs" class="hidden grid grid-cols-2 gap-2 pt-1 border-t border-slate-200">
+              <div>
+                <label for="settingAmQty" class="block text-[10px] text-slate-500 mb-0.5">सुबह (AM)</label>
+                <input id="settingAmQty" type="number" min="0" max="15" step="0.25" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
+              </div>
+              <div>
+                <label for="settingPmQty" class="block text-[10px] text-slate-500 mb-0.5">शाम (PM)</label>
+                <input id="settingPmQty" type="number" min="0" max="15" step="0.25" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
+              </div>
+            </div>
+          </div>
+
+          <!-- Mid-Month Rate Revision -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2">
+            <p class="text-xs font-bold text-amber-900">मिड-मंथ रेट बदलाव (Mid-Month Rate Revision)</p>
+            <p class="text-[10px] text-amber-800/80">पुरानी तारीखों का रेट नहीं बदलेगा — नई तारीख से नया रेट लागू होगा।</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="revDateInput" type="date" value="2026-12-16" class="bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-medium">
+              <input id="revRateInput" type="number" min="1" placeholder="नया रेट (₹)" class="bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
+            </div>
+            <button type="button" id="addRateRevBtn" class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-1.5 rounded-lg transition">नया रेट जोड़ें</button>
+            <div id="rateHistoryList" class="text-[11px] text-slate-700 space-y-1"></div>
+          </div>
+
+          <!-- Carry-Forward Previous Balance -->
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <div>
+              <p class="text-xs font-semibold text-slate-800">पिछला बाकी (Carry-Forward ₹)</p>
+              <p class="text-[10px] text-slate-500">पिछले महीने का बचा हुआ उधार/बैलेंस</p>
+            </div>
+            <input id="settingPrevBal" type="number" step="10" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-right">
           </div>
         </div>
 
@@ -541,6 +625,21 @@
             </div>
           </div>
           <button id="saveSettingsBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">सभी सेटिंग्स सेव करें</button>
+        </div>
+
+        <!-- JSON Backup & Restore -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+          <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-600"></i>
+            बैकअप और रीस्टोर (JSON Backup)
+          </h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="exportBackupBtn" class="bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-semibold py-2 rounded-xl transition">बैकअप डाउनलोड</button>
+            <label class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-2 rounded-xl text-center cursor-pointer transition">
+              बैकअप रीस्टोर
+              <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden">
+            </label>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
@@ -600,6 +699,34 @@
             <span id="modalUnitLabel" class="text-sm font-medium text-slate-500">kg</span>
           </div>
           <button id="qtyPlusBtn" class="w-10 h-10 rounded-xl bg-white border border-slate-200 font-bold text-lg text-slate-700">+</button>
+        </div>
+
+                <!-- AM/PM Split Row (shown when Split Shifts enabled) -->
+        <div id="modalSplitWrap" class="hidden grid grid-cols-2 gap-2 bg-teal-50/70 border border-teal-200 rounded-xl p-2.5">
+          <div>
+            <label for="modalAmInput" class="block text-[10px] font-semibold text-teal-800 mb-0.5">सुबह (AM)</label>
+            <input id="modalAmInput" type="number" min="0" max="15" step="0.25" class="w-full bg-white border border-teal-200 rounded-lg px-2 py-1 text-sm font-bold">
+          </div>
+          <div>
+            <label for="modalPmInput" class="block text-[10px] font-semibold text-teal-800 mb-0.5">शाम (PM)</label>
+            <input id="modalPmInput" type="number" min="0" max="15" step="0.25" class="w-full bg-white border border-teal-200 rounded-lg px-2 py-1 text-sm font-bold">
+          </div>
+        </div>
+
+        <!-- Extra Dairy Add-ons (Curd, Paneer, Ghee, Butter) -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-semibold text-slate-600">एक्स्ट्रा डेयरी आइटम (Add-ons)</p>
+          <div id="modalAddonsChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Milk Quality / Dispute Tag -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-semibold text-slate-600">क्वालिटी टैग (Quality / Issue)</p>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-qtag="" class="qtag-btn py-1.5 rounded-lg text-[11px] font-semibold border border-teal-600 bg-teal-50 text-teal-800">ठीक है (OK)</button>
+            <button type="button" data-qtag="sour" class="qtag-btn py-1.5 rounded-lg text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-700">फट गया (Sour)</button>
+            <button type="button" data-qtag="short" class="qtag-btn py-1.5 rounded-lg text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-700">कम आया (Short)</button>
+          </div>
         </div>
 
         <input id="modalNoteInput" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
@@ -988,6 +1115,334 @@
             ]
           }
         ]
+      },
+      hinglish: {
+        months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        daysShort: ['Rav','Som','Mangal','Budh','Guru','Shukr','Shani'],
+        weekdaysMonFirst: ['Som','Man','Bud','Gur','Shu','Sha','Rav'],
+        appTitle: 'Dincharya Assistant',
+        milkMeta: (q, u, r) => `Doodh: ${q} ${u}/din • ₹${r}/${u}`,
+        checkInBtn: 'Check-In',
+        notifAppTitle: 'Dincharya Check-In',
+        notifQuestion: 'Kya aaj doodh ya routine me koi change hai?',
+        notifSub: (q, u, qs, qe) => `Default: <span class="font-semibold text-slate-800">${q} ${u}</span> • Quiet hours (${qs}–${qe}) ke bahar.`,
+        voiceBarTitle: 'Voice / Smart Command (Hinglish)',
+        cmdPlaceholder: 'Jaise: Aaj 2.5 kg doodh aaya / diapers khatam',
+        cmdChips: [
+          { label: '“Aaj 2.5 kg doodh”', cmd: 'Aaj 2.5 kg doodh aaya' },
+          { label: '“Diapers khatam”', cmd: 'Kids diapers khatam ho gaye' },
+          { label: '“Aaj doodh nahi aaya”', cmd: 'Aaj doodh nahi aaya' },
+          { label: '“Partner ko msg”', cmd: 'Partner ko message bhejo' }
+        ],
+        todayCardKicker: 'Auto-Fill Daily Routine • Aaj',
+        todayQtyCaption: 'Aaj ka Doodh',
+        todayCostCaption: 'Aaj ka Kharch',
+        statusPending: 'Baaki hai',
+        statusSkipped: 'Chhutti',
+        statusChanged: 'Change hua',
+        statusSaved: 'Save ho gaya',
+        homeSkip: 'Chhutti (0)',
+        homeCheckinTitle: 'Flexible Check-In Windows',
+        homeQuietPrefix: 'Quiet Hours (Busy Time)',
+        noCheckinOn: 'Koi check-in ON nahi',
+        editBtn: 'Badlein',
+        billMini: 'Monthly Bill',
+        kidsMini: 'Kids & Home Notes',
+        itemsCount: n => `${n} items`,
+        partnerMiniTitle: 'Partner',
+        partnerMiniSub: 'Quick Message',
+        recentHeading: 'Pichhle Dinon ka Record',
+        fullCalBtn: 'Poora Calendar',
+        todayPrefix: 'Aaj, ',
+        subTabCal: 'Calendar',
+        subTabBill: 'Bill & Payments',
+        calTapHint: 'Kisi bhi date par tap karke badlein',
+        legend: ['Normal','Changed','Chhutti','Baaki'],
+        autoFillPast: 'Khali beete din auto-fill karein',
+        billKicker: 'Monthly Bill Summary',
+        deliveredDays: 'Doodh aane ke din',
+        totalQty: 'Kul quantity',
+        skippedDays: 'Chhutti wale din',
+        totalBill: 'Kul Bill',
+        paidAdv: 'Jama / Advance',
+        balance: 'Baaki rakam',
+        daysSuffix: n => `${n} din`,
+        addPayHeading: 'Payment / Advance Jodein',
+        payAmtPh: 'Rakam (₹)',
+        payNotePh: 'Note (UPI/Cash)',
+        paySaveBtn: 'Payment Save Karein',
+        noPayments: 'Abhi koi payment nahi hai',
+        vendorShareHeading: 'Doodhwale ko Hisaab Bhejein',
+        copy: 'Copy Karein',
+        copyShort: 'Copy',
+        sendWa: 'WhatsApp Bhejein',
+        notesTitle: 'Kids Essentials & Notes',
+        notesSub: 'Jo samaan khatam ho bolkar ya likhkar jodein',
+        sendList: 'List Bhejein',
+        notePh: 'Jaise: Diapers, copy, cheeni...',
+        addBtn: 'Add',
+        tagLbl: 'Tag:',
+        filterAll: 'Sabhi',
+        notesListHeading: 'Samaan ki List',
+        clearDone: 'Poore hue hatayein',
+        noNotes: 'Is category me koi note nahi hai.',
+        partnerTitle: 'Partner ko Quick Message',
+        partnerTo: 'Bhejne wala',
+        tplEvening: 'Shaam ko aate samay',
+        tplKids: 'Bachchon ka samaan',
+        tplMilk: 'Doodh update',
+        includePending: 'Baaki Kids & Essentials items auto-add karein',
+        partnerPreviewLbl: 'Message preview (bhejne se pehle edit kar sakte ho)',
+        setLangTitle: 'Language / Bhasha',
+        setLangSub: 'Hindi, English, Hinglish ya Telugu chunein',
+        setBaselineTitle: 'Daily Baseline (Auto-Fill)',
+        lblSetQty: 'Quantity',
+        lblSetUnit: 'Unit',
+        lblSetRate: 'Rate (₹)',
+        setCheckinTitle: 'Flexible Check-In & Quiet Hours',
+        winLabels: { morning: 'Subah check-in', evening: 'Shaam check-in', night: 'Sone se pehle' },
+        setQuietHeading: 'Quiet Hours (Office / Busy Time)',
+        lblQuietStart: 'Shuru',
+        lblQuietEnd: 'Khatam',
+        setContactsTitle: 'Contacts',
+        lblPartnerName: 'Partner ka naam',
+        lblPartnerPhone: 'Partner number',
+        lblVendorName: 'Doodhwale ka naam',
+        lblVendorPhone: 'Doodhwale ka number',
+        saveSettings: 'Saari Settings Save Karein',
+        loadSample: 'Sample Data Reload',
+        clearData: 'Saara Data Mitayein',
+        nav: { home: 'Aaj', ledger: 'Hisaab', notes: 'Notes', partner: 'Partner', settings: 'Settings' },
+        modalKicker: 'Doodh ki Quantity Badlein',
+        modalVoiceTitle: 'Bolkar Batayein',
+        modalVoiceHint: 'Bolein “Aaj 2 kg aaya”, “dedh”, ya “nahi aaya”',
+        modalNotePh: 'Note (optional)',
+        save: 'Save Karein',
+        skipChip: '0 (Chhutti)',
+        confirmTitle: 'Saara data mitayein?',
+        confirmBody: 'Doodh records, payments aur notes mit jayenge. Settings safe rahengi.',
+        cancel: 'Cancel',
+        confirmOk: 'Haan, Mitayein',
+        toastSaved: 'Save ho gaya!',
+        toastCopied: 'Copy ho gaya!',
+        toastSettingsSaved: 'Settings save ho gayi!',
+        toastSnooze: '15 min ke liye Snooze kiya gaya',
+        toastCleared: 'Data mita diya gaya',
+        toastSample: 'Sample data reload ho gaya',
+        toastNoteAdded: 'Note add ho gaya',
+        toastPayAdded: 'Payment add ho gaya',
+        toastPayDel: 'Payment hata diya gaya',
+        toastNoEmpty: 'Koi khali beeta din nahi hai',
+        toastAutoFilled: n => `${n} khali din auto-fill ho gaye`,
+        setOnboardTitle: 'Onboarding Guide (Kaise Use Karein)',
+        setOnboardSub: 'App khulne par step-by-step guide dikhayein',
+        openGuideNow: 'Guide Abhi Kholein',
+        onboardPrev: 'Peeche',
+        onboardNext: 'Aage',
+        onboardDone: 'Shuru Karein!',
+        onboardSkip: 'Skip',
+        onboardSteps: [
+          {
+            icon: 'milk',
+            title: '1. Roz ka Doodh 1-Tap me Save Karein',
+            points: [
+              '<strong>Settings</strong> me ek baar roz ka doodh (jaise 2 kg) aur rate (₹65) set kar dein.',
+              '<strong>Aaj</strong> screen par bas <strong>Same</strong>, <strong>Change</strong> ya <strong>Chhutti (0)</strong> dabayein.',
+              'Upar <strong>Check-In</strong> button se reminder banner test kar sakte ho.'
+            ]
+          },
+          {
+            icon: 'mic',
+            title: '2. Bolkar ya Likhkar Command Dein',
+            points: [
+              'Home screen par <strong>Voice / Smart Command</strong> bar me Hinglish, Hindi ya English me bolein.',
+              'Example: <em>“Aaj 2.5 kg doodh aaya”</em>, <em>“Diapers khatam”</em> ya <em>“Partner ko msg”</em>.',
+              'App khud samajh kar sahi jagah entry save kar dega.'
+            ]
+          },
+          {
+            icon: 'calendar-days',
+            title: '3. Calendar, Auto-Fill aur WhatsApp Bill',
+            points: [
+              '<strong>Hisaab</strong> tab me poore mahine ka calendar dikhta hai — kisi bhi date par tap karke edit karein.',
+              '<strong>Khali beete din auto-fill</strong> se chhoote hue din 1 click me bhar jayenge.',
+              '<strong>Bill & Payments</strong> me advance jodein aur <strong>WhatsApp</strong> se doodhwale ko hisaab bhejein.'
+            ]
+          },
+          {
+            icon: 'send',
+            title: '4. Kids Notes aur Partner Message',
+            points: [
+              '<strong>Notes</strong> me khatam hua samaan (Kids, Essentials, Grocery) save karein.',
+              '<strong>Partner</strong> tab me ready-made message check karke 1-tap me WhatsApp/SMS bhejein.',
+              'Kabhi bhi <strong>Settings</strong> me jakar is guide ko ON/OFF kar sakte ho.'
+            ]
+          }
+        ]
+      },
+      te: {
+        months: ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'],
+        daysShort: ['ఆది','సోమ','మంగళ','బుధ','గురు','శుక్ర','శని'],
+        weekdaysMonFirst: ['సోమ','మంగ','బుధ','గురు','శుక్ర','శని','ఆది'],
+        appTitle: 'దినచర్య అసిస్టెంట్',
+        milkMeta: (q, u, r) => `పాలు: ${q} ${u}/రోజు • ₹${r}/${u}`,
+        checkInBtn: 'చెక్-ఇన్',
+        notifAppTitle: 'దినచర్య చెక్-ఇన్',
+        notifQuestion: 'ఈరోజు పాలు లేదా రొటీన్‌లో ఏమైనా మార్పు ఉందా?',
+        notifSub: (q, u, qs, qe) => `డిఫాల్ట్: <span class="font-semibold text-slate-800">${q} ${u}</span> • నిశ్శబ్ద సమయం (${qs}–${qe}) బయట.`,
+        voiceBarTitle: 'వాయిస్ / స్మార్ట్ కమాండ్ (తెలుగు / EN)',
+        cmdPlaceholder: 'ఉదా: ఈరోజు 2.5 kg పాలు / డైపర్లు అయిపోయాయి',
+        cmdChips: [
+          { label: '“ఈరోజు 2.5 kg పాలు”', cmd: 'ఈరోజు 2.5 kg పాలు' },
+          { label: '“డైపర్లు అయిపోయాయి”', cmd: 'పిల్లల డైపర్లు అయిపోయాయి' },
+          { label: '“ఈరోజు పాలు రాలేదు”', cmd: 'ఈరోజు పాలు రాలేదు' },
+          { label: '“పార్ట్నర్‌కు మెసేజ్”', cmd: 'పార్ట్నర్‌కు మెసేజ్ పంపు' }
+        ],
+        todayCardKicker: 'ఆటో-ఫిల్ డైలీ రొటీన్ • ఈరోజు',
+        todayQtyCaption: 'ఈరోజు పరిమాణం',
+        todayCostCaption: 'ఈరోజు ఖర్చు',
+        statusPending: 'పెండింగ్',
+        statusSkipped: 'రాలేదు',
+        statusChanged: 'మార్చబడింది',
+        statusSaved: 'సేవ్ అయింది',
+        homeSkip: 'రాలేదు (0)',
+        homeCheckinTitle: 'చెక్-ఇన్ సమయాలు',
+        homeQuietPrefix: 'నిశ్శబ్ద సమయం (Quiet Hours)',
+        noCheckinOn: 'చెక్-ఇన్ ఆఫ్‌లో ఉంది',
+        editBtn: 'మార్చు',
+        billMini: 'నెలవారీ బిల్లు',
+        kidsMini: 'పిల్లలు & ఇంటి నోట్స్',
+        itemsCount: n => `${n} అంశాలు`,
+        partnerMiniTitle: 'పార్ట్నర్',
+        partnerMiniSub: 'త్వరిత మెసేజ్',
+        recentHeading: 'ఇటీవలి పాల వివరాలు',
+        fullCalBtn: 'పూర్తి క్యాలెండర్',
+        todayPrefix: 'ఈరోజు, ',
+        subTabCal: 'క్యాలెండర్',
+        subTabBill: 'బిల్లు & చెల్లింపులు',
+        calTapHint: 'మార్చడానికి ఏదైనా తేదీపై నొక్కండి',
+        legend: ['సాధారణం','మార్పు','రాలేదు','పెండింగ్'],
+        autoFillPast: 'ఖాళీ గత రోజులను ఆటో-ఫిల్ చేయండి',
+        billKicker: 'నెలవారీ బిల్లు సారాంశం',
+        deliveredDays: 'పాలు వచ్చిన రోజులు',
+        totalQty: 'మొత్తం పరిమాణం',
+        skippedDays: 'రాని రోజులు',
+        totalBill: 'మొత్తం బిల్లు',
+        paidAdv: 'చెల్లించినది / అడ్వాన్స్',
+        balance: 'బాకీ మొత్తం',
+        daysSuffix: n => `${n} రోజులు`,
+        addPayHeading: 'చెల్లింపు / అడ్వాన్స్ జోడించండి',
+        payAmtPh: 'మొత్తం (₹)',
+        payNotePh: 'నోట్ (UPI/Cash)',
+        paySaveBtn: 'చెల్లింపు సేవ్ చేయండి',
+        noPayments: 'ఇంకా చెల్లింపులు నమోదు కాలేదు',
+        vendorShareHeading: 'పాలవారికి లెక్క పంపండి',
+        copy: 'కాపీ చేయండి',
+        copyShort: 'కాపీ',
+        sendWa: 'WhatsApp పంపు',
+        notesTitle: 'పిల్లలు & ఇంటి నోట్స్',
+        notesSub: 'అయిపోయిన వస్తువులను మాట్లాడి లేదా టైప్ చేసి జోడించండి',
+        sendList: 'లిస్ట్ పంపు',
+        notePh: 'ఉదా: డైపర్లు, పుస్తకాలు, చక్కెర...',
+        addBtn: 'జోడించు',
+        tagLbl: 'ట్యాగ్:',
+        filterAll: 'అన్నీ',
+        notesListHeading: 'వస్తువుల లిస్ట్',
+        clearDone: 'పూర్తయినవి తొలగించు',
+        noNotes: 'ఈ విభాగంలో నోట్స్ లేవు.',
+        partnerTitle: 'పార్ట్నర్‌కు త్వరిత మెసేజ్',
+        partnerTo: 'స్వీకర్త',
+        tplEvening: 'సాయంత్రం వచ్చేటప్పుడు',
+        tplKids: 'పిల్లల వస్తువులు',
+        tplMilk: 'పాల అప్‌డేట్',
+        includePending: 'పెండింగ్ Kids & Essentials అంశాలను ఆటోమేటిక్‌గా జోడించు',
+        partnerPreviewLbl: 'మెసేజ్ ప్రివ్యూ (పంపే ముందు మార్చుకోవచ్చు)',
+        setLangTitle: 'భాష / Language',
+        setLangSub: 'తెలుగు, English, हिंदी లేదా Hinglish ఎంచుకోండి',
+        setBaselineTitle: 'రోజువారీ డిఫాల్ట్ (Auto-Fill)',
+        lblSetQty: 'పరిమాణం',
+        lblSetUnit: 'యూనిట్',
+        lblSetRate: 'ధర (₹)',
+        setCheckinTitle: 'చెక్-ఇన్ & నిశ్శబ్ద సమయం',
+        winLabels: { morning: 'ఉదయం చెక్-ఇన్', evening: 'సాయంత్రం చెక్-ఇన్', night: 'నిద్రకు ముందు' },
+        setQuietHeading: 'నిశ్శబ్ద సమయం (ఆఫీస్ / బిజీ)',
+        lblQuietStart: 'ప్రారంభం',
+        lblQuietEnd: 'ముగింపు',
+        setContactsTitle: 'కాంటాక్ట్ వివరాలు',
+        lblPartnerName: 'పార్ట్నర్ పేరు',
+        lblPartnerPhone: 'పార్ట్నర్ నంబర్',
+        lblVendorName: 'పాలవారి పేరు',
+        lblVendorPhone: 'పాలవారి నంబర్',
+        saveSettings: 'సెట్టింగ్స్ సేవ్ చేయండి',
+        loadSample: 'శాంపిల్ డేటా రీలోడ్',
+        clearData: 'మొత్తం డేటా తొలగించు',
+        nav: { home: 'ఈరోజు', ledger: 'లెక్క', notes: 'నోట్స్', partner: 'పార్ట్నర్', settings: 'సెట్టింగ్స్' },
+        modalKicker: 'పాల పరిమాణం మార్చండి',
+        modalVoiceTitle: 'మాట్లాడి మార్చండి',
+        modalVoiceHint: 'చెప్పండి: “2 kg పాలు” లేదా “పాలు రాలేదు”',
+        modalNotePh: 'నోట్ (ఐచ్ఛికం)',
+        save: 'సేవ్ చేయండి',
+        skipChip: '0 (రాలేదు)',
+        confirmTitle: 'మొత్తం డేటా తొలగించాలా?',
+        confirmBody: 'పాల వివరాలు, చెల్లింపులు మరియు నోట్స్ తొలగించబడతాయి. సెట్టింగ్స్ సురక్షితంగా ఉంటాయి.',
+        cancel: 'రద్దు',
+        confirmOk: 'అవును, తొలగించు',
+        toastSaved: 'సేవ్ అయింది!',
+        toastCopied: 'కాపీ అయింది!',
+        toastSettingsSaved: 'సెట్టింగ్స్ సేవ్ అయ్యాయి!',
+        toastSnooze: '15 నిమిషాలు Snooze చేయబడింది',
+        toastCleared: 'డేటా తొలగించబడింది',
+        toastSample: 'శాంపిల్ డేటా లోడ్ అయింది',
+        toastNoteAdded: 'నోట్ జోడించబడింది',
+        toastPayAdded: 'చెల్లింపు జోడించబడింది',
+        toastPayDel: 'చెల్లింపు తొలగించబడింది',
+        toastNoEmpty: 'ఖాళీ గత రోజులు లేవు',
+        toastAutoFilled: n => `${n} ఖాళీ రోజులు ఆటో-ఫిల్ అయ్యాయి`,
+        setOnboardTitle: 'Onboarding గైడ్ (ఎలా వాడాలి)',
+        setOnboardSub: 'యాప్ తెరిచినప్పుడు గైడ్ చూపించు',
+        openGuideNow: 'గైడ్ ఇప్పుడే తెరువు',
+        onboardPrev: 'వెనుకకు',
+        onboardNext: 'తర్వాత',
+        onboardDone: 'ప్రారంభించు!',
+        onboardSkip: 'దాటవేయి',
+        onboardSteps: [
+          {
+            icon: 'milk',
+            title: '1. రోజువారీ పాలు 1-ట్యాప్‌లో సేవ్ చేయండి',
+            points: [
+              '<strong>సెట్టింగ్స్</strong>లో ఒకసారి రోజువారీ పాల పరిమాణం (ఉదా: 2 kg) మరియు ధర (₹65) సెట్ చేయండి.',
+              '<strong>ఈరోజు</strong> స్క్రీన్‌పై <strong>Same</strong>, <strong>Change</strong> లేదా <strong>రాలేదు (0)</strong> నొక్కండి.',
+              'పైన ఉన్న <strong>చెక్-ఇన్</strong> బటన్‌తో రిమైండర్ బ్యానర్ టెస్ట్ చేయవచ్చు.'
+            ]
+          },
+          {
+            icon: 'mic',
+            title: '2. వాయిస్ / స్మార్ట్ కమాండ్ వాడండి',
+            points: [
+              'హోమ్ స్క్రీన్‌పై తెలుగు, English లేదా Hinglishలో మాట్లాడండి లేదా టైప్ చేయండి.',
+              'ఉదాహరణ: <em>“ఈరోజు 2.5 kg పాలు”</em>, <em>“డైపర్లు అయిపోయాయి”</em> లేదా <em>“పార్ట్నర్‌కు మెసేజ్”</em>.',
+              'యాప్ స్వయంగా సరైన విభాగంలో సేవ్ చేస్తుంది.'
+            ]
+          },
+          {
+            icon: 'calendar-days',
+            title: '3. క్యాలెండర్, ఆటో-ఫిల్ & WhatsApp బిల్లు',
+            points: [
+              '<strong>లెక్క (Ledger)</strong>లో నెలవారీ క్యాలెండర్ కనిపిస్తుంది — ఏ తేదీనైనా ట్యాప్ చేసి మార్చవచ్చు.',
+              '<strong>ఖాళీ గత రోజులను ఆటో-ఫిల్</strong>తో మర్చిపోయిన రోజులను ఒకే క్లిక్‌లో నింపండి.',
+              '<strong>బిల్లు & చెల్లింపులు</strong>లో అడ్వాన్స్ జోడించి <strong>WhatsApp</strong> ద్వారా పాలవారికి పంపండి.'
+            ]
+          },
+          {
+            icon: 'send',
+            title: '4. పిల్లల నోట్స్ & పార్ట్నర్ మెసేజ్',
+            points: [
+              '<strong>నోట్స్</strong>లో అయిపోయిన వస్తువులు (Kids, Essentials, Grocery) సేవ్ చేయండి.',
+              '<strong>పార్ట్నర్</strong> ట్యాబ్‌లో రెడీమేడ్ మెసేజ్ చూసి 1-ట్యాప్‌లో WhatsApp/SMS పంపండి.',
+              'ఎప్పుడైనా <strong>సెట్టింగ్స్</strong> నుండి ఈ గైడ్‌ను ON/OFF చేసుకోవచ్చు.'
+            ]
+          }
+        ]
       }
     };
 
@@ -1023,7 +1478,13 @@
           partnerPhone: '',
           vendorName: 'Ramesh',
           vendorPhone: '',
-          showOnboarding: true
+          showOnboarding: true,
+          milkType: 'buffalo',
+          splitShifts: false,
+          defaultAmQty: 1,
+          defaultPmQty: 1,
+          prevBalance: 0,
+          rateHistory: [{ effectiveDate: '2026-01-01', rate: 65 }]
         },
         entries: createSampleEntries(defQty),
         payments: [{ id: 'pay1', date: '2026-12-05', month: '2026-12', amount: 1500, note: 'UPI Advance' }],
@@ -1044,6 +1505,14 @@
           if (parsed && parsed.settings && parsed.entries && parsed.notes) {
             if (!parsed.lang) parsed.lang = 'hi';
             if (typeof parsed.settings.showOnboarding === 'undefined') parsed.settings.showOnboarding = true;
+            if (typeof parsed.settings.splitShifts === 'undefined') parsed.settings.splitShifts = false;
+            if (typeof parsed.settings.defaultAmQty === 'undefined') parsed.settings.defaultAmQty = 1;
+            if (typeof parsed.settings.defaultPmQty === 'undefined') parsed.settings.defaultPmQty = 1;
+            if (typeof parsed.settings.prevBalance === 'undefined') parsed.settings.prevBalance = 0;
+            if (!parsed.settings.milkType) parsed.settings.milkType = 'buffalo';
+            if (!Array.isArray(parsed.settings.rateHistory) || parsed.settings.rateHistory.length === 0) {
+              parsed.settings.rateHistory = [{ effectiveDate: '2026-01-01', rate: parsed.settings.rate || 65 }];
+            }
             return parsed;
           }
         }
@@ -1065,7 +1534,7 @@
     let recognition = null;
     let activeMicTarget = null;
 
-    const T = () => I18N[state.lang || 'hi'];
+    const T = () => I18N[state.lang] || I18N.hi;
     const fmtQty = n => { const x = Number(n) || 0; return Number.isInteger(x) ? String(x) : String(Math.round(x * 100) / 100); };
     const fmtMoney = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
     const pad = n => String(n).padStart(2, '0');
@@ -1098,44 +1567,90 @@
       } else fallbackCopy(text);
     }
 
+    const LANG_ORDER = ['hi', 'en', 'hinglish', 'te'];
+    const LANG_BADGE = { hi: 'हिं', en: 'EN', hinglish: 'HN', te: 'తె' };
+    const LANG_TOAST = {
+      hi: 'हिंदी भाषा चालू हो गई',
+      en: 'Switched to English',
+      hinglish: 'Hinglish mode ON ho gaya!',
+      te: 'తెలుగు భాష ఆన్ అయింది!'
+    };
+
     function setLanguage(lang) {
-      state.lang = lang === 'en' ? 'en' : 'hi';
-      document.documentElement.lang = state.lang;
+      state.lang = LANG_ORDER.includes(lang) ? lang : 'hi';
+      document.documentElement.lang = state.lang === 'hinglish' ? 'en' : state.lang;
       saveState();
       renderAll();
       composePartnerMessage();
-      showToast(state.lang === 'en' ? 'Switched to English' : 'हिंदी भाषा चालू हो गई');
+      showToast(LANG_TOAST[state.lang]);
+    }
+
+    const DAIRY_ADDONS = [
+      { id: 'curd', name: 'दही / Curd', price: 40 },
+      { id: 'paneer', name: 'पनीर / Paneer', price: 100 },
+      { id: 'ghee', name: 'घी / Ghee', price: 300 },
+      { id: 'butter', name: 'मक्खन / Butter', price: 60 }
+    ];
+    let modalSelectedAddons = [];
+    let modalSelectedQTag = '';
+
+    function getRateForDate(dateKey) {
+      const hist = (state.settings.rateHistory || []).slice().sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+      let activeRate = Number(state.settings.rate || 65);
+      for (const item of hist) {
+        if (item.effectiveDate <= dateKey) activeRate = Number(item.rate);
+      }
+      return activeRate;
     }
 
     function getMonthStats(y, m) {
       const prefix = fmtMonth(y, m);
       const days = new Date(y, m + 1, 0).getDate();
-      let totalQty = 0, deliveredDays = 0, skippedDays = 0;
+      let totalQty = 0, deliveredDays = 0, skippedDays = 0, milkBill = 0, addonsTotal = 0, issueDays = 0;
       for (let d = 1; d <= days; d++) {
-        const e = state.entries[`${prefix}-${pad(d)}`];
+        const key = `${prefix}-${pad(d)}`;
+        const e = state.entries[key];
         if (!e) continue;
         if (e.qty === 0 || e.status === 'skipped') skippedDays++;
-        else { totalQty += Number(e.qty); deliveredDays++; }
+        else {
+          totalQty += Number(e.qty);
+          deliveredDays++;
+          milkBill += Number(e.qty) * getRateForDate(key);
+        }
+        if (Array.isArray(e.addons)) {
+          e.addons.forEach(a => { addonsTotal += Number(a.price || 0); });
+        }
+        if (e.qualityTag) issueDays++;
       }
-      const totalBill = totalQty * Number(state.settings.rate || 0);
+      const prevBal = Number(state.settings.prevBalance || 0);
+      const totalBill = milkBill + addonsTotal + prevBal;
       const monthPayments = state.payments.filter(p => p.month === prefix);
       const paidTotal = monthPayments.reduce((a, b) => a + Number(b.amount || 0), 0);
-      return { totalQty, deliveredDays, skippedDays, totalBill, paidTotal, balance: Math.max(0, totalBill - paidTotal), monthPayments };
+      return { totalQty, deliveredDays, skippedDays, milkBill, addonsTotal, prevBal, issueDays, totalBill, paidTotal, balance: Math.max(0, totalBill - paidTotal), monthPayments };
     }
 
-    function setEntry(key, qty, note = '') {
+    function setEntry(key, qty, note = '', extra = {}) {
       const q = Math.max(0, Math.round(Number(qty) * 100) / 100);
       let status = 'default';
       if (q === 0) status = 'skipped';
       else if (Math.abs(q - Number(state.settings.defaultQty)) > 0.001) status = 'changed';
-      state.entries[key] = { qty: q, status, note: (note || '').trim() };
+      const existing = state.entries[key] || {};
+      state.entries[key] = {
+        qty: q,
+        status,
+        note: (note || '').trim(),
+        amQty: typeof extra.amQty !== 'undefined' ? extra.amQty : existing.amQty,
+        pmQty: typeof extra.pmQty !== 'undefined' ? extra.pmQty : existing.pmQty,
+        addons: Array.isArray(extra.addons) ? extra.addons : (existing.addons || []),
+        qualityTag: typeof extra.qualityTag !== 'undefined' ? extra.qualityTag : (existing.qualityTag || '')
+      };
       saveState();
       renderAll();
     }
 
     function parseSpokenQty(text) {
       const t = text.toLowerCase();
-      if (/नहीं आया|छुट्टी|बंद|zero|skip|nahi aaya|no milk/.test(t)) return 0;
+      if (/नहीं आया|छुट्टी|बंद|zero|skip|nahi aaya|no milk|రాలేదు|లేదు/.test(t)) return 0;
       const m = t.match(/(\d+(?:\.\d+)?)/);
       if (m) return parseFloat(m[1]);
       if (/ढाई|dhai/.test(t)) return 2.5;
@@ -1154,13 +1669,13 @@
       const text = (raw || '').trim();
       if (!text) return;
       const lower = text.toLowerCase();
-      if (/पार्टनर|मैसेज|message|partner|bhej|भेजो/.test(lower)) {
+      if (/पार्टनर|मैसेज|message|partner|bhej|भेजो|పార్ట్నర్|మెసేజ్|పంపు/.test(lower)) {
         switchTab('partner');
         composePartnerMessage();
         showToast(state.lang === 'en' ? 'Partner message draft ready' : 'पार्टनर मैसेज प्रीव्यू तैयार है');
         return;
       }
-      if (/दूध|milk|doodh|किलो|लीटर|पैकेट|kg|litre/.test(lower)) {
+      if (/दूध|milk|doodh|किलो|लीटर|पैकेट|kg|litre|పాలు/.test(lower)) {
         const qty = parseSpokenQty(lower);
         if (qty !== null) {
           setEntry(TODAY_STR, qty, text);
@@ -1170,7 +1685,21 @@
           return;
         }
       }
-      const isKids = /बच्च|डायपर|कॉपी|पेंसिल|स्कूल|खिलौने|kids|diaper|school/.test(lower);
+      // Intent 2b: Extra Dairy Add-ons (Paneer, Curd, Ghee, Butter)
+      const matchedAddon = DAIRY_ADDONS.find(a =>
+        (a.id === 'paneer' && /पनीर|paneer|పనీర్/.test(lower)) ||
+        (a.id === 'curd' && /दही|curd|dahi|పెరుగు/.test(lower)) ||
+        (a.id === 'ghee' && /घी|ghee|నెయ్యి/.test(lower)) ||
+        (a.id === 'butter' && /मक्खन|butter|వెన్న/.test(lower))
+      );
+      if (matchedAddon) {
+        const cur = state.entries[TODAY_STR] || { qty: state.settings.defaultQty, status: 'default', note: '', addons: [] };
+        const nextAddons = (cur.addons || []).concat([{ id: matchedAddon.id, name: matchedAddon.name, price: matchedAddon.price }]);
+        setEntry(TODAY_STR, cur.qty, cur.note || text, { addons: nextAddons });
+        showToast(`+${matchedAddon.name} (₹${matchedAddon.price}) added!`);
+        return;
+      }
+      const isKids = /बच्च|डायपर|कॉपी|पेंसिल|स्कूल|खिलौने|kids|diaper|school|పిల్ల|డైపర్/.test(lower);
       const isGrocery = /चीनी|आटा|दाल|चावल|सब्जी|फल|grocery|sugar/.test(lower);
       const cat = isKids ? 'Kids' : (isGrocery ? 'Grocery' : 'Essentials');
       state.notes.unshift({ id: 'n_' + Date.now(), text, cat, done: false, createdAt: TODAY_STR });
@@ -1189,7 +1718,7 @@
       const btn = document.getElementById(targetBtnId);
       try {
         recognition = new SR();
-        recognition.lang = state.lang === 'en' ? 'en-IN' : 'hi-IN';
+        recognition.lang = state.lang === 'en' ? 'en-IN' : (state.lang === 'te' ? 'te-IN' : 'hi-IN');
         recognition.interimResults = false;
         recognition.onstart = () => {
           activeMicTarget = targetBtnId;
@@ -1248,35 +1777,52 @@
         chips.appendChild(b);
       });
       highlightQuickChip(q);
+      // AM/PM split fields
+      const splitWrap = document.getElementById('modalSplitWrap');
+      if (state.settings.splitShifts) {
+        splitWrap.classList.remove('hidden');
+        document.getElementById('modalAmInput').value = ex && typeof ex.amQty === 'number' ? ex.amQty : state.settings.defaultAmQty;
+        document.getElementById('modalPmInput').value = ex && typeof ex.pmQty === 'number' ? ex.pmQty : state.settings.defaultPmQty;
+      } else {
+        splitWrap.classList.add('hidden');
+      }
+      // Dairy Add-ons
+      modalSelectedAddons = ex && Array.isArray(ex.addons) ? ex.addons.slice() : [];
+      renderModalAddons();
+      // Quality tag
+      modalSelectedQTag = (ex && ex.qualityTag) || '';
+      highlightQTag(modalSelectedQTag);
       document.getElementById('editModal').classList.add('open');
     }
     const closeEditModal = () => document.getElementById('editModal').classList.remove('open');
 
     function composePartnerMessage() {
-      const name = state.settings.partnerName || (state.lang === 'en' ? 'Partner' : 'पार्टनर');
+      const tr = T();
+      const name = state.settings.partnerName || tr.partnerMiniTitle;
       const pending = state.notes.filter(n => !n.done);
       const includeItems = document.getElementById('includePendingNotesChk').checked;
+      const te = state.entries[TODAY_STR];
       let msg = '';
       if (state.lang === 'en') {
         if (partnerTpl === 'evening') msg = `Hi ${name}, please pick these up on your way home this evening:`;
         else if (partnerTpl === 'kids') msg = `Hi ${name}, we are running low on a few kids essentials:`;
-        else {
-          const te = state.entries[TODAY_STR];
-          msg = `Hi ${name}, milk update: ${te ? (te.qty === 0 ? 'No milk today.' : `Logged ${fmtQty(te.qty)} ${state.settings.unit} today.`) : `Default ${fmtQty(state.settings.defaultQty)} ${state.settings.unit} planned today.`}`;
-        }
-        if (includeItems && partnerTpl !== 'milk') {
-          msg += pending.length ? '\n' + pending.map(n => `• ${n.text} (${n.cat})`).join('\n') : '\n(No pending items in checklist)';
-        }
+        else msg = `Hi ${name}, milk update: ${te ? (te.qty === 0 ? 'No milk today.' : `Logged ${fmtQty(te.qty)} ${state.settings.unit} today.`) : `Default ${fmtQty(state.settings.defaultQty)} ${state.settings.unit} planned today.`}`;
+        if (includeItems && partnerTpl !== 'milk') msg += pending.length ? '\n' + pending.map(n => `• ${n.text} (${n.cat})`).join('\n') : '\n(No pending items in checklist)';
+      } else if (state.lang === 'hinglish') {
+        if (partnerTpl === 'evening') msg = `${name}, shaam ko ghar aate samay yaad se le aana:`;
+        else if (partnerTpl === 'kids') msg = `${name}, bachchon ka kuch zaroori samaan khatam ho gaya hai:`;
+        else msg = `${name}, doodh update: ${te ? (te.qty === 0 ? 'Aaj doodh nahi aaya.' : `Aaj ${fmtQty(te.qty)} ${state.settings.unit} doodh liya hai.`) : `Aaj default ${fmtQty(state.settings.defaultQty)} ${state.settings.unit} doodh ka plan hai.`}`;
+        if (includeItems && partnerTpl !== 'milk') msg += pending.length ? '\n' + pending.map(n => `• ${n.text} (${n.cat})`).join('\n') : '\n(Abhi koi pending item nahi hai)';
+      } else if (state.lang === 'te') {
+        if (partnerTpl === 'evening') msg = `${name}, సాయంత్రం ఇంటికి వచ్చేటప్పుడు ఇవి తీసుకురండి:`;
+        else if (partnerTpl === 'kids') msg = `${name}, పిల్లలకు కావాల్సిన కొన్ని వస్తువులు అయిపోయాయి:`;
+        else msg = `${name}, పాల అప్‌డేట్: ${te ? (te.qty === 0 ? 'ఈరోజు పాలు రాలేదు.' : `ఈరోజు ${fmtQty(te.qty)} ${state.settings.unit} పాలు తీసుకున్నాం.`) : `ఈరోజు డిఫాల్ట్ ${fmtQty(state.settings.defaultQty)} ${state.settings.unit} పాలు.`}`;
+        if (includeItems && partnerTpl !== 'milk') msg += pending.length ? '\n' + pending.map(n => `• ${n.text} (${n.cat})`).join('\n') : '\n(పెండింగ్ వస్తువులు ఏవీ లేవు)';
       } else {
         if (partnerTpl === 'evening') msg = `${name}, शाम को घर आते समय याद से देख लेना:`;
         else if (partnerTpl === 'kids') msg = `${name}, बच्चों का कुछ ज़रूरी सामान खत्म हो गया है:`;
-        else {
-          const te = state.entries[TODAY_STR];
-          msg = `${name}, दूध अपडेट: ${te ? (te.qty === 0 ? 'आज दूध नहीं आया।' : `आज दूध ${fmtQty(te.qty)} ${state.settings.unit} लिया है।`) : `आज डिफ़ॉल्ट ${fmtQty(state.settings.defaultQty)} ${state.settings.unit} दूध का प्लान है।`}`;
-        }
-        if (includeItems && partnerTpl !== 'milk') {
-          msg += pending.length ? '\n' + pending.map(n => `• ${n.text} (${n.cat})`).join('\n') : '\n(अभी कोई पेंडिंग सामान लिस्ट में नहीं है)';
-        }
+        else msg = `${name}, दूध अपडेट: ${te ? (te.qty === 0 ? 'आज दूध नहीं आया।' : `आज दूध ${fmtQty(te.qty)} ${state.settings.unit} लिया है।`) : `आज डिफ़ॉल्ट ${fmtQty(state.settings.defaultQty)} ${state.settings.unit} दूध का प्लान है।`}`;
+        if (includeItems && partnerTpl !== 'milk') msg += pending.length ? '\n' + pending.map(n => `• ${n.text} (${n.cat})`).join('\n') : '\n(अभी कोई पेंडिंग सामान लिस्ट में नहीं है)';
       }
       document.getElementById('partnerMsgBox').value = msg;
       updatePartnerLinks();
@@ -1297,9 +1843,16 @@
       document.getElementById('headerTitle').textContent = tr.appTitle;
       document.getElementById('headerMeta').textContent = tr.milkMeta(fmtQty(s.defaultQty), s.unit, s.rate);
       document.getElementById('simulateNotifLabel').textContent = tr.checkInBtn;
-      document.getElementById('langToggleBtn').textContent = state.lang === 'hi' ? 'EN' : 'हिं';
-      document.getElementById('setLangHiBtn').className = state.lang === 'hi' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
-      document.getElementById('setLangEnBtn').className = state.lang === 'en' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+      document.getElementById('langToggleBtn').textContent = LANG_BADGE[state.lang] || 'हिं';
+      const setLangStyle = (id, key) => {
+        document.getElementById(id).className = state.lang === key
+          ? 'py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+      };
+      setLangStyle('setLangHiBtn', 'hi');
+      setLangStyle('setLangEnBtn', 'en');
+      setLangStyle('setLangHinglishBtn', 'hinglish');
+      setLangStyle('setLangTeBtn', 'te');
 
       // Bottom Nav
       document.getElementById('navHome').textContent = tr.nav.home;
@@ -1438,7 +1991,12 @@
       document.getElementById('billDeliveredDays').textContent = tr.daysSuffix(st.deliveredDays);
       document.getElementById('billTotalQty').textContent = `${fmtQty(st.totalQty)} ${s.unit}`;
       document.getElementById('billSkippedDays').textContent = tr.daysSuffix(st.skippedDays);
-      document.getElementById('billTotalAmount').textContent = fmtMoney(st.totalBill);
+      document.getElementById('billAddonsAmount').textContent = fmtMoney(st.addonsTotal);
+      document.getElementById('billPrevBalAmount').textContent = fmtMoney(st.prevBal);
+      const issRow = document.getElementById('billIssuesRow');
+      if (st.issueDays > 0) { issRow.classList.remove('hidden'); document.getElementById('billIssuesCount').textContent = `${st.issueDays}`; }
+      else issRow.classList.add('hidden');
+            document.getElementById('billTotalAmount').textContent = fmtMoney(st.totalBill);
       document.getElementById('billPaidAmount').textContent = `- ${fmtMoney(st.paidTotal)}`;
       document.getElementById('billBalanceAmount').textContent = fmtMoney(st.balance);
       document.getElementById('addPayHeading').textContent = tr.addPayHeading;
@@ -1462,9 +2020,16 @@
         pList.appendChild(r);
       });
 
-      const billText = state.lang === 'en'
-        ? `Hello ${s.vendorName || ''},\n*Milk Summary (${tr.months[viewMonth]} ${viewYear}):*\n• Delivered: ${st.deliveredDays} days (Skipped: ${st.skippedDays})\n• Total: ${fmtQty(st.totalQty)} ${s.unit} × ₹${s.rate}\n• Total Bill: ${fmtMoney(st.totalBill)}\n• Paid: ${fmtMoney(st.paidTotal)}\n• *Balance: ${fmtMoney(st.balance)}*`
-        : `${s.vendorName ? s.vendorName + ', ' : ''}नमस्ते!\n*${tr.months[viewMonth]} ${viewYear} का दूध हिसाब:*\n• दूध आया: ${st.deliveredDays} दिन (छुट्टी: ${st.skippedDays})\n• कुल दूध: ${fmtQty(st.totalQty)} ${s.unit} × ₹${s.rate}\n• कुल बिल: ${fmtMoney(st.totalBill)}\n• जमा: ${fmtMoney(st.paidTotal)}\n• *बाकी: ${fmtMoney(st.balance)}*`;
+      let billText = '';
+      if (state.lang === 'en') {
+        billText = `Hello ${s.vendorName || ''},\n*Milk Summary (${tr.months[viewMonth]} ${viewYear}):*\n• Delivered: ${st.deliveredDays} days (Skipped: ${st.skippedDays})\n• Total: ${fmtQty(st.totalQty)} ${s.unit} × ₹${s.rate}\n• Total Bill: ${fmtMoney(st.totalBill)}\n• Paid: ${fmtMoney(st.paidTotal)}\n• *Balance: ${fmtMoney(st.balance)}*`;
+      } else if (state.lang === 'hinglish') {
+        billText = `${s.vendorName ? s.vendorName + ', ' : ''}Namaste!\n*${tr.months[viewMonth]} ${viewYear} ka Doodh Hisaab:*\n• Doodh aaya: ${st.deliveredDays} din (Chhutti: ${st.skippedDays})\n• Kul doodh: ${fmtQty(st.totalQty)} ${s.unit} × ₹${s.rate}\n• Kul bill: ${fmtMoney(st.totalBill)}\n• Jama: ${fmtMoney(st.paidTotal)}\n• *Baaki: ${fmtMoney(st.balance)}*`;
+      } else if (state.lang === 'te') {
+        billText = `${s.vendorName ? s.vendorName + ', ' : ''}నమస్కారం!\n*${tr.months[viewMonth]} ${viewYear} పాల లెక్క:*\n• పాలు వచ్చిన రోజులు: ${st.deliveredDays} (రానివి: ${st.skippedDays})\n• మొత్తం పాలు: ${fmtQty(st.totalQty)} ${s.unit} × ₹${s.rate}\n• మొత్తం బిల్లు: ${fmtMoney(st.totalBill)}\n• చెల్లించినది: ${fmtMoney(st.paidTotal)}\n• *బాకీ: ${fmtMoney(st.balance)}*`;
+      } else {
+        billText = `${s.vendorName ? s.vendorName + ', ' : ''}नमस्ते!\n*${tr.months[viewMonth]} ${viewYear} का दूध हिसाब:*\n• दूध आया: ${st.deliveredDays} दिन (छुट्टी: ${st.skippedDays})\n• कुल दूध: ${fmtQty(st.totalQty)} ${s.unit} × ₹${s.rate}\n• कुल बिल: ${fmtMoney(st.totalBill)}\n• जमा: ${fmtMoney(st.paidTotal)}\n• *बाकी: ${fmtMoney(st.balance)}*`;
+      }
       document.getElementById('whatsappBillPreview').textContent = billText;
       const vPhone = (s.vendorPhone || '').replace(/[^\d]/g, '');
       document.getElementById('sendBillWaBtn').href = `${vPhone ? `https://wa.me/${vPhone}` : 'https://wa.me/'}?text=${encodeURIComponent(billText)}`;
@@ -1545,6 +2110,20 @@
       document.getElementById('settingPartnerPhone').value = s.partnerPhone || '';
       document.getElementById('settingVendorName').value = s.vendorName || '';
       document.getElementById('settingVendorPhone').value = s.vendorPhone || '';
+      document.getElementById('settingSplitShifts').checked = Boolean(s.splitShifts);
+      document.getElementById('splitQtyInputs').classList.toggle('hidden', !s.splitShifts);
+      document.getElementById('settingAmQty').value = s.defaultAmQty ?? 1;
+      document.getElementById('settingPmQty').value = s.defaultPmQty ?? 1;
+      document.getElementById('settingPrevBal').value = s.prevBalance || 0;
+      document.querySelectorAll('.mtype-btn').forEach(b => {
+        b.className = b.dataset.mtype === s.milkType
+          ? 'mtype-btn py-1.5 rounded-xl text-[11px] font-semibold border border-teal-600 bg-teal-50 text-teal-800'
+          : 'mtype-btn py-1.5 rounded-xl text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-700';
+      });
+      const rhEl = document.getElementById('rateHistoryList');
+      rhEl.innerHTML = (s.rateHistory || []).slice().sort((a,b) => a.effectiveDate.localeCompare(b.effectiveDate)).map(r =>
+        `<div class="flex justify-between bg-white/80 px-2 py-1 rounded-lg border border-amber-100"><span>From ${r.effectiveDate}</span><span class="font-bold text-amber-900">₹${r.rate}/${s.unit}</span></div>`
+      ).join('');
 
       const wList = document.getElementById('checkinWindowsList');
       wList.innerHTML = '';
@@ -1594,9 +2173,14 @@
     }
 
     // Event Listeners
-    document.getElementById('langToggleBtn').addEventListener('click', () => setLanguage(state.lang === 'hi' ? 'en' : 'hi'));
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      const nextIdx = (LANG_ORDER.indexOf(state.lang) + 1) % LANG_ORDER.length;
+      setLanguage(LANG_ORDER[nextIdx]);
+    });
     document.getElementById('setLangHiBtn').addEventListener('click', () => setLanguage('hi'));
     document.getElementById('setLangEnBtn').addEventListener('click', () => setLanguage('en'));
+    document.getElementById('setLangHinglishBtn').addEventListener('click', () => setLanguage('hinglish'));
+    document.getElementById('setLangTeBtn').addEventListener('click', () => setLanguage('te'));
 
     document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     document.getElementById('subTabCal').addEventListener('click', () => setLedgerSubTab('calendar'));
@@ -1725,7 +2309,12 @@
     document.getElementById('modalSaveBtn').addEventListener('click', () => {
       const q = parseFloat(document.getElementById('modalQtyInput').value);
       if (isNaN(q) || q < 0) return;
-      setEntry(editingDateKey, q, document.getElementById('modalNoteInput').value);
+      const extraPayload = { addons: modalSelectedAddons.slice(), qualityTag: modalSelectedQTag };
+      if (state.settings.splitShifts) {
+        extraPayload.amQty = parseFloat(document.getElementById('modalAmInput').value) || 0;
+        extraPayload.pmQty = parseFloat(document.getElementById('modalPmInput').value) || 0;
+      }
+      setEntry(editingDateKey, q, document.getElementById('modalNoteInput').value, extraPayload);
       closeEditModal(); showToast(T().toastSaved);
     });
     document.getElementById('modalDeleteBtn').addEventListener('click', () => {
@@ -1747,6 +2336,16 @@
       state.settings.vendorName = document.getElementById('settingVendorName').value.trim();
       state.settings.vendorPhone = document.getElementById('settingVendorPhone').value.trim();
       state.settings.showOnboarding = document.getElementById('settingShowOnboarding').checked;
+      state.settings.splitShifts = document.getElementById('settingSplitShifts').checked;
+      state.settings.defaultAmQty = parseFloat(document.getElementById('settingAmQty').value) || 0;
+      state.settings.defaultPmQty = parseFloat(document.getElementById('settingPmQty').value) || 0;
+      if (state.settings.splitShifts) {
+        state.settings.defaultQty = Math.round((state.settings.defaultAmQty + state.settings.defaultPmQty) * 100) / 100;
+      }
+      state.settings.prevBalance = parseFloat(document.getElementById('settingPrevBal').value) || 0;
+      if (state.settings.rateHistory && state.settings.rateHistory.length === 1) {
+        state.settings.rateHistory[0].rate = rt;
+      }
       saveState(); renderAll(); showToast(T().toastSettingsSaved);
     });
     document.getElementById('loadSampleBtn').addEventListener('click', () => {
@@ -1817,6 +2416,153 @@
       if (onboardStep < total - 1) { onboardStep++; renderOnboardingStep(); }
       else closeOnboarding();
     });
+
+    // Helpers for Modal Add-ons & Quality Tags
+    function renderModalAddons() {
+      const wrap = document.getElementById('modalAddonsChips');
+      wrap.innerHTML = '';
+      DAIRY_ADDONS.forEach(a => {
+        const active = modalSelectedAddons.some(x => x.id === a.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white border border-indigo-600 transition'
+          : 'px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition';
+        btn.textContent = `${active ? '✓ ' : '+ '}${a.name} (₹${a.price})`;
+        btn.addEventListener('click', () => {
+          if (active) modalSelectedAddons = modalSelectedAddons.filter(x => x.id !== a.id);
+          else modalSelectedAddons.push({ id: a.id, name: a.name, price: a.price });
+          renderModalAddons();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function highlightQTag(tag) {
+      document.querySelectorAll('.qtag-btn').forEach(b => {
+        const isSel = b.dataset.qtag === tag;
+        b.className = isSel
+          ? 'qtag-btn py-1.5 rounded-lg text-[11px] font-semibold border border-teal-600 bg-teal-50 text-teal-800'
+          : 'qtag-btn py-1.5 rounded-lg text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-700';
+      });
+    }
+
+    document.querySelectorAll('.qtag-btn').forEach(b => b.addEventListener('click', () => {
+      modalSelectedQTag = b.dataset.qtag;
+      highlightQTag(modalSelectedQTag);
+    }));
+
+    // AM/PM auto-sum inside Edit Modal
+    ['modalAmInput', 'modalPmInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        const am = parseFloat(document.getElementById('modalAmInput').value) || 0;
+        const pm = parseFloat(document.getElementById('modalPmInput').value) || 0;
+        const sum = Math.round((am + pm) * 100) / 100;
+        document.getElementById('modalQtyInput').value = sum;
+        highlightQuickChip(sum);
+      });
+    });
+
+    // Milk Type Preset Buttons
+    const MILK_PRESETS = { buffalo: 70, cow: 60, packet: 66 };
+    document.querySelectorAll('.mtype-btn').forEach(b => b.addEventListener('click', () => {
+      state.settings.milkType = b.dataset.mtype;
+      state.settings.rate = MILK_PRESETS[b.dataset.mtype] || 65;
+      document.getElementById('settingRate').value = state.settings.rate;
+      saveState(); renderAll(); showToast(`Rate preset: ₹${state.settings.rate}`);
+    }));
+
+    // Split Shifts Toggle in Settings
+    document.getElementById('settingSplitShifts').addEventListener('change', e => {
+      state.settings.splitShifts = e.target.checked;
+      document.getElementById('splitQtyInputs').classList.toggle('hidden', !e.target.checked);
+      saveState(); renderAll();
+    });
+
+    // Mid-Month Rate Revision
+    document.getElementById('addRateRevBtn').addEventListener('click', () => {
+      const dt = document.getElementById('revDateInput').value;
+      const rt = parseFloat(document.getElementById('revRateInput').value);
+      if (!dt || isNaN(rt) || rt <= 0) { showToast('Enter valid date & rate'); return; }
+      state.settings.rateHistory = (state.settings.rateHistory || []).filter(r => r.effectiveDate !== dt);
+      state.settings.rateHistory.push({ effectiveDate: dt, rate: rt });
+      state.settings.rate = rt;
+      document.getElementById('revRateInput').value = '';
+      saveState(); renderAll(); showToast(`₹${rt} active from ${dt}`);
+    });
+
+    // Vacation Date-Range Auto-Pause
+    document.getElementById('applyVacationBtn').addEventListener('click', () => {
+      const sStr = document.getElementById('vacStartInput').value;
+      const eStr = document.getElementById('vacEndInput').value;
+      if (!sStr || !eStr || sStr > eStr) { showToast('Select valid date range'); return; }
+      let cur = parseKey(sStr);
+      const end = parseKey(eStr);
+      let count = 0;
+      while (cur <= end && count < 60) {
+        const k = fmtKey(cur.getFullYear(), cur.getMonth(), cur.getDate());
+        state.entries[k] = { qty: 0, status: 'skipped', note: 'Vacation Pause', addons: [], qualityTag: '' };
+        cur.setDate(cur.getDate() + 1);
+        count++;
+      }
+      saveState(); renderAll(); showToast(`Paused ${count} vacation days!`);
+    });
+
+    // JSON Backup Export / Import
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dincharya-backup-${TODAY_STR}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup downloaded!');
+    });
+
+    document.getElementById('importBackupInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.settings && parsed.entries) {
+            state = parsed;
+            saveState(); renderAll(); composePartnerMessage();
+            showToast('Backup restored!');
+          } else showToast('Invalid backup file');
+        } catch (err) { showToast('Could not read backup file'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Onboarding Swipe Gestures (Touch + Mouse Drag)
+    (function attachOnboardingSwipe() {
+      const sheet = document.querySelector('#onboardingModal .modal-sheet');
+      if (!sheet) return;
+      let startX = null;
+      const handleSwipeEnd = (endX) => {
+        if (startX === null) return;
+        const diff = endX - startX;
+        startX = null;
+        if (Math.abs(diff) < 40) return;
+        const total = T().onboardSteps.length;
+        if (diff < 0) {
+          if (onboardStep < total - 1) { onboardStep++; renderOnboardingStep(); }
+          else closeOnboarding();
+        } else {
+          if (onboardStep > 0) { onboardStep--; renderOnboardingStep(); }
+        }
+      };
+      sheet.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      sheet.addEventListener('touchend', e => handleSwipeEnd(e.changedTouches[0].clientX), { passive: true });
+      sheet.addEventListener('mousedown', e => { startX = e.clientX; });
+      sheet.addEventListener('mouseup', e => handleSwipeEnd(e.clientX));
+    })();
 
     renderAll();
     composePartnerMessage();
