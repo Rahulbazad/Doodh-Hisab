@@ -280,6 +280,43 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
+
+    /* v19 Comprehensive Dark Theme Contrast Fixes (all pages, badges, icons, pills) */
+    body.dark .bg-teal-100 { background-color: rgba(20, 184, 166, 0.28) !important; border-color: rgba(45, 212, 191, 0.5) !important; }
+    body.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.26) !important; border-color: rgba(251, 191, 36, 0.5) !important; }
+    body.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.26) !important; border-color: rgba(251, 113, 133, 0.5) !important; }
+    body.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.26) !important; border-color: rgba(52, 211, 153, 0.5) !important; }
+    body.dark .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.28) !important; border-color: rgba(129, 140, 248, 0.5) !important; }
+    body.dark .bg-sky-50,
+    body.dark .bg-sky-100 { background-color: rgba(14, 165, 233, 0.22) !important; border-color: rgba(56, 189, 248, 0.45) !important; }
+    body.dark .text-teal-600 { color: #2dd4bf !important; }
+    body.dark .text-emerald-600 { color: #34d399 !important; }
+    body.dark .text-amber-600 { color: #fbbf24 !important; }
+    body.dark .text-rose-600,
+    body.dark .text-rose-500 { color: #fb7185 !important; }
+    body.dark .text-indigo-600 { color: #818cf8 !important; }
+    body.dark .text-blue-600 { color: #60a5fa !important; }
+    body.dark .text-cyan-600 { color: #22d3ee !important; }
+    body.dark .text-sky-800 { color: #bae6fd !important; }
+    body.dark .text-yellow-600 { color: #facc15 !important; }
+    body.dark .bg-slate-200 { background-color: #334155 !important; color: #f1f5f9 !important; }
+    body.dark .bg-slate-100.text-slate-600,
+    body.dark .bg-slate-100.text-slate-700,
+    body.dark .bg-slate-100.text-slate-800 { color: #e2e8f0 !important; }
+    body.dark .border-teal-200,
+    body.dark .border-teal-300 { border-color: rgba(45, 212, 191, 0.45) !important; }
+    body.dark .border-amber-200,
+    body.dark .border-amber-300 { border-color: rgba(251, 191, 36, 0.45) !important; }
+    body.dark .border-rose-200,
+    body.dark .border-rose-300 { border-color: rgba(251, 113, 133, 0.45) !important; }
+    body.dark .border-emerald-200,
+    body.dark .border-emerald-300 { border-color: rgba(52, 211, 153, 0.45) !important; }
+    body.dark .border-indigo-200 { border-color: rgba(129, 140, 248, 0.45) !important; }
+    body.dark pre { color: #e2e8f0 !important; }
+    body.dark .border-teal-600.bg-teal-50 { background-color: rgba(20, 184, 166, 0.28) !important; border-color: #2dd4bf !important; color: #f0fdfa !important; }
+    body.dark .border-amber-300.bg-amber-100 { background-color: rgba(245, 158, 11, 0.30) !important; border-color: #fbbf24 !important; color: #fef3c7 !important; }
+    body.dark #baselinePreviewBox { background-color: rgba(20, 184, 166, 0.16) !important; border-color: rgba(45, 212, 191, 0.4) !important; color: #ccfbf1 !important; }
+
   </style>
   <meta name="theme-color" content="#115e59">
   <meta name="mobile-web-app-capable" content="yes">
@@ -561,7 +598,13 @@
               <div class="flex justify-between"><span id="lblTotalQty" class="text-slate-600">कुल मात्रा</span><span id="billTotalQty" class="font-semibold">0 kg</span></div>
               <div class="flex justify-between"><span id="lblSkippedDays" class="text-slate-600">छुट्टी वाले दिन</span><span id="billSkippedDays" class="font-semibold text-rose-600">0</span></div>
               <div class="flex justify-between"><span id="lblAddonsTotal" class="text-slate-600">डेयरी एक्स्ट्रा (दही/पनीर/घी)</span><span id="billAddonsAmount" class="font-semibold text-indigo-700">₹0</span></div>
-              <div class="flex justify-between"><span id="lblPrevBal" class="text-slate-600">पिछला बाकी (Carry-forward)</span><span id="billPrevBalAmount" class="font-semibold text-slate-700">₹0</span></div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="lblPrevBal" class="text-slate-600">पिछला बाकी (Carry-forward ₹)</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="billPrevBalAmount" class="hidden font-semibold text-slate-700">₹0</span>
+                  <input id="settingPrevBal" type="number" step="10" class="w-24 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-right">
+                </div>
+              </div>
               <div id="billIssuesRow" class="hidden flex justify-between text-amber-700"><span>क्वालिटी अलर्ट (Sour/Short)</span><span id="billIssuesCount" class="font-semibold">0</span></div>
               <div class="border-t border-slate-200 pt-1.5 flex justify-between text-sm"><span id="lblTotalBill" class="font-bold">कुल बिल</span><span id="billTotalAmount" class="font-bold text-teal-700">₹0</span></div>
               <div class="flex justify-between text-emerald-700"><span id="lblPaidAdvance">जमा / एडवांस</span><span id="billPaidAmount" class="font-semibold">- ₹0</span></div>
@@ -742,27 +785,45 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <i data-lucide="milk" class="w-4 h-4 text-teal-600"></i>
-            <span id="setBaselineTitle">डेली बेसलाइन (Auto-Fill)</span>
-          </h2>
-          <div class="grid grid-cols-3 gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="milk" class="w-4 h-4 text-teal-600"></i>
+              <span id="setBaselineTitle">रोज़ का दूध सेटअप</span>
+            </h2>
+            <p class="text-[10px] text-slate-500 mt-0.5">एक बार भरें — Today पेज हर दिन यही अपने-आप भरेगा</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
             <div>
               <label for="settingDefaultQty" id="lblSetQty" class="block text-[11px] text-slate-500 mb-1">मात्रा</label>
-              <input id="settingDefaultQty" type="number" min="0.25" max="20" step="0.25" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
-            </div>
-            <div>
-              <label for="settingUnit" id="lblSetUnit" class="block text-[11px] text-slate-500 mb-1">यूनिट</label>
-              <select id="settingUnit" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-semibold">
-                <option value="kg">kg</option>
-                <option value="L">L</option>
-                <option value="packet">packet</option>
-              </select>
+              <div class="flex items-center gap-1">
+                <button type="button" id="qtyDecBtn" class="w-8 h-9 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">−</button>
+                <input id="settingDefaultQty" type="number" min="0.25" max="20" step="0.25" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-2 text-xs font-bold text-center">
+                <button type="button" id="qtyIncBtn" class="w-8 h-9 shrink-0 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-sm transition">+</button>
+              </div>
             </div>
             <div>
               <label for="settingRate" id="lblSetRate" class="block text-[11px] text-slate-500 mb-1">रेट (₹)</label>
-              <input id="settingRate" type="number" min="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+              <div class="flex items-center gap-1">
+                <button type="button" id="rateDecBtn" class="w-8 h-9 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">−</button>
+                <input id="settingRate" type="number" min="1" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-2 text-xs font-bold text-center">
+                <button type="button" id="rateIncBtn" class="w-8 h-9 shrink-0 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-sm transition">+</button>
+              </div>
             </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <label for="settingUnit" id="lblSetUnit" class="text-[11px] font-medium text-slate-600">यूनिट (Unit)</label>
+            <select id="settingUnit" class="w-28 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold">
+              <option value="kg">kg</option>
+              <option value="L">L</option>
+              <option value="packet">packet</option>
+            </select>
+          </div>
+
+          <!-- Live Daily/Monthly Estimate Preview -->
+          <div id="baselinePreviewBox" class="bg-teal-50 border border-teal-200 rounded-xl px-3 py-2 text-[11px] font-semibold text-teal-900 text-center">
+            रोज़: 2 kg × ₹65 = ₹130/दिन (~₹3,900/महीना)
           </div>
 
           <!-- Milk Type Presets -->
@@ -799,23 +860,7 @@
             </div>
           </div>
 
-          <!-- Auto-Reorder Alert Threshold -->
-          <div class="flex items-center justify-between gap-3 pt-1 border-t border-slate-100">
-            <div>
-              <p class="text-xs font-semibold text-slate-800">ऑटो-रीऑर्डर अलर्ट (Low Stock Days)</p>
-              <p class="text-[10px] text-slate-500">इतने दिन का स्टॉक बचने पर रीऑर्डर अलर्ट दिखे</p>
-            </div>
-            <input id="settingReorderDays" type="number" min="1" max="7" step="1" class="w-20 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-right">
-          </div>
 
-          <!-- Carry-Forward Previous Balance -->
-          <div class="flex items-center justify-between gap-3 pt-1">
-            <div>
-              <p class="text-xs font-semibold text-slate-800">पिछला बाकी (Carry-Forward ₹)</p>
-              <p class="text-[10px] text-slate-500">पिछले महीने का बचा हुआ उधार/बैलेंस</p>
-            </div>
-            <input id="settingPrevBal" type="number" step="10" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-right">
-          </div>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
@@ -960,6 +1005,15 @@
           <div id="wastageInsightPill" class="hidden text-[11px] bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 flex items-start gap-2">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5"></i>
             <span id="wastageInsightText"></span>
+          </div>
+
+          <!-- Auto-Reorder Alert Threshold (Moved from Settings) -->
+          <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-slate-800">Low Stock Alert (दिन पहले)</p>
+              <p class="text-[10px] text-slate-500">इतने दिन का स्टॉक बचने पर रीऑर्डर अलर्ट दिखे</p>
+            </div>
+            <input id="settingReorderDays" type="number" min="1" max="7" step="1" class="w-16 shrink-0 bg-white border border-slate-200 rounded-xl px-2 py-1.5 text-xs font-bold text-center">
           </div>
 
           <!-- 4 Stock Items Grid -->
@@ -3061,6 +3115,7 @@
       document.getElementById('settingPmQty').value = s.defaultPmQty ?? 1;
       document.getElementById('settingPrevBal').value = s.prevBalance || 0;
       document.getElementById('settingReorderDays').value = s.reorderThresholdDays || 1;
+      if (typeof updateBaselinePreview === 'function') updateBaselinePreview();
       renderStockReorder();
       if (typeof renderServicesPage === 'function') renderServicesPage();
       document.querySelectorAll('.mtype-btn').forEach(b => {
@@ -4949,6 +5004,88 @@
         closeNoteViewModal();
         showToast('Note deleted');
       });
+    })();
+
+  
+    // v19: Live Daily Baseline Preview, Steppers & Auto-Save for moved fields
+    function updateBaselinePreview() {
+      const box = document.getElementById('baselinePreviewBox');
+      if (!box) return;
+      const qty = parseFloat(document.getElementById('settingDefaultQty')?.value) || 0;
+      const rate = parseFloat(document.getElementById('settingRate')?.value) || 0;
+      const unit = document.getElementById('settingUnit')?.value || 'kg';
+      const daily = Math.round(qty * rate);
+      const monthly = Math.round(daily * 30);
+      if (state.lang === 'en') {
+        box.textContent = `Daily: ${fmtQty(qty)} ${unit} × ₹${rate} = ₹${daily}/day (~₹${monthly.toLocaleString('en-IN')}/mo)`;
+      } else if (state.lang === 'hinglish') {
+        box.textContent = `Roz: ${fmtQty(qty)} ${unit} × ₹${rate} = ₹${daily}/din (~₹${monthly.toLocaleString('en-IN')}/mahina)`;
+      } else if (state.lang === 'te') {
+        box.textContent = `రోజుకు: ${fmtQty(qty)} ${unit} × ₹${rate} = ₹${daily}/రోజు (~₹${monthly.toLocaleString('en-IN')}/నెల)`;
+      } else {
+        box.textContent = `रोज़: ${fmtQty(qty)} ${unit} × ₹${rate} = ₹${daily}/दिन (~₹${monthly.toLocaleString('en-IN')}/महीना)`;
+      }
+    }
+
+    (function initV19BaselineAndMoves() {
+      const qtyEl = document.getElementById('settingDefaultQty');
+      const rateEl = document.getElementById('settingRate');
+      const unitEl = document.getElementById('settingUnit');
+      const amEl = document.getElementById('settingAmQty');
+      const pmEl = document.getElementById('settingPmQty');
+      const splitEl = document.getElementById('settingSplitShifts');
+
+      const syncSplitTotal = () => {
+        if (splitEl && splitEl.checked && qtyEl) {
+          const total = Math.round(((parseFloat(amEl?.value) || 0) + (parseFloat(pmEl?.value) || 0)) * 100) / 100;
+          if (total > 0) qtyEl.value = total;
+        }
+        updateBaselinePreview();
+      };
+
+      const stepInput = (el, delta, min, max, decimals) => {
+        if (!el) return;
+        let v = (parseFloat(el.value) || 0) + delta;
+        v = Math.max(min, Math.min(max, v));
+        el.value = decimals ? Math.round(v * 100) / 100 : Math.round(v);
+        updateBaselinePreview();
+      };
+
+      const qd = document.getElementById('qtyDecBtn');
+      const qi = document.getElementById('qtyIncBtn');
+      const rd = document.getElementById('rateDecBtn');
+      const ri = document.getElementById('rateIncBtn');
+      if (qd) qd.addEventListener('click', () => stepInput(qtyEl, -0.25, 0.25, 20, true));
+      if (qi) qi.addEventListener('click', () => stepInput(qtyEl, 0.25, 0.25, 20, true));
+      if (rd) rd.addEventListener('click', () => stepInput(rateEl, -1, 1, 500, false));
+      if (ri) ri.addEventListener('click', () => stepInput(rateEl, 1, 1, 500, false));
+
+      [qtyEl, rateEl, unitEl].forEach(el => { if (el) el.addEventListener('input', updateBaselinePreview); });
+      [amEl, pmEl, splitEl].forEach(el => { if (el) el.addEventListener('input', syncSplitTotal); if (el) el.addEventListener('change', syncSplitTotal); });
+      document.querySelectorAll('.mtype-btn').forEach(b => b.addEventListener('click', () => setTimeout(updateBaselinePreview, 20)));
+
+      const reorderEl = document.getElementById('settingReorderDays');
+      if (reorderEl) {
+        reorderEl.addEventListener('change', () => {
+          state.settings.reorderThresholdDays = Math.max(1, Math.min(7, parseInt(reorderEl.value, 10) || 1));
+          reorderEl.value = state.settings.reorderThresholdDays;
+          saveState();
+          renderStockReorder();
+          showToast('Low Stock Alert updated');
+        });
+      }
+
+      const prevBalEl = document.getElementById('settingPrevBal');
+      if (prevBalEl) {
+        prevBalEl.addEventListener('change', () => {
+          state.settings.prevBalance = parseFloat(prevBalEl.value) || 0;
+          saveState();
+          renderAll();
+          showToast('Previous balance updated');
+        });
+      }
+
+      setTimeout(updateBaselinePreview, 50);
     })();
 
   </script>
