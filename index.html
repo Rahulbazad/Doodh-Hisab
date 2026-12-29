@@ -3448,7 +3448,7 @@
         svcTotalDue += m.due;
         const isAbsentToday = (svc.absentDates || []).includes(TODAY_STR);
 
-        const waMsg = `Hello ${svc.name},\nMonthly Summary (${HI_MONTHS[viewMonth]} ${viewYear}):\n` +
+        const waMsg = `Hello ${svc.name},\nMonthly Summary (${T().months[viewMonth]} ${viewYear}):\n` +
           (svc.type === 'visit'
             ? `• Visits: ${svc.visits} × ₹${svc.rate}\n• Total: ₹${m.gross}\n• Advance: ₹${m.adv}\n• *Payable: ₹${m.due}*`
             : `• Monthly Fee: ₹${m.gross}\n• Absent Days: ${m.absents} (Allowed: ${svc.paidLeaves || 0})\n• Leave Deduction: -₹${m.deduction}\n• Advance Paid: -₹${m.adv}\n• *Payable: ₹${m.due}*`);
