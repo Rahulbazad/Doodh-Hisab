@@ -133,6 +133,104 @@
         font-size: 16px !important;
       }
     }
+    /* === Dark Theme === */
+    body.dark {
+      background: #020617;
+      color: #f1f5f9;
+    }
+    body.dark .app-shell {
+      background: #0f172a;
+      border-color: #1e293b;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    }
+    body.dark header {
+      background: #0f2928;
+      border-bottom: 1px solid #134e4a;
+    }
+    body.dark nav.fixed-bottom-nav,
+    body.dark .drawer-panel,
+    body.dark .modal-sheet,
+    body.dark .bg-white,
+    body.dark .bg-white\/95 {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9;
+    }
+    body.dark .bg-slate-50,
+    body.dark .bg-slate-100,
+    body.dark .bg-slate-200\/70 {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #e2e8f0;
+    }
+    body.dark .text-slate-900,
+    body.dark .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    body.dark .text-slate-700,
+    body.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    body.dark .text-slate-500,
+    body.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    body.dark .border-slate-100,
+    body.dark .border-slate-200,
+    body.dark .border-slate-300,
+    body.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155 !important;
+    }
+    body.dark input,
+    body.dark select,
+    body.dark textarea {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    body.dark input::placeholder,
+    body.dark textarea::placeholder {
+      color: #64748b !important;
+    }
+    body.dark .bg-teal-50 { background-color: rgba(20, 184, 166, 0.14) !important; border-color: rgba(45, 212, 191, 0.35) !important; }
+    body.dark .bg-teal-50 .text-teal-800,
+    body.dark .text-teal-800,
+    body.dark .text-teal-700 { color: #5eead4 !important; }
+    body.dark .bg-amber-50,
+    body.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.14) !important; border-color: rgba(251, 191, 36, 0.35) !important; }
+    body.dark .text-amber-900,
+    body.dark .text-amber-800,
+    body.dark .text-amber-700 { color: #fcd34d !important; }
+    body.dark .bg-rose-50,
+    body.dark .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.14) !important; border-color: rgba(251, 113, 133, 0.35) !important; }
+    body.dark .text-rose-800,
+    body.dark .text-rose-700 { color: #fda4af !important; }
+    body.dark .bg-emerald-50,
+    body.dark .bg-emerald-50\/70,
+    body.dark .bg-emerald-50\/50 { background-color: rgba(16, 185, 129, 0.14) !important; border-color: rgba(52, 211, 153, 0.35) !important; }
+    body.dark .text-emerald-800,
+    body.dark .text-emerald-700 { color: #6ee7b7 !important; }
+    body.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.16) !important; border-color: rgba(129, 140, 248, 0.35) !important; }
+    body.dark .text-indigo-700 { color: #a5b4fc !important; }
+    body.dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.16) !important; border-color: rgba(96, 165, 250, 0.35) !important; }
+    body.dark .text-blue-700 { color: #93c5fd !important; }
+    body.dark .hover\:bg-slate-50:hover,
+    body.dark .hover\:bg-slate-100:hover,
+    body.dark .hover\:bg-teal-50:hover {
+      background-color: #334155 !important;
+    }
+    body.dark .nav-btn.bg-teal-50 {
+      background-color: rgba(20, 184, 166, 0.2) !important;
+      color: #5eead4 !important;
+    }
+    body.dark #quickCmdInput {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+    }
+    body.dark #toastMsg {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
   </style>
   <meta name="theme-color" content="#115e59">
   <meta name="mobile-web-app-capable" content="yes">
@@ -188,6 +286,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="themeToggleHeaderBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white p-1.5 rounded-xl transition" title="Toggle Theme" aria-label="Toggle Theme"><i id="themeHeaderIcon" data-lucide="moon" class="w-4 h-4"></i></button>
           <button id="openGuideHeaderBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white p-1.5 rounded-xl transition" title="Onboarding Guide" aria-label="Onboarding Guide"><i data-lucide="help-circle" class="w-4 h-4"></i></button>
           <button id="langToggleBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition" title="Switch Language">
             EN
@@ -563,6 +662,18 @@
           </div>
         </div>
 
+        <!-- Theme Switcher Card (Normal / Dark) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
+          <div>
+            <h2 id="setThemeTitle" class="text-sm font-bold text-slate-900">थीम / Theme</h2>
+            <p id="setThemeSub" class="text-[11px] text-slate-500">नॉर्मल (Light) या डार्क थीम चुनें</p>
+          </div>
+          <div class="bg-slate-100 p-1 rounded-xl flex gap-1 shrink-0">
+            <button type="button" id="setThemeLightBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition">☀️ Light</button>
+            <button type="button" id="setThemeDarkBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">🌙 Dark</button>
+          </div>
+        </div>
+
         <!-- Onboarding Guide Toggle Card -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="flex items-center justify-between gap-3">
@@ -919,44 +1030,77 @@
           </div>
         </div>
 
-        <!-- Add New Service Form (Collapsible) -->
-        <div id="addServiceForm" class="hidden bg-white rounded-2xl border border-teal-200 shadow-sm p-4 space-y-3">
+        <!-- Add / Edit Home Staff & Service Form (Collapsible) -->
+        <div id="addServiceForm" class="hidden bg-white rounded-2xl border border-teal-300 shadow-sm p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold text-slate-900">Add Household Service</h3>
+            <h3 id="svcFormTitle" class="text-xs font-bold text-slate-900">Add Household Service / Staff</h3>
             <button type="button" id="closeAddServiceBtn" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
 
           <div class="flex flex-wrap gap-1.5" id="svcPresetChips">
-            <button type="button" data-preset="Maid|monthly|4000|2" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Maid</button>
-            <button type="button" data-preset="Cook|monthly|3500|2" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Cook</button>
-            <button type="button" data-preset="Car Wash|monthly|600|0" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Car Wash</button>
-            <button type="button" data-preset="Water Can|visit|25|0" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Water Can</button>
-            <button type="button" data-preset="Newspaper|monthly|180|0" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Newspaper</button>
-            <button type="button" data-preset="Driver|monthly|12000|2" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Driver</button>
+            <button type="button" data-preset="Maid|monthly|4000|2|08:30|5" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Maid</button>
+            <button type="button" data-preset="Cook|monthly|3500|2|07:30|5" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Cook</button>
+            <button type="button" data-preset="Car Wash|monthly|600|0|07:00|1" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Car Wash</button>
+            <button type="button" data-preset="Water Can|visit|25|0|10:00|1" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Water Can</button>
+            <button type="button" data-preset="Newspaper|monthly|180|0|06:30|1" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Newspaper</button>
+            <button type="button" data-preset="Driver|monthly|12000|2|09:00|1" class="svc-preset-btn text-[11px] font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 px-2.5 py-1 rounded-lg">Driver</button>
+          </div>
+
+          <input id="svcEditId" type="hidden" value="">
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="svcNameInput" class="block text-[10px] text-slate-500 mb-0.5">Role / Service</label>
+              <input id="svcNameInput" type="text" placeholder="e.g. Maid, Car Wash" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium">
+            </div>
+            <div>
+              <label for="svcPersonInput" class="block text-[10px] text-slate-500 mb-0.5">Person Name</label>
+              <input id="svcPersonInput" type="text" placeholder="e.g. Sunita Didi" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium">
+            </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <input id="svcNameInput" type="text" placeholder="Name (e.g. Maid)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium">
-            <select id="svcTypeInput" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
-              <option value="monthly">Monthly Salary / Fixed</option>
-              <option value="visit">Per Visit Rate</option>
-            </select>
+            <div>
+              <label for="svcTypeInput" class="block text-[10px] text-slate-500 mb-0.5">Billing Type</label>
+              <select id="svcTypeInput" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+                <option value="monthly">Monthly Salary / Fixed</option>
+                <option value="visit">Per Visit Rate</option>
+              </select>
+            </div>
+            <div>
+              <label for="svcPhoneInput" class="block text-[10px] text-slate-500 mb-0.5">Phone Number</label>
+              <input id="svcPhoneInput" type="tel" placeholder="9198XXXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            </div>
           </div>
-          <div class="grid grid-cols-3 gap-2">
+
+          <div class="grid grid-cols-4 gap-2">
             <div>
               <label for="svcRateInput" class="block text-[10px] text-slate-500 mb-0.5">Rate (₹)</label>
-              <input id="svcRateInput" type="number" min="1" placeholder="4000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+              <input id="svcRateInput" type="number" min="1" placeholder="4000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-semibold">
             </div>
             <div>
-              <label for="svcLeavesInput" class="block text-[10px] text-slate-500 mb-0.5">Paid Leaves</label>
-              <input id="svcLeavesInput" type="number" min="0" max="15" value="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+              <label for="svcLeavesInput" class="block text-[10px] text-slate-500 mb-0.5">Paid Leave</label>
+              <input id="svcLeavesInput" type="number" min="0" max="15" value="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-semibold">
             </div>
             <div>
-              <label for="svcPhoneInput" class="block text-[10px] text-slate-500 mb-0.5">Phone</label>
-              <input id="svcPhoneInput" type="tel" placeholder="91..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+              <label for="svcTimeInput" class="block text-[10px] text-slate-500 mb-0.5">Timing</label>
+              <input id="svcTimeInput" type="time" value="08:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-2 text-[11px] font-semibold">
+            </div>
+            <div>
+              <label for="svcPayDayInput" class="block text-[10px] text-slate-500 mb-0.5">Pay Day</label>
+              <input id="svcPayDayInput" type="number" min="1" max="31" value="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-semibold">
             </div>
           </div>
-          <button type="button" id="saveNewServiceBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">Save Service</button>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="svcAdvanceInput" class="block text-[10px] text-slate-500 mb-0.5">Advance Paid (₹)</label>
+              <input id="svcAdvanceInput" type="number" min="0" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold">
+            </div>
+            <div class="flex items-end">
+              <button type="button" id="saveNewServiceBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">Save Service</button>
+            </div>
+          </div>
         </div>
 
         <!-- Services List -->
@@ -1079,6 +1223,25 @@
           <button id="onboardSkipBtn" class="text-xs font-medium text-slate-400 hover:text-slate-600 px-2 py-2">छोड़ें</button>
           <button id="onboardNextBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition">आगे बढ़ें</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Custom Service Advance Modal -->
+    <div id="svcAdvModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="modal-sheet bg-white w-full max-w-xs rounded-2xl p-5 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Add Advance / Payment</h3>
+          <button type="button" id="svcAdvCloseBtn" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <p id="svcAdvTargetName" class="text-xs font-medium text-teal-700"></p>
+        <input id="svcAdvAmountInput" type="number" min="1" placeholder="Amount (₹), e.g. 500 or 1200" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+        <input id="svcAdvNoteInput" type="text" placeholder="Note (Cash / UPI)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+        <div class="flex gap-1.5">
+          <button type="button" data-qadv="200" class="qadv-btn flex-1 bg-slate-100 hover:bg-slate-200 text-xs font-semibold py-1.5 rounded-lg">+200</button>
+          <button type="button" data-qadv="500" class="qadv-btn flex-1 bg-slate-100 hover:bg-slate-200 text-xs font-semibold py-1.5 rounded-lg">+500</button>
+          <button type="button" data-qadv="1000" class="qadv-btn flex-1 bg-slate-100 hover:bg-slate-200 text-xs font-semibold py-1.5 rounded-lg">+1000</button>
+        </div>
+        <button type="button" id="svcAdvSaveBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">Save Payment</button>
       </div>
     </div>
 
@@ -3414,13 +3577,16 @@
       });
     });
 
-    // Household Services & Staff Logic
+    // Household Services & Staff Logic (Full Directory with Edit, Call, Timing, Custom Advance & Paid/Due)
+    let activeAdvServiceId = null;
+
     function calcServiceMetrics(svc) {
       if (svc.type === 'visit') {
         const visits = Number(svc.visits || 0);
         const gross = visits * Number(svc.rate || 0);
         const adv = Number(svc.advance || 0);
-        return { gross, deduction: 0, extraLeaves: 0, adv, due: Math.max(0, gross - adv), absents: 0 };
+        const due = svc.paid ? 0 : Math.max(0, gross - adv);
+        return { gross, deduction: 0, extraLeaves: 0, adv, due, absents: 0 };
       }
       const absents = (svc.absentDates || []).length;
       const allowed = Number(svc.paidLeaves || 0);
@@ -3429,7 +3595,54 @@
       const deduction = Math.round(extraLeaves * perDay);
       const gross = Number(svc.rate || 0);
       const adv = Number(svc.advance || 0);
-      return { gross, deduction, extraLeaves, adv, due: Math.max(0, gross - deduction - adv), absents };
+      const due = svc.paid ? 0 : Math.max(0, gross - deduction - adv);
+      return { gross, deduction, extraLeaves, adv, due, absents };
+    }
+
+    function resetServiceForm() {
+      document.getElementById('svcEditId').value = '';
+      document.getElementById('svcFormTitle').textContent = 'Add Household Service / Staff';
+      document.getElementById('saveNewServiceBtn').textContent = 'Save Service';
+      document.getElementById('svcNameInput').value = '';
+      document.getElementById('svcPersonInput').value = '';
+      document.getElementById('svcTypeInput').value = 'monthly';
+      document.getElementById('svcRateInput').value = '';
+      document.getElementById('svcLeavesInput').value = '2';
+      document.getElementById('svcPhoneInput').value = '';
+      document.getElementById('svcTimeInput').value = '08:30';
+      document.getElementById('svcPayDayInput').value = '5';
+      document.getElementById('svcAdvanceInput').value = '0';
+    }
+
+    function openEditServiceForm(svc) {
+      document.getElementById('svcEditId').value = svc.id;
+      document.getElementById('svcFormTitle').textContent = `Edit: ${svc.name}${svc.personName ? ' (' + svc.personName + ')' : ''}`;
+      document.getElementById('saveNewServiceBtn').textContent = 'Update Details';
+      document.getElementById('svcNameInput').value = svc.name || '';
+      document.getElementById('svcPersonInput').value = svc.personName || '';
+      document.getElementById('svcTypeInput').value = svc.type || 'monthly';
+      document.getElementById('svcRateInput').value = svc.rate || '';
+      document.getElementById('svcLeavesInput').value = svc.paidLeaves ?? 0;
+      document.getElementById('svcPhoneInput').value = svc.phone || '';
+      document.getElementById('svcTimeInput').value = svc.timing || '08:30';
+      document.getElementById('svcPayDayInput').value = svc.payDay || 5;
+      document.getElementById('svcAdvanceInput').value = svc.advance || 0;
+      const formEl = document.getElementById('addServiceForm');
+      formEl.classList.remove('hidden');
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function openAdvModal(svc) {
+      activeAdvServiceId = svc.id;
+      document.getElementById('svcAdvTargetName').textContent = `${svc.name}${svc.personName ? ' — ' + svc.personName : ''} (Current Advance: ₹${svc.advance || 0})`;
+      document.getElementById('svcAdvAmountInput').value = '';
+      document.getElementById('svcAdvNoteInput').value = '';
+      document.getElementById('svcAdvModal').classList.add('open');
+    }
+
+    function closeAdvModal() {
+      activeAdvServiceId = null;
+      document.getElementById('svcAdvModal').classList.remove('open');
     }
 
     function renderServicesPage() {
@@ -3442,55 +3655,79 @@
       if (!wrap) return;
       wrap.innerHTML = '';
 
+      if (list.length === 0) {
+        wrap.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">No services added yet. Tap <strong>+ Add</strong> above to add Maid, Car Wash, Cook, or Newspaper.</div>';
+      }
+
       list.forEach(svc => {
         const m = calcServiceMetrics(svc);
         svcTotalGross += Math.max(0, m.gross - m.deduction);
         svcTotalDue += m.due;
         const isAbsentToday = (svc.absentDates || []).includes(TODAY_STR);
+        const cleanPhone = (svc.phone || '').replace(/[^\d]/g, '');
+        const monthName = (T().months && T().months[viewMonth]) ? T().months[viewMonth] : 'This Month';
 
-        const waMsg = `Hello ${svc.name},\nMonthly Summary (${T().months[viewMonth]} ${viewYear}):\n` +
+        const displayTitle = svc.personName ? `${svc.name} • ${svc.personName}` : svc.name;
+        const waMsg = `Hello ${svc.personName || svc.name},\nMonthly Summary (${monthName} ${viewYear}):\n` +
           (svc.type === 'visit'
-            ? `• Visits: ${svc.visits} × ₹${svc.rate}\n• Total: ₹${m.gross}\n• Advance: ₹${m.adv}\n• *Payable: ₹${m.due}*`
+            ? `• Visits: ${svc.visits || 0} × ₹${svc.rate}\n• Total: ₹${m.gross}\n• Advance: ₹${m.adv}\n• *Payable: ₹${m.due}*`
             : `• Monthly Fee: ₹${m.gross}\n• Absent Days: ${m.absents} (Allowed: ${svc.paidLeaves || 0})\n• Leave Deduction: -₹${m.deduction}\n• Advance Paid: -₹${m.adv}\n• *Payable: ₹${m.due}*`);
-        const phone = (svc.phone || '').replace(/[^\d]/g, '');
-        const waHref = `${phone ? `https://wa.me/${phone}` : 'https://wa.me/'}?text=${encodeURIComponent(waMsg)}`;
+        const waHref = `${cleanPhone ? `https://wa.me/${cleanPhone}` : 'https://wa.me/'}?text=${encodeURIComponent(waMsg)}`;
 
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3';
+        card.className = `bg-white rounded-2xl border shadow-sm p-4 space-y-3 ${svc.paid ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'}`;
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(svc.name)}</h3>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(displayTitle)}</h3>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${svc.type === 'visit' ? 'bg-indigo-50 text-indigo-700' : 'bg-teal-50 text-teal-700'}">
                   ${svc.type === 'visit' ? `₹${svc.rate}/visit` : `₹${svc.rate}/mo`}
                 </span>
+                ${svc.paid ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Paid ✓</span>' : ''}
               </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">
+              <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-2 flex-wrap">
+                ${svc.timing ? `<span>🕒 ${escapeHtml(svc.timing)}</span>` : ''}
+                ${svc.payDay ? `<span>📅 Pay day: ${svc.payDay}</span>` : ''}
+                ${cleanPhone ? `<span>📱 ${escapeHtml(svc.phone)}</span>` : ''}
+              </p>
+              <p class="text-[11px] text-slate-600 mt-1">
                 ${svc.type === 'visit'
                   ? `Visits: <strong>${svc.visits || 0}</strong> • Advance: ₹${m.adv}`
                   : `Absent: <strong>${m.absents}d</strong> (Paid: ${svc.paidLeaves || 0}) • Ded: −₹${m.deduction} • Adv: −₹${m.adv}`}
               </p>
             </div>
             <div class="text-right shrink-0">
-              <p class="text-[10px] text-slate-400">Due</p>
-              <p class="text-base font-bold text-teal-700">₹${Math.round(m.due).toLocaleString('en-IN')}</p>
+              <p class="text-[10px] text-slate-400">${svc.paid ? 'Settled' : 'Due'}</p>
+              <p class="text-base font-bold ${svc.paid ? 'text-emerald-700' : 'text-teal-700'}">₹${Math.round(m.due).toLocaleString('en-IN')}</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap">
             ${svc.type === 'visit'
               ? `<div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl p-0.5 gap-1">
                   <button data-svc-vdec="${svc.id}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-xs">−</button>
                   <span class="text-xs font-bold px-2">${svc.visits || 0}</span>
                   <button data-svc-vinc="${svc.id}" class="w-7 h-7 rounded-lg bg-teal-600 text-white font-bold text-xs">+</button>
                 </div>`
-              : `<button data-svc-toggle="${svc.id}" class="flex-1 text-xs font-semibold py-2 px-3 rounded-xl border transition ${isAbsentToday ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-teal-50 border-teal-300 text-teal-800'}">
-                  ${isAbsentToday ? 'Today: Absent ✗ (Tap for Present)' : 'Today: Present ✓ (Tap for Absent)'}
+              : `<button data-svc-toggle="${svc.id}" class="flex-1 min-w-[140px] text-[11px] font-semibold py-2 px-2.5 rounded-xl border transition ${isAbsentToday ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-teal-50 border-teal-300 text-teal-800'}">
+                  ${isAbsentToday ? 'Absent Today ✗' : 'Present Today ✓'}
                 </button>`}
-            <button data-svc-adv="${svc.id}" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold py-2 px-2.5 rounded-xl">+ ₹ Adv</button>
-            <a href="${waHref}" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-2.5 rounded-xl">WA</a>
-            <button data-svc-del="${svc.id}" class="text-slate-400 hover:text-rose-600 p-2 rounded-xl" aria-label="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <button data-svc-adv="${svc.id}" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-semibold py-2 px-2.5 rounded-xl">+ Adv</button>
+            <button data-svc-paid="${svc.id}" class="text-[11px] font-semibold py-2 px-2.5 rounded-xl border transition ${svc.paid ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'}">
+              ${svc.paid ? 'Paid ✓' : 'Mark Paid'}
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-1.5">
+            <div class="flex items-center gap-1.5">
+              ${cleanPhone ? `<a href="tel:${cleanPhone}" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-[11px] font-semibold py-1.5 px-2.5 rounded-lg flex items-center gap-1"><i data-lucide="phone" class="w-3 h-3"></i>Call</a>` : ''}
+              <a href="${waHref}" target="_blank" rel="noopener" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-semibold py-1.5 px-2.5 rounded-lg flex items-center gap-1"><i data-lucide="send" class="w-3 h-3"></i>WhatsApp</a>
+            </div>
+            <div class="flex items-center gap-1">
+              <button data-svc-edit="${svc.id}" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold py-1.5 px-2.5 rounded-lg flex items-center gap-1"><i data-lucide="pencil" class="w-3 h-3"></i>Edit</button>
+              <button data-svc-del="${svc.id}" class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg" aria-label="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
           </div>`;
 
         if (svc.type === 'visit') {
@@ -3511,12 +3748,13 @@
           });
         }
 
-        card.querySelector('[data-svc-adv]').addEventListener('click', () => {
-          svc.advance = (Number(svc.advance) || 0) + 500;
+        card.querySelector('[data-svc-adv]').addEventListener('click', () => openAdvModal(svc));
+        card.querySelector('[data-svc-paid]').addEventListener('click', () => {
+          svc.paid = !svc.paid;
           saveState(); renderServicesPage();
-          showToast(`+₹500 advance added for ${svc.name}`);
+          showToast(svc.paid ? `${svc.name} marked Paid ✓` : `${svc.name} marked Due`);
         });
-
+        card.querySelector('[data-svc-edit]').addEventListener('click', () => openEditServiceForm(svc));
         card.querySelector('[data-svc-del]').addEventListener('click', () => {
           state.services = state.services.filter(x => x.id !== svc.id);
           saveState(); renderServicesPage();
@@ -3533,41 +3771,95 @@
       document.getElementById('svcOnlyPart').textContent = fmtMoney(svcTotalGross);
       document.getElementById('svcDuePart').textContent = fmtMoney(grandDue);
 
-      // Update Home banner summary
       const hmSub = document.getElementById('homeServicesSub');
       if (hmSub) hmSub.textContent = `${list.length} active • Services: ${fmtMoney(svcTotalGross)} • Total due: ${fmtMoney(grandDue)}`;
-      if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
     }
 
     document.getElementById('goServicesShortcut').addEventListener('click', () => switchTab('services'));
     document.getElementById('toggleAddServiceBtn').addEventListener('click', () => {
-      document.getElementById('addServiceForm').classList.toggle('hidden');
+      const formEl = document.getElementById('addServiceForm');
+      if (formEl.classList.contains('hidden')) {
+        resetServiceForm();
+        formEl.classList.remove('hidden');
+      } else {
+        formEl.classList.add('hidden');
+      }
     });
     document.getElementById('closeAddServiceBtn').addEventListener('click', () => {
       document.getElementById('addServiceForm').classList.add('hidden');
+      resetServiceForm();
     });
     document.querySelectorAll('.svc-preset-btn').forEach(b => b.addEventListener('click', () => {
-      const [name, type, rate, leaves] = b.dataset.preset.split('|');
+      const [name, type, rate, leaves, timing, payDay] = b.dataset.preset.split('|');
       document.getElementById('svcNameInput').value = name;
       document.getElementById('svcTypeInput').value = type;
       document.getElementById('svcRateInput').value = rate;
       document.getElementById('svcLeavesInput').value = leaves;
+      document.getElementById('svcTimeInput').value = timing || '08:30';
+      document.getElementById('svcPayDayInput').value = payDay || '5';
     }));
     document.getElementById('saveNewServiceBtn').addEventListener('click', () => {
+      const editId = document.getElementById('svcEditId').value;
       const name = document.getElementById('svcNameInput').value.trim();
+      const personName = document.getElementById('svcPersonInput').value.trim();
       const type = document.getElementById('svcTypeInput').value;
       const rate = parseFloat(document.getElementById('svcRateInput').value);
       const paidLeaves = parseInt(document.getElementById('svcLeavesInput').value, 10) || 0;
       const phone = document.getElementById('svcPhoneInput').value.trim();
-      if (!name || isNaN(rate) || rate <= 0) { showToast('Enter valid name & rate'); return; }
+      const timing = document.getElementById('svcTimeInput').value || '';
+      const payDay = parseInt(document.getElementById('svcPayDayInput').value, 10) || 5;
+      const advance = Math.max(0, parseFloat(document.getElementById('svcAdvanceInput').value) || 0);
+
+      if (!name || isNaN(rate) || rate <= 0) {
+        showToast('Enter valid role/service name & rate');
+        return;
+      }
+
       state.services = state.services || [];
-      state.services.push({ id: 'svc_' + Date.now(), name, type, rate, paidLeaves, absentDates: [], visits: 0, advance: 0, phone });
-      document.getElementById('svcNameInput').value = '';
-      document.getElementById('svcRateInput').value = '';
-      document.getElementById('svcPhoneInput').value = '';
+      if (editId) {
+        const idx = state.services.findIndex(x => x.id === editId);
+        if (idx >= 0) {
+          state.services[idx] = {
+            ...state.services[idx],
+            name, personName, type, rate, paidLeaves, phone, timing, payDay, advance
+          };
+        }
+        showToast(`${name} updated!`);
+      } else {
+        state.services.push({
+          id: 'svc_' + Date.now(),
+          name, personName, type, rate, paidLeaves, phone, timing, payDay,
+          absentDates: [], visits: 0, advance, paid: false
+        });
+        showToast(`${name} added!`);
+      }
+
       document.getElementById('addServiceForm').classList.add('hidden');
-      saveState(); renderServicesPage();
-      showToast(`${name} added!`);
+      resetServiceForm();
+      saveState();
+      renderServicesPage();
+    });
+
+    // Custom Advance Modal Listeners
+    document.getElementById('svcAdvCloseBtn').addEventListener('click', closeAdvModal);
+    document.getElementById('svcAdvModal').addEventListener('click', e => { if (e.target.id === 'svcAdvModal') closeAdvModal(); });
+    document.querySelectorAll('.qadv-btn').forEach(b => b.addEventListener('click', () => {
+      const inp = document.getElementById('svcAdvAmountInput');
+      inp.value = (parseFloat(inp.value) || 0) + parseFloat(b.dataset.qadv);
+    }));
+    document.getElementById('svcAdvSaveBtn').addEventListener('click', () => {
+      const amt = parseFloat(document.getElementById('svcAdvAmountInput').value);
+      if (isNaN(amt) || amt <= 0) { showToast('Enter valid advance amount'); return; }
+      const svc = (state.services || []).find(x => x.id === activeAdvServiceId);
+      if (svc) {
+        svc.advance = (Number(svc.advance) || 0) + amt;
+        svc.paid = false;
+        saveState();
+        renderServicesPage();
+        showToast(`+₹${amt} advance saved for ${svc.personName || svc.name}`);
+      }
+      closeAdvModal();
     });
 
     // Guaranteed Icon Rendering Fix (prevents blank icons on first load on Android/iOS)
@@ -3585,6 +3877,50 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) ensureLucideIcons();
     });
+
+    // Theme Switcher Logic (Normal Light / Dark)
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      state.theme = isDark ? 'dark' : 'light';
+      document.body.classList.toggle('dark', isDark);
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f2928' : '#115e59');
+
+      const hIcon = document.getElementById('themeHeaderIcon');
+      if (hIcon) hIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+
+      const lBtn = document.getElementById('setThemeLightBtn');
+      const dBtn = document.getElementById('setThemeDarkBtn');
+      if (lBtn && dBtn) {
+        lBtn.className = !isDark
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+        dBtn.className = isDark
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+      }
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    document.getElementById('themeToggleHeaderBtn').addEventListener('click', () => {
+      const next = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      saveState();
+      showToast(next === 'dark'
+        ? (state.lang === 'en' ? 'Dark theme enabled' : 'डार्क थीम चालू हो गई')
+        : (state.lang === 'en' ? 'Light theme enabled' : 'नॉर्मल थीम चालू हो गई'));
+    });
+    document.getElementById('setThemeLightBtn').addEventListener('click', () => {
+      applyTheme('light'); saveState();
+      showToast(state.lang === 'en' ? 'Light theme enabled' : 'नॉर्मल थीम चालू हो गई');
+    });
+    document.getElementById('setThemeDarkBtn').addEventListener('click', () => {
+      applyTheme('dark'); saveState();
+      showToast(state.lang === 'en' ? 'Dark theme enabled' : 'डार्क थीम चालू हो गई');
+    });
+
+    applyTheme(state.theme || 'light');
 
     renderAll();
     composePartnerMessage();
