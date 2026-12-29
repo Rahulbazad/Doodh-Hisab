@@ -249,6 +249,44 @@
           </div>
         </div>
 
+        <!-- Dairy Stock, Consumption & Auto-Reorder Card -->
+        <div id="stockReorderCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold text-teal-700 flex items-center gap-1">
+                <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
+                <span id="stockCardTitle">डेयरी स्टॉक और ऑटो-रीऑर्डर</span>
+              </p>
+              <p id="stockCardSub" class="text-[11px] text-slate-500">खपत के हिसाब से बचे दिन और वेंडर ऑर्डर</p>
+            </div>
+            <span id="stockAlertBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">OK</span>
+          </div>
+
+          <!-- Smart Consumption / Wastage Insight Pill -->
+          <div id="wastageInsightPill" class="hidden text-[11px] bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 flex items-start gap-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5"></i>
+            <span id="wastageInsightText"></span>
+          </div>
+
+          <!-- 4 Stock Items Grid -->
+          <div id="stockItemsGrid" class="grid grid-cols-2 gap-2"></div>
+
+          <!-- Auto-Draft Vendor Reorder Actions -->
+          <div id="reorderActionBox" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-2">
+            <p id="reorderDraftPreview" class="text-[11px] text-slate-700 leading-relaxed whitespace-pre-wrap"></p>
+            <div class="grid grid-cols-2 gap-2">
+              <a id="reorderWaBtn" href="#" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+                <i data-lucide="send" class="w-3 h-3"></i>
+                <span id="reorderWaLbl">वेंडर को WhatsApp</span>
+              </a>
+              <a id="reorderSmsBtn" href="#" class="bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+                <i data-lucide="message-square" class="w-3 h-3"></i>
+                <span id="reorderSmsLbl">वेंडर को SMS</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <!-- Adaptive Check-in & Quiet Hours Snapshot -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-center justify-between gap-3">
           <div class="flex items-start gap-2.5 min-w-0">
@@ -588,6 +626,15 @@
             <div id="rateHistoryList" class="text-[11px] text-slate-700 space-y-1"></div>
           </div>
 
+          <!-- Auto-Reorder Alert Threshold -->
+          <div class="flex items-center justify-between gap-3 pt-1 border-t border-slate-100">
+            <div>
+              <p class="text-xs font-semibold text-slate-800">ऑटो-रीऑर्डर अलर्ट (Low Stock Days)</p>
+              <p class="text-[10px] text-slate-500">इतने दिन का स्टॉक बचने पर रीऑर्डर अलर्ट दिखे</p>
+            </div>
+            <input id="settingReorderDays" type="number" min="1" max="7" step="1" class="w-20 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-right">
+          </div>
+
           <!-- Carry-Forward Previous Balance -->
           <div class="flex items-center justify-between gap-3 pt-1">
             <div>
@@ -823,6 +870,10 @@
             <button data-drawer-action="today" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
               <i data-lucide="home" class="w-4 h-4 text-teal-600 shrink-0"></i>
               <span id="drwToday">Today & Voice Command</span>
+            </button>
+            <button data-drawer-action="stock" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="package-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span id="drwStock">Dairy Stock & Auto-Reorder</span>
             </button>
             <button data-drawer-action="checkin" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
               <i data-lucide="bell-ring" class="w-4 h-4 text-indigo-600 shrink-0"></i>
@@ -1589,7 +1640,14 @@
           defaultAmQty: 1,
           defaultPmQty: 1,
           prevBalance: 0,
-          rateHistory: [{ effectiveDate: '2026-01-01', rate: 65 }]
+          rateHistory: [{ effectiveDate: '2026-01-01', rate: 65 }],
+          reorderThresholdDays: 1
+        },
+        stock: {
+          milk: { qty: 1.5, dailyUse: 2, unit: 'kg', step: 0.5 },
+          curd: { qty: 0.25, dailyUse: 0.5, unit: 'kg', step: 0.25 },
+          paneer: { qty: 0.25, dailyUse: 0.25, unit: 'kg', step: 0.25 },
+          ghee: { qty: 0.5, dailyUse: 0.05, unit: 'kg', step: 0.25 }
         },
         entries: createSampleEntries(defQty),
         payments: [{ id: 'pay1', date: '2026-12-05', month: '2026-12', amount: 1500, note: 'UPI Advance' }],
@@ -1615,6 +1673,15 @@
             if (typeof parsed.settings.defaultPmQty === 'undefined') parsed.settings.defaultPmQty = 1;
             if (typeof parsed.settings.prevBalance === 'undefined') parsed.settings.prevBalance = 0;
             if (!parsed.settings.milkType) parsed.settings.milkType = 'buffalo';
+            if (typeof parsed.settings.reorderThresholdDays === 'undefined') parsed.settings.reorderThresholdDays = 1;
+            if (!parsed.stock) {
+              parsed.stock = {
+                milk: { qty: 1.5, dailyUse: parsed.settings.defaultQty || 2, unit: parsed.settings.unit || 'kg', step: 0.5 },
+                curd: { qty: 0.25, dailyUse: 0.5, unit: 'kg', step: 0.25 },
+                paneer: { qty: 0.25, dailyUse: 0.25, unit: 'kg', step: 0.25 },
+                ghee: { qty: 0.5, dailyUse: 0.05, unit: 'kg', step: 0.25 }
+              };
+            }
             if (!Array.isArray(parsed.settings.rateHistory) || parsed.settings.rateHistory.length === 0) {
               parsed.settings.rateHistory = [{ effectiveDate: '2026-01-01', rate: parsed.settings.rate || 65 }];
             }
@@ -2220,6 +2287,8 @@
       document.getElementById('settingAmQty').value = s.defaultAmQty ?? 1;
       document.getElementById('settingPmQty').value = s.defaultPmQty ?? 1;
       document.getElementById('settingPrevBal').value = s.prevBalance || 0;
+      document.getElementById('settingReorderDays').value = s.reorderThresholdDays || 1;
+      renderStockReorder();
       document.querySelectorAll('.mtype-btn').forEach(b => {
         b.className = b.dataset.mtype === s.milkType
           ? 'mtype-btn py-1.5 rounded-xl text-[11px] font-semibold border border-teal-600 bg-teal-50 text-teal-800'
@@ -2448,6 +2517,7 @@
         state.settings.defaultQty = Math.round((state.settings.defaultAmQty + state.settings.defaultPmQty) * 100) / 100;
       }
       state.settings.prevBalance = parseFloat(document.getElementById('settingPrevBal').value) || 0;
+      state.settings.reorderThresholdDays = Math.max(1, parseInt(document.getElementById('settingReorderDays').value, 10) || 1);
       if (state.settings.rateHistory && state.settings.rateHistory.length === 1) {
         state.settings.rateHistory[0].rate = rt;
       }
@@ -2765,6 +2835,7 @@
         closeDrawer();
         const mainEl = document.querySelector('main');
         if (act === 'today') { switchTab('home'); if (mainEl) mainEl.scrollTop = 0; }
+        else if (act === 'stock') { switchTab('home'); scrollToElement('stockReorderCard'); }
         else if (act === 'checkin') { switchTab('home'); showNotificationBanner(); }
         else if (act === 'notes') { switchTab('notes'); if (mainEl) mainEl.scrollTop = 0; }
         else if (act === 'partner') { switchTab('partner'); if (mainEl) mainEl.scrollTop = 0; }
@@ -2777,6 +2848,103 @@
         else if (act === 'guide') { openOnboarding(0); }
       });
     });
+
+    // Dairy Stock, Consumption Speed, Wastage Detection & Auto-Reorder Vendor Draft
+    const STOCK_LABELS = {
+      hi: { title: 'डेयरी स्टॉक और ऑटो-रीऑर्डर', sub: 'खपत के हिसाब से बचे दिन और वेंडर ऑर्डर', items: { milk: 'दूध', curd: 'दही', paneer: 'पनीर', ghee: 'घी' }, daysLeft: d => `${d} दिन बचा`, low: 'कम स्टॉक', ok: 'स्टॉक ठीक है', wa: 'वेंडर को WhatsApp', sms: 'वेंडर को SMS' },
+      en: { title: 'Dairy Stock & Auto-Reorder', sub: 'Days remaining by usage & vendor draft', items: { milk: 'Milk', curd: 'Curd', paneer: 'Paneer', ghee: 'Ghee' }, daysLeft: d => `${d}d left`, low: 'Low Stock', ok: 'All Good', wa: 'WhatsApp Vendor', sms: 'SMS Vendor' },
+      hinglish: { title: 'Dairy Stock & Auto-Reorder', sub: 'Khapat ke hisaab se bache din aur vendor order', items: { milk: 'Doodh', curd: 'Dahi', paneer: 'Paneer', ghee: 'Ghee' }, daysLeft: d => `${d} din bacha`, low: 'Low Stock', ok: 'Stock OK', wa: 'Vendor ko WhatsApp', sms: 'Vendor ko SMS' },
+      te: { title: 'డెయిరీ స్టాక్ & ఆటో-రీఆర్డర్', sub: 'వినియోగం ప్రకారం మిగిలిన రోజులు', items: { milk: 'పాలు', curd: 'పెరుగు', paneer: 'పనీర్', ghee: 'నెయ్యి' }, daysLeft: d => `${d} రోజులు`, low: 'తక్కువ స్టాక్', ok: 'స్టాక్ సరిపోతుంది', wa: 'WhatsApp ఆర్డర్', sms: 'SMS ఆర్డర్' }
+    };
+
+    function renderStockReorder() {
+      if (!state.stock) return;
+      const sl = STOCK_LABELS[state.lang] || STOCK_LABELS.hi;
+      const threshold = Number(state.settings.reorderThresholdDays || 1);
+      document.getElementById('stockCardTitle').textContent = sl.title;
+      document.getElementById('stockCardSub').textContent = sl.sub;
+      document.getElementById('reorderWaLbl').textContent = sl.wa;
+      document.getElementById('reorderSmsLbl').textContent = sl.sms;
+
+      // Sync milk dailyUse with user's configured baseline
+      state.stock.milk.dailyUse = Number(state.settings.defaultQty || 2);
+      state.stock.milk.unit = state.settings.unit || 'kg';
+
+      const grid = document.getElementById('stockItemsGrid');
+      grid.innerHTML = '';
+      const lowItems = [];
+
+      ['milk', 'curd', 'paneer', 'ghee'].forEach(key => {
+        const it = state.stock[key];
+        const use = Math.max(0.05, Number(it.dailyUse || 0.5));
+        const days = Math.round((Number(it.qty || 0) / use) * 10) / 10;
+        const isLow = days <= threshold;
+        if (isLow) lowItems.push({ key, name: sl.items[key], qty: it.qty, unit: it.unit, days });
+
+        const card = document.createElement('div');
+        card.className = `rounded-xl border p-2.5 space-y-1.5 ${isLow ? 'bg-rose-50/70 border-rose-200' : 'bg-slate-50 border-slate-200'}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-slate-800 truncate">${sl.items[key]}</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-teal-100 text-teal-800'}">${sl.daysLeft(days)}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <button data-stk-dec="${key}" class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-xs">−</button>
+            <span class="text-xs font-bold text-slate-900">${fmtQty(it.qty)} ${it.unit}</span>
+            <button data-stk-inc="${key}" class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-xs">+</button>
+          </div>`;
+        card.querySelector('[data-stk-dec]').addEventListener('click', () => {
+          it.qty = Math.max(0, Math.round((Number(it.qty) - it.step) * 100) / 100);
+          saveState(); renderStockReorder();
+        });
+        card.querySelector('[data-stk-inc]').addEventListener('click', () => {
+          it.qty = Math.min(20, Math.round((Number(it.qty) + it.step) * 100) / 100);
+          saveState(); renderStockReorder();
+        });
+        grid.appendChild(card);
+      });
+
+      const badge = document.getElementById('stockAlertBadge');
+      if (lowItems.length > 0) {
+        badge.textContent = `${sl.low} (${lowItems.length})`;
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 shrink-0';
+      } else {
+        badge.textContent = sl.ok;
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
+      }
+
+      // Smart Consumption & Wastage Detection Insight
+      const recentSour = Object.values(state.entries).filter(e => e && e.qualityTag === 'sour').length;
+      const recentSkips = Object.values(state.entries).filter(e => e && (e.qty === 0 || e.status === 'skipped')).length;
+      const insightWrap = document.getElementById('wastageInsightPill');
+      const insightText = document.getElementById('wastageInsightText');
+      if (recentSour > 0 || recentSkips >= 2) {
+        insightWrap.classList.remove('hidden');
+        insightText.textContent = state.lang === 'en'
+          ? `Smart Insight: ${recentSkips} skipped days & ${recentSour} sour/spoiled logs detected. Consider lowering daily baseline by 0.5 ${state.settings.unit} to avoid wastage.`
+          : (state.lang === 'te'
+            ? `స్మార్ట్ సూచన: ${recentSkips} రాని రోజులు & ${recentSour} పాడైన ఎంట్రీలు ఉన్నాయి. వృథాను తగ్గించడానికి రోజువారీ పరిమాణం 0.5 ${state.settings.unit} తగ్గించవచ్చు.`
+            : `स्मार्ट सुझाव: ${recentSkips} छुट्टी और ${recentSour} दूध फटने के रिकॉर्ड मिले — वेस्टेज रोकने के लिए रोज़ की मात्रा 0.5 ${state.settings.unit} कम करने पर विचार करें।`);
+      } else {
+        insightWrap.classList.add('hidden');
+      }
+
+      // Auto-draft Vendor Reorder Message
+      const vendor = state.settings.vendorName || (state.lang === 'en' ? 'Milkman' : 'भैया');
+      const itemsToOrder = lowItems.length > 0
+        ? lowItems.map(x => `• ${x.name}`).join('\n')
+        : `• ${sl.items.milk} (${fmtQty(state.settings.defaultQty)} ${state.settings.unit})`;
+      const orderMsg = state.lang === 'en'
+        ? `Hello ${vendor}, please send these items in the next delivery:\n${itemsToOrder}`
+        : (state.lang === 'te'
+          ? `నమస్కారం ${vendor}, తదుపరి డెలివరీలో ఇవి పంపండి:\n${itemsToOrder}`
+          : `${vendor} नमस्ते, अगली डिलीवरी में कृपया ये सामान भेज दीजिए:\n${itemsToOrder}`);
+
+      document.getElementById('reorderDraftPreview').textContent = orderMsg;
+      const vPhone = (state.settings.vendorPhone || '').replace(/[^\d]/g, '');
+      document.getElementById('reorderWaBtn').href = `${vPhone ? `https://wa.me/${vPhone}` : 'https://wa.me/'}?text=${encodeURIComponent(orderMsg)}`;
+      document.getElementById('reorderSmsBtn').href = `sms:${vPhone}?body=${encodeURIComponent(orderMsg)}`;
+    }
 
     renderAll();
     composePartnerMessage();
