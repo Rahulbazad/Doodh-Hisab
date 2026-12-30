@@ -764,6 +764,42 @@
           </div>
           <div id="notesList" class="divide-y divide-slate-100"></div>
         </div>
+      
+        <!-- v43: Customer PDF & Bills Vault (IndexedDB + Auto-Read Digital Bill PDF) -->
+        <div id="pdfVaultCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-4 h-4 text-rose-600 shrink-0"></i>
+                <span>PDF & Bills Vault</span>
+              </h3>
+              <p class="text-[11px] text-slate-500">Upload shopping/utility PDFs — auto-reads amount, date & notes offline via IndexedDB</p>
+            </div>
+            <label class="shrink-0 cursor-pointer bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Upload</span>
+              <input id="docPdfInput" type="file" accept="application/pdf,image/*" class="hidden">
+            </label>
+          </div>
+
+          <div id="docParseStatus" class="hidden text-[11px] font-semibold bg-sky-50 border border-sky-200 text-sky-800 rounded-xl px-3 py-2"></div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" id="docTagFilters">
+            <button type="button" data-dtag="all" class="dtag-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-600 text-white">All</button>
+            <button type="button" data-dtag="Bill" class="dtag-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">Bill</button>
+            <button type="button" data-dtag="Shopping" class="dtag-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">Shopping</button>
+            <button type="button" data-dtag="Medical" class="dtag-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">Medical</button>
+            <button type="button" data-dtag="School" class="dtag-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">School</button>
+            <button type="button" data-dtag="Home" class="dtag-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">Home</button>
+          </div>
+
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="docSearchInput" type="text" placeholder="Search saved PDFs, merchant or amount..." class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
+
+          <div id="docVaultList" class="space-y-2"></div>
+        </div>
       </section>
 
       <!-- TAB 4: QUICK PARTNER MESSAGE -->
@@ -2025,6 +2061,66 @@
     <!-- v38: 7-Step Vendor Guide Modal -->
     
     <!-- v41: Add/Edit Delivery Helper Modal -->
+    
+    <!-- v43: Extracted PDF Bill Review & Edit Modal -->
+    <div id="docReviewModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3 shadow-2xl max-h-[88vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p id="drKicker" class="text-[11px] font-semibold text-rose-700">Auto-Read Bill Review</p>
+            <h3 id="drTitle" class="text-base font-bold text-slate-900">Verify & Save Document</h3>
+          </div>
+          <button type="button" id="drCloseBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <p id="drNotice" class="hidden text-[11px] bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-3 py-2"></p>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Merchant / Bill Title</label>
+            <input id="drMerchantInput" type="text" placeholder="e.g. Amazon Order / Electricity Bill" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Total Amount (₹)</label>
+              <input id="drAmountInput" type="number" step="0.01" min="0" placeholder="0" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bill Date</label>
+              <input id="drDateInput" type="date" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Category / Tag</label>
+              <select id="drTagInput" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="Bill">Bill</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Medical">Medical</option>
+                <option value="School">School</option>
+                <option value="Home">Home</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Invoice / Bill #</label>
+              <input id="drInvoiceInput" type="text" placeholder="Optional" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Extracted Items / Summary</label>
+            <textarea id="drSummaryInput" rows="4" placeholder="Bill items or notes..." class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+          </div>
+          <label class="flex items-center gap-2 text-[11px] font-semibold text-slate-700">
+            <input id="drAddNoteChk" type="checkbox" checked class="w-4 h-4 accent-teal-600 rounded">
+            <span>Also add summary to Notes list</span>
+          </label>
+        </div>
+
+        <button type="button" id="drSaveBtn" class="w-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition">Save to PDF Vault</button>
+      </div>
+    </div>
+
     <div id="vendorHelperModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl">
         <div class="flex items-start justify-between gap-2">
@@ -2110,6 +2206,14 @@
           <button type="button" id="vpkCloseBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div id="vpkContent" class="space-y-2.5 text-xs"></div>
+        <div id="vpkStockBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-bold text-slate-500 uppercase">Available Stock vs Route Need</p>
+            <button type="button" id="vpkSaveStockBtn" class="text-[10px] font-bold bg-teal-600 hover:bg-teal-700 text-white px-2 py-0.5 rounded-lg">Save Stock</button>
+          </div>
+          <div id="vpkStockRows" class="space-y-1.5"></div>
+        </div>
+        
         <button type="button" id="vpkCopyBtn" class="w-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
           <i data-lucide="copy" class="w-4 h-4"></i>
           <span>Copy Packing Sheet</span>
@@ -2439,6 +2543,18 @@
               <button type="button" data-vdrw="vendorSettings" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-slate-800 text-xs font-semibold transition text-left">
                 <i data-lucide="settings" class="w-4 h-4 text-slate-600 shrink-0"></i><span>Vendor Settings</span>
               </button>
+              <button type="button" data-vdrw="vendorPacking" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-slate-800 text-xs font-semibold transition text-left">
+                <i data-lucide="clipboard-list" class="w-4 h-4 text-sky-600 shrink-0"></i><span>Packing Sheet & Stock</span>
+              </button>
+              <button type="button" data-vdrw="vendorHelpers" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-slate-800 text-xs font-semibold transition text-left">
+                <i data-lucide="user-check" class="w-4 h-4 text-indigo-600 shrink-0"></i><span>Delivery Helpers / Staff</span>
+              </button>
+              <button type="button" data-vdrw="vendorExpenses" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-slate-800 text-xs font-semibold transition text-left">
+                <i data-lucide="wallet" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Expenses & Net Profit</span>
+              </button>
+              <button type="button" data-vdrw="vendorBackup" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-slate-800 text-xs font-semibold transition text-left">
+                <i data-lucide="download" class="w-4 h-4 text-teal-600 shrink-0"></i><span>Export Vendor Backup</span>
+              </button>
               <button type="button" data-vdrw="vendorGuide" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-slate-800 text-xs font-semibold transition text-left">
                 <i data-lucide="book-open" class="w-4 h-4 text-amber-600 shrink-0"></i><span>Vendor Guide (7 Steps)</span>
               </button>
@@ -2468,6 +2584,10 @@
               <i data-lucide="truck" class="w-4 h-4 text-sky-600 shrink-0"></i>
               <span id="drwVendor" class="flex-1 truncate">Switch to Vendor Mode</span>
               <span class="shrink-0 text-[9px] font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full">NEW</span>
+            </button>
+            <button data-drawer-action="pdfvault" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
+              <i data-lucide="file-text" class="w-4 h-4 text-rose-600 shrink-0"></i>
+              <span>PDF & Bills Vault (Auto-Read)</span>
             </button>
             <button data-drawer-action="notes" class="drawer-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-slate-800 text-xs font-semibold transition text-left">
               <i data-lucide="baby" class="w-4 h-4 text-amber-600 shrink-0"></i>
@@ -4639,6 +4759,7 @@
 
     function openDrawer() {
       updateDrawerLabels();
+      if (typeof syncDrawerForRole === 'function') syncDrawerForRole();
       document.getElementById('sideDrawer').classList.add('open');
       if (typeof ensureLucideIcons === 'function') ensureLucideIcons(); else if (window.lucide) lucide.createIcons();
     }
@@ -4685,6 +4806,7 @@
         else if (act === 'services') { switchTab('services'); }
         else if (act === 'vendor') { if (typeof selectAppRole === 'function') selectAppRole('vendor', false); else switchTab('vendor'); }
         else if (act === 'notes') { switchTab('notes'); }
+        else if (act === 'pdfvault') { switchTab('notes'); setTimeout(() => document.getElementById('pdfVaultCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }
         else if (act === 'partner') { switchTab('partner'); }
         else if (act === 'calendar') { switchTab('ledger'); setLedgerSubTab('calendar'); }
         else if (act === 'vacation') { switchTab('vacation'); }
@@ -6929,7 +7051,7 @@
     function getTopOpenOverlay() {
       const drawer = document.getElementById('sideDrawer');
       if (drawer && drawer.classList.contains('open')) return { type: 'drawer', el: drawer };
-      const modals = ['vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
+      const modals = ['docReviewModal', 'vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
       for (const id of modals) {
         const el = document.getElementById(id);
         if (el && el.classList.contains('open')) return { type: 'modal', id, el };
@@ -8408,6 +8530,10 @@
           if (typeof closeDrawer === 'function') closeDrawer();
           if (act === 'switchCust') selectAppRole('customer', false);
           else if (act === 'vendorGuide') openVendorGuide(0);
+          else if (act === 'vendorPacking') { switchTab('vendor'); setTimeout(() => openPackingSheetModal(), 100); }
+          else if (act === 'vendorHelpers') { switchTab('vendorSettings'); setTimeout(() => document.getElementById('vsHelpersList')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); }
+          else if (act === 'vendorExpenses') { switchTab('vendorBills'); setTimeout(() => document.getElementById('veExpenseList')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); }
+          else if (act === 'vendorBackup') { switchTab('vendorSettings'); setTimeout(() => document.getElementById('vsExportBtn')?.click(), 120); }
           else switchTab(act);
         });
       });
@@ -9604,6 +9730,413 @@
         renderVendorHelpersList();
         showToast('Helper removed');
       });
+    })();
+
+  
+    // ===== v42: Vendor Stock Tracker & 1-Tap Route Stop Reordering (↑ / ↓) =====
+    function ensureVendorStock() {
+      ensureVendorV36();
+      if (!state.vendor.stock || typeof state.vendor.stock !== 'object') {
+        state.vendor.stock = { Buffalo: 10, Cow: 5, Mixed: 0, Toned: 0 };
+      }
+    }
+
+    function renderPackingStockRows() {
+      ensureVendorStock();
+      const box = document.getElementById('vpkStockRows');
+      if (!box) return;
+      const dayLogs = state.vendor.logs[vendorViewDate] || {};
+      const needed = { Buffalo: 0, Cow: 0, Mixed: 0, Toned: 0 };
+      state.vendor.customers.forEach(c => {
+        if (isCustPausedOn(c, vendorViewDate) || !isCustScheduledOn(c, vendorViewDate)) return;
+        const e = dayLogs[c.id];
+        if (e && e.status === 'skipped') return;
+        const mt = c.milkType || 'Buffalo';
+        if (needed[mt] === undefined) needed[mt] = 0;
+        needed[mt] += e ? Number(e.qty) : Number(c.qty);
+      });
+      box.innerHTML = ['Buffalo', 'Cow', 'Mixed', 'Toned'].map(mt => {
+        const need = needed[mt] || 0;
+        const avail = Number(state.vendor.stock[mt] || 0);
+        const diff = +(avail - need).toFixed(2);
+        const diffCls = diff < 0 ? 'text-rose-600' : (diff > 0 ? 'text-emerald-700' : 'text-slate-500');
+        const diffLbl = diff < 0 ? `Short ${fmtQty(Math.abs(diff))} L` : (diff > 0 ? `+${fmtQty(diff)} L extra` : 'Exact');
+        return `
+          <div class="grid grid-cols-3 gap-1.5 items-center bg-white border border-slate-200 rounded-xl px-2 py-1.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold text-slate-800">${mt}</p>
+              <p class="text-[10px] text-slate-400">Need ${fmtQty(need)} L</p>
+            </div>
+            <input type="number" step="0.5" min="0" data-vstock="${mt}" value="${avail}" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-bold text-center">
+            <span class="text-[10px] font-bold text-right ${diffCls}">${diffLbl}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Wrap openPackingSheetModal to refresh Stock vs Need rows
+    const _origPackV42 = openPackingSheetModal;
+    openPackingSheetModal = function() {
+      _origPackV42();
+      renderPackingStockRows();
+    };
+
+    // Move customer stop up/down inside its Route Group
+    function moveCustomerInRoute(custId, direction) {
+      ensureRouteGroupDefaults();
+      const target = state.vendor.customers.find(x => x.id === custId);
+      if (!target) return;
+      const g = (target.routeGroup || '').trim() || 'Unassigned';
+      const groupList = state.vendor.customers
+        .filter(c => ((c.routeGroup || '').trim() || 'Unassigned') === g)
+        .sort((a, b) => (Number(a.stopNo) || 999) - (Number(b.stopNo) || 999));
+      const idx = groupList.findIndex(c => c.id === custId);
+      const swapIdx = idx + direction;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= groupList.length) return;
+      const tmp = groupList[idx];
+      groupList[idx] = groupList[swapIdx];
+      groupList[swapIdx] = tmp;
+      // Re-number stops cleanly 1..N inside this group
+      groupList.forEach((c, i) => { c.stopNo = i + 1; });
+      saveState();
+      renderVendorPage();
+    }
+
+    // Inject compact ↑ / ↓ reorder buttons right into each customer card after renderVendorPage
+    const _origRenderVpV42 = renderVendorPage;
+    renderVendorPage = function() {
+      _origRenderVpV42();
+      const listEl = document.getElementById('vendorCustomerList');
+      if (!listEl) return;
+      listEl.querySelectorAll('[data-vact="edit"]').forEach(editBtn => {
+        const cid = editBtn.dataset.cid;
+        const parent = editBtn.parentElement;
+        if (!parent || parent.querySelector('[data-vmove]')) return;
+        const up = document.createElement('button');
+        up.type = 'button';
+        up.dataset.vmove = 'up';
+        up.dataset.cid = cid;
+        up.className = 'px-1.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold';
+        up.title = 'Move stop earlier';
+        up.textContent = '↑';
+        const dn = document.createElement('button');
+        dn.type = 'button';
+        dn.dataset.vmove = 'down';
+        dn.dataset.cid = cid;
+        dn.className = 'px-1.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold';
+        dn.title = 'Move stop later';
+        dn.textContent = '↓';
+        up.addEventListener('click', () => moveCustomerInRoute(cid, -1));
+        dn.addEventListener('click', () => moveCustomerInRoute(cid, 1));
+        parent.insertBefore(up, editBtn);
+        parent.insertBefore(dn, editBtn);
+      });
+    };
+
+    (function initV42() {
+      const saveStockBtn = document.getElementById('vpkSaveStockBtn');
+      if (saveStockBtn) {
+        saveStockBtn.addEventListener('click', () => {
+          ensureVendorStock();
+          document.querySelectorAll('[data-vstock]').forEach(inp => {
+            state.vendor.stock[inp.dataset.vstock] = Math.max(0, parseFloat(inp.value) || 0);
+          });
+          saveState();
+          renderPackingStockRows();
+          showToast('Vendor stock updated!');
+        });
+      }
+    })();
+
+  
+    // ===== v43: Customer PDF & Bills Vault (IndexedDB + Digital Bill Auto-Reader) =====
+    const DOC_DB_NAME = 'dincharya_docs_db';
+    const DOC_STORE = 'docs';
+    let docTagFilter = 'all';
+    let docSearchQuery = '';
+    let pendingUploadFile = null;
+
+    function openDocDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+        const req = indexedDB.open(DOC_DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DOC_STORE)) db.createObjectStore(DOC_STORE, { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveDocToDB(record) {
+      const db = await openDocDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DOC_STORE, 'readwrite');
+        tx.objectStore(DOC_STORE).put(record);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function listDocsFromDB() {
+      try {
+        const db = await openDocDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DOC_STORE, 'readonly');
+          const req = tx.objectStore(DOC_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function deleteDocFromDB(id) {
+      const db = await openDocDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DOC_STORE, 'readwrite');
+        tx.objectStore(DOC_STORE).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function loadPdfJs() {
+      return new Promise((resolve, reject) => {
+        if (window.pdfjsLib) { resolve(window.pdfjsLib); return; }
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload = () => {
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            resolve(window.pdfjsLib);
+          } else reject(new Error('PDF.js failed'));
+        };
+        s.onerror = () => reject(new Error('Offline or CDN blocked'));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function extractTextFromPdfFile(file) {
+      const pdfjs = await loadPdfJs();
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjs.getDocument({ data: buf }).promise;
+      const pages = Math.min(pdf.numPages, 4);
+      let fullText = '';
+      for (let i = 1; i <= pages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        fullText += content.items.map(it => it.str).join(' ') + '\n';
+      }
+      return fullText.trim();
+    }
+
+    function parseBillText(rawText, fileName) {
+      const clean = (rawText || '').replace(/\s+/g, ' ').trim();
+      // 1. Amount (prefer Grand Total / Amount Payable / Total)
+      let amount = '';
+      const amtPatterns = [
+        /(?:grand\s*total|amount\s*payable|net\s*payable|total\s*amount|bill\s*amount|total\s*due|order\s*total)\s*[:\-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)/i,
+        /(?:total)\s*[:\-]?\s*(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/i,
+        /₹\s*([\d,]+(?:\.\d{1,2})?)/
+      ];
+      for (const re of amtPatterns) {
+        const m = clean.match(re);
+        if (m && m[1]) {
+          const val = parseFloat(m[1].replace(/,/g, ''));
+          if (!isNaN(val) && val > 0) { amount = String(val); break; }
+        }
+      }
+      // 2. Date
+      let date = TODAY_STR;
+      const iso = clean.match(/\b(20\d{2})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\d|3[01])\b/);
+      const dmy = clean.match(/\b(0?[1-9]|[12]\d|3[01])[-/](0?[1-9]|1[0-2])[-/](20\d{2})\b/);
+      if (iso) date = `${iso[1]}-${String(iso[2]).padStart(2,'0')}-${String(iso[3]).padStart(2,'0')}`;
+      else if (dmy) date = `${dmy[3]}-${String(dmy[2]).padStart(2,'0')}-${String(dmy[1]).padStart(2,'0')}`;
+
+      // 3. Invoice / Bill / Order #
+      let invoice = '';
+      const invM = clean.match(/(?:invoice|bill|order|receipt)\s*(?:no\.?|number|id|#)\s*[:\-]?\s*([A-Z0-9\-\/]{4,24})/i);
+      if (invM && invM[1]) invoice = invM[1];
+
+      // 4. Merchant / Title
+      let merchant = (fileName || 'Document').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').replace(/[_\-]+/g, ' ').trim();
+      const known = ['Amazon', 'Flipkart', 'Swiggy', 'Zomato', 'BigBasket', 'Blinkit', 'Zepto', 'DMart', 'Airtel', 'Jio', 'TSSPDCL', 'BESCOM', 'Apollo', 'MedPlus'];
+      const hit = known.find(k => clean.toLowerCase().includes(k.toLowerCase()));
+      if (hit) merchant = hit;
+
+      // 5. Summary snippet
+      const summary = clean ? clean.slice(0, 260) : '';
+      return { merchant, amount, date, invoice, summary, hasText: clean.length > 15 };
+    }
+
+    async function renderDocVault() {
+      const box = document.getElementById('docVaultList');
+      if (!box) return;
+      const docs = await listDocsFromDB();
+      const q = docSearchQuery.trim().toLowerCase();
+      const filtered = docs
+        .filter(d => docTagFilter === 'all' || d.tag === docTagFilter)
+        .filter(d => !q || `${d.merchant} ${d.tag} ${d.amount} ${d.invoice} ${d.summary}`.toLowerCase().includes(q))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (!filtered.length) {
+        box.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-3">No saved PDFs or bills yet. Tap "Upload" above to add one.</p>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(d => {
+        const sizeKb = d.blob ? Math.max(1, Math.round(d.blob.size / 1024)) : 0;
+        const safeName = (d.merchant || 'Document').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <p class="text-xs font-bold text-slate-900 truncate">${safeName}</p>
+                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700">${d.tag || 'Bill'}</span>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-0.5">${d.date || ''}${d.invoice ? ' • #' + d.invoice : ''} • ${sizeKb} KB</p>
+                ${d.summary ? `<p class="text-[10px] text-slate-600 mt-1 line-clamp-2">${d.summary.replace(/</g, '&lt;')}</p>` : ''}
+              </div>
+              ${d.amount ? `<span class="shrink-0 text-xs font-extrabold text-emerald-700">₹${d.amount}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] font-bold pt-1 border-t border-slate-200/70">
+              <button type="button" data-dact="view" data-did="${d.id}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Open</button>
+              <button type="button" data-dact="dl" data-did="${d.id}" class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-800">Download</button>
+              <button type="button" data-dact="del" data-did="${d.id}" class="ml-auto px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-dact]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const all = await listDocsFromDB();
+          const doc = all.find(x => x.id === btn.dataset.did);
+          if (!doc) return;
+          if (btn.dataset.dact === 'del') {
+            await deleteDocFromDB(doc.id);
+            renderDocVault();
+            showToast('Document deleted');
+          } else if (doc.blob) {
+            const url = URL.createObjectURL(doc.blob);
+            if (btn.dataset.dact === 'view') {
+              const w = window.open(url, '_blank');
+              if (!w) showToast('Popup blocked — try Download');
+            } else {
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = doc.fileName || `${doc.merchant || 'bill'}.pdf`;
+              a.click();
+            }
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+          }
+        });
+      });
+    }
+
+    (function initV43PdfVault() {
+      const bind = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+
+      bind('docPdfInput', 'change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        pendingUploadFile = file;
+        const statusEl = document.getElementById('docParseStatus');
+        const noticeEl = document.getElementById('drNotice');
+        if (statusEl) { statusEl.textContent = 'Reading document...'; statusEl.classList.remove('hidden'); }
+
+        let parsed = parseBillText('', file.name);
+        let noticeMsg = '';
+        if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+          try {
+            const txt = await extractTextFromPdfFile(file);
+            parsed = parseBillText(txt, file.name);
+            if (!parsed.hasText) noticeMsg = 'Scanned/image-only PDF detected — enter amount & details manually (file will still be saved safely).';
+          } catch (err) {
+            noticeMsg = 'Could not auto-read PDF (offline or unsupported format) — enter details manually to save.';
+          }
+        } else {
+          noticeMsg = 'Image uploaded — auto-reading text needs Phase 2 AI/OCR. Enter amount & title manually to save.';
+        }
+
+        if (statusEl) statusEl.classList.add('hidden');
+        document.getElementById('drMerchantInput').value = parsed.merchant || '';
+        document.getElementById('drAmountInput').value = parsed.amount || '';
+        document.getElementById('drDateInput').value = parsed.date || TODAY_STR;
+        document.getElementById('drInvoiceInput').value = parsed.invoice || '';
+        document.getElementById('drSummaryInput').value = parsed.summary || '';
+        document.getElementById('drTagInput').value = parsed.amount ? 'Bill' : 'Other';
+        if (noticeEl) {
+          noticeEl.textContent = noticeMsg;
+          noticeEl.classList.toggle('hidden', !noticeMsg);
+        }
+        document.getElementById('docReviewModal').classList.add('open');
+        e.target.value = '';
+      });
+
+      const closeDr = () => {
+        document.getElementById('docReviewModal')?.classList.remove('open');
+        pendingUploadFile = null;
+      };
+      bind('drCloseBtn', 'click', closeDr);
+      bind('docReviewModal', 'click', e => { if (e.target.id === 'docReviewModal') closeDr(); });
+
+      bind('drSaveBtn', 'click', async () => {
+        if (!pendingUploadFile) { closeDr(); return; }
+        const merchant = document.getElementById('drMerchantInput').value.trim() || pendingUploadFile.name;
+        const amount = document.getElementById('drAmountInput').value.trim();
+        const date = document.getElementById('drDateInput').value || TODAY_STR;
+        const tag = document.getElementById('drTagInput').value || 'Bill';
+        const invoice = document.getElementById('drInvoiceInput').value.trim();
+        const summary = document.getElementById('drSummaryInput').value.trim();
+        const addNote = document.getElementById('drAddNoteChk')?.checked;
+
+        try {
+          await saveDocToDB({
+            id: 'doc_' + Date.now(),
+            fileName: pendingUploadFile.name,
+            merchant, amount, date, tag, invoice, summary,
+            mimeType: pendingUploadFile.type,
+            blob: pendingUploadFile,
+            createdAt: Date.now()
+          });
+          if (addNote && Array.isArray(state.notes)) {
+            const noteTxt = `[${tag}] ${merchant}${amount ? ' — ₹' + amount : ''}${invoice ? ' (#' + invoice + ')' : ''} [${date}]`;
+            state.notes.unshift({ id: 'n_' + Date.now(), text: noteTxt, category: tag === 'Medical' ? 'home' : 'kids', done: false, date });
+            saveState();
+            if (typeof renderNotes === 'function') renderNotes();
+          }
+          closeDr();
+          renderDocVault();
+          showToast('Saved to PDF Vault!');
+        } catch (err) {
+          showToast('Could not save PDF to browser storage');
+        }
+      });
+
+      document.querySelectorAll('.dtag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          docTagFilter = btn.dataset.dtag;
+          document.querySelectorAll('.dtag-btn').forEach(b => {
+            const act = b.dataset.dtag === docTagFilter;
+            b.className = act
+              ? 'dtag-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-600 text-white'
+              : 'dtag-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700';
+          });
+          renderDocVault();
+        });
+      });
+
+      bind('docSearchInput', 'input', e => {
+        docSearchQuery = e.target.value;
+        renderDocVault();
+      });
+
+      renderDocVault();
     })();
 
   </script>
