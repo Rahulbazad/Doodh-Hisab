@@ -1580,24 +1580,7 @@
       </div>
     </div>
 
-    <!-- v24: EXIT CONFIRMATION MODAL (ON BACK FROM HOME) -->
-    <div id="exitConfirmModal" class="modal-backdrop fixed inset-0 z-[9999] bg-slate-900/65 backdrop-blur-[2px] flex items-center justify-center p-4">
-      <div class="modal-sheet bg-white w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-2xl border border-slate-200 text-center">
-        <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
-          <i data-lucide="log-out" class="w-5 h-5"></i>
-        </div>
-        <div class="space-y-1">
-          <h3 id="exitModalTitle" class="text-sm font-bold text-slate-900">ऐप बंद करें?</h3>
-          <p id="exitModalSub" class="text-xs text-slate-500">क्या आप वाकई इस ऐप से बाहर निकलना चाहते हैं?</p>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" id="exitStayBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">यहीं रहें</button>
-          <button type="button" id="exitLeaveBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl transition">बाहर निकलें</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- v29: DND / REMINDER TIME CONFLICT POPUP MODAL -->
+<!-- v29: DND / REMINDER TIME CONFLICT POPUP MODAL -->
     <div id="dndConflictModal" class="modal-backdrop fixed inset-0 z-[9998] bg-slate-900/65 backdrop-blur-[2px] flex items-center justify-center p-4">
       <div class="modal-sheet bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl border border-slate-200">
         <div class="flex items-start justify-between gap-2">
@@ -6165,48 +6148,21 @@
     // Step-by-step navigation history stack & Exit Confirmation on Back from root
     let navStack = ['home'];
     let isHandlingPopState = false;
-    let allowRealExit = false;
-
-    let guardArmed = false;
-    function pushHistoryMarker(pageId, hashTag) {
+    function pushHistoryMarker(pageId) {
       try {
-        const targetHash = hashTag || (`#${pageId || 'home'}`);
-        history.pushState({ dincharyaPage: pageId || 'home', guard: true, t: Date.now() }, '', targetHash);
-        guardArmed = true;
-      } catch (e) {}
-    }
-    function armExitGuardOnce() {
-      if (guardArmed) return;
-      try {
-        history.replaceState({ dincharyaPage: 'root', guard: false }, '', '#root');
-        pushHistoryMarker('home', '#app');
+        history.pushState({ dincharyaPage: pageId || 'home' }, '', `#${pageId || 'home'}`);
       } catch (e) {}
     }
 
     function getTopOpenOverlay() {
       const drawer = document.getElementById('sideDrawer');
       if (drawer && drawer.classList.contains('open')) return { type: 'drawer', el: drawer };
-      const modals = ['exitConfirmModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
+      const modals = ['dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
       for (const id of modals) {
         const el = document.getElementById(id);
         if (el && el.classList.contains('open')) return { type: 'modal', id, el };
       }
       return null;
-    }
-
-    function showExitConfirmModal() {
-      const pack = SETTINGS_INFO_DATA[state.lang] || SETTINGS_INFO_DATA.hi;
-      document.getElementById('exitModalTitle').textContent = pack.exitTitle;
-      document.getElementById('exitModalSub').textContent = pack.exitSub;
-      document.getElementById('exitStayBtn').textContent = pack.stay;
-      document.getElementById('exitLeaveBtn').textContent = pack.leave;
-      document.getElementById('exitConfirmModal').classList.add('open');
-      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
-    }
-
-    function hideExitConfirmModal() {
-      const m = document.getElementById('exitConfirmModal');
-      if (m) m.classList.remove('open');
     }
 
     // Wrap switchTab so every page change pushes onto navStack + browser history
@@ -6222,32 +6178,23 @@
     };
 
     window.addEventListener('popstate', () => {
-      if (allowRealExit) return;
-
-      // 1. Close topmost open modal or drawer first
+      // 1. Close topmost open drawer or modal first
       const overlay = getTopOpenOverlay();
       if (overlay) {
         if (overlay.type === 'drawer' && typeof closeDrawer === 'function') closeDrawer();
-        else if (overlay.id === 'exitConfirmModal') hideExitConfirmModal();
         else overlay.el.classList.remove('open');
-        pushHistoryMarker(navStack[navStack.length - 1]);
         return;
       }
 
-      // 2. Step back one page at a time through navStack
+      // 2. Step back cleanly one page at a time through navStack
       if (navStack.length > 1) {
         navStack.pop();
         const prevPage = navStack[navStack.length - 1] || 'home';
         isHandlingPopState = true;
         _origSwitchTabV24(prevPage);
         isHandlingPopState = false;
-        pushHistoryMarker(prevPage);
-        return;
       }
-
-      // 3. At root Home page -> show Exit Confirmation popup instead of closing immediately!
-      showExitConfirmModal();
-      pushHistoryMarker('home', '#app');
+      // At root Home: let browser handle exit naturally (native Exit popup will live in the Android APK)
     });
 
     (function initV24InfoAndBackStack() {
@@ -6264,29 +6211,6 @@
       if (infoClose) infoClose.addEventListener('click', closeSettingsInfoModal);
       if (infoOk) infoOk.addEventListener('click', closeSettingsInfoModal);
       if (infoModal) infoModal.addEventListener('click', e => { if (e.target.id === 'settingsInfoModal') closeSettingsInfoModal(); });
-
-      const exitStay = document.getElementById('exitStayBtn');
-      const exitLeave = document.getElementById('exitLeaveBtn');
-      const exitModal = document.getElementById('exitConfirmModal');
-      if (exitStay) exitStay.addEventListener('click', hideExitConfirmModal);
-      if (exitModal) exitModal.addEventListener('click', e => { if (e.target.id === 'exitConfirmModal') hideExitConfirmModal(); });
-      if (exitLeave) exitLeave.addEventListener('click', () => {
-        allowRealExit = true;
-        hideExitConfirmModal();
-        history.go(-Math.max(1, history.length - 1));
-        setTimeout(() => { try { window.close(); } catch (e) {} }, 150);
-      });
-
-      // Android Chrome / PWA Back-Button Intervention-safe double guard:
-      // 1) Seed immediately AND 2) re-arm on first real user tap (pointerdown/touchstart/click)
-      armExitGuardOnce();
-      ['pointerdown', 'touchstart', 'click'].forEach(evt => {
-        window.addEventListener(evt, () => {
-          if (!allowRealExit && (!history.state || !history.state.guard)) {
-            pushHistoryMarker(navStack[navStack.length - 1] || 'home', '#app');
-          }
-        }, { passive: true, once: true });
-      });
     })();
 
   
@@ -6356,98 +6280,11 @@
       document.querySelectorAll('.nav-btn[data-tab="home"]').forEach(btn => {
         btn.addEventListener('click', () => {
           navStack = ['home'];
-          pushHistoryMarker('home', '#app');
+          pushHistoryMarker('home');
         });
       });
-
-      // Re-arm guard smoothly on any user click inside the app if we're at root home
-      document.addEventListener('click', () => {
-        if (!allowRealExit && navStack.length === 1 && !getTopOpenOverlay()) {
-          if (!history.state || history.state.dincharyaPage !== 'home') {
-            pushHistoryMarker('home', '#app');
-          }
-        }
-      }, { passive: true });
-    })();
-
-  
-    // v27 BULLETPROOF EXIT POPUP GUARD (clean override, zero double-push in popstate)
-    (function initV27BulletproofExitGuard() {
-      let exitGuardActive = false;
-      function armTrapWithGesture() {
-        if (allowRealExit) return;
-        try {
-          if (!history.state || !history.state.v27Trap) {
-            history.pushState({ v27Trap: true, page: navStack[navStack.length - 1] || 'home', t: Date.now() }, '', '#dincharya');
-          }
-          exitGuardActive = true;
-        } catch (e) {}
-      }
-
-      // Immediately seed a base guard pair: #root -> #dincharya
-      try {
-        history.replaceState({ v27Base: true, page: 'home' }, '', '#root');
-        history.pushState({ v27Trap: true, page: 'home' }, '', '#dincharya');
-        exitGuardActive = true;
-      } catch (e) {}
-
-      // Every real user click guarantees a fresh gesture-backed trap entry exists on Home
-      document.addEventListener('click', () => {
-        if (allowRealExit) return;
-        if (navStack.length === 1 && !getTopOpenOverlay()) {
-          armTrapWithGesture();
-        }
-      }, { passive: true });
-
-      // Remove old popstate side-effects by using capture phase + stopImmediatePropagation!
-      window.addEventListener('popstate', (ev) => {
-        if (allowRealExit) return;
-        ev.stopImmediatePropagation();
-
-        // 1. If drawer or any modal is open, close ONLY that overlay
-        const overlay = getTopOpenOverlay();
-        if (overlay) {
-          if (overlay.type === 'drawer' && typeof closeDrawer === 'function') closeDrawer();
-          else if (overlay.id === 'exitConfirmModal') hideExitConfirmModal();
-          else overlay.el.classList.remove('open');
-          armTrapWithGesture();
-          return;
-        }
-
-        // 2. If deeper than Home, step back EXACTLY one page at a time
-        if (navStack.length > 1) {
-          navStack.pop();
-          const prevPage = navStack[navStack.length - 1] || 'home';
-          isHandlingPopState = true;
-          _origSwitchTabV24(prevPage);
-          isHandlingPopState = false;
-          // If we just landed back on Home, re-arm the trap right now
-          if (navStack.length === 1) {
-            armTrapWithGesture();
-          }
-          return;
-        }
-
-        // 3. We are at Home (Today) -> NEVER exit silently; show Exit Confirmation popup!
-        showExitConfirmModal();
-        // Push one trap entry back so another accidental Back doesn't kill the popup
-        try {
-          history.pushState({ v27Trap: true, page: 'home', shown: true }, '', '#exit-confirm');
-        } catch (e) {}
-      }, true);
-
-      // Re-arm fresh gesture-backed trap whenever user taps "Stay / यहीं रहें"
-      const stayBtn = document.getElementById('exitStayBtn');
-      if (stayBtn) {
-        stayBtn.addEventListener('click', () => {
-          hideExitConfirmModal();
-          armTrapWithGesture();
-        });
-      }
-    })();
-
-  
-    // v28: Auto-save DND (quietStart/quietEnd) + subtle UI alignment helper
+})();
+// v28: Auto-save DND (quietStart/quietEnd) + subtle UI alignment helper
     (function initV28DndAndAuditFixes() {
       const qsEl = document.getElementById('quietStart');
       const qeEl = document.getElementById('quietEnd');
