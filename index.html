@@ -1438,6 +1438,9 @@
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="vRouteHelpersBtn" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 flex items-center justify-center transition" title="Helpers / Staff" aria-label="Helpers">
+                  <i data-lucide="user-check" class="w-4 h-4"></i>
+                </button>
                 <button type="button" id="vRouteGuideBtn" class="w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center transition" title="Vendor Guide" aria-label="Vendor Guide">
                   <i data-lucide="help-circle" class="w-4 h-4"></i>
                 </button>
@@ -1492,6 +1495,16 @@
               </button>
             </div>
 
+            <!-- v40: Route / Area Group Filter Chips -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Route / Area Groups</span>
+                <button type="button" id="vShareRouteBtn" class="text-[10px] font-bold text-sky-700 hover:underline flex items-center gap-1">
+                  <i data-lucide="share-2" class="w-3 h-3"></i><span>Share Route List</span>
+                </button>
+              </div>
+              <div id="vRouteGroupChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+            </div>
             <!-- v36: Packing Sheet & Hands-Free Voice Marking -->
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="vPackingBtn" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 rounded-xl py-2 px-2.5 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
@@ -1714,6 +1727,20 @@
                 </button>
               </div>
             </div>
+          </div>
+
+          <!-- v41: Delivery Helpers / Staff Management -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Delivery Helpers / Staff</h2>
+                <p class="text-[11px] text-slate-500">Assign route groups & send daily checklist on WhatsApp</p>
+              </div>
+              <button type="button" id="vsAddHelperBtn" class="shrink-0 bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i><span>Helper</span>
+              </button>
+            </div>
+            <div id="vsHelpersList" class="space-y-2"></div>
           </div>
 
           <!-- Vendor Data & Backup -->
@@ -1996,6 +2023,57 @@
     <!-- v36: Morning Packing Sheet Modal -->
     
     <!-- v38: 7-Step Vendor Guide Modal -->
+    
+    <!-- v41: Add/Edit Delivery Helper Modal -->
+    <div id="vendorHelperModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-semibold text-sky-700">Delivery Staff</p>
+            <h3 id="vhModalTitle" class="text-base font-bold text-slate-900">Add Helper</h3>
+          </div>
+          <button type="button" id="vhCloseBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Helper Name</label>
+            <input id="vhNameInput" type="text" placeholder="e.g. Raju" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Phone (for WhatsApp)</label>
+              <input id="vhPhoneInput" type="tel" placeholder="9876543210" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Shift</label>
+              <select id="vhShiftInput" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="AM">Morning (AM)</option>
+                <option value="PM">Evening (PM)</option>
+                <option value="Both">Both</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Assigned Route</label>
+              <input id="vhRouteInput" list="vhRouteList" type="text" placeholder="All or Block A" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <datalist id="vhRouteList"></datalist>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monthly Salary (₹)</label>
+              <input id="vhSalaryInput" type="number" min="0" step="100" placeholder="Optional" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="vhDeleteBtn" class="hidden bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">Delete</button>
+          <button type="button" id="vhSaveBtn" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition">Save Helper</button>
+        </div>
+      </div>
+    </div>
+
     <div id="vendorGuideModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-start justify-between gap-2">
@@ -2121,6 +2199,11 @@
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Stop # (Route Order)</label>
               <input id="vcStopInput" type="number" min="1" step="1" placeholder="1" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-teal-500">
             </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Route / Area Group <span class="text-slate-400 font-normal">(group nearby houses)</span></label>
+            <input id="vcRouteGroupInput" list="vcRouteGroupList" type="text" placeholder="e.g. Block A - Gate 1, Lane 2" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <datalist id="vcRouteGroupList"></datalist>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
@@ -6846,7 +6929,7 @@
     function getTopOpenOverlay() {
       const drawer = document.getElementById('sideDrawer');
       if (drawer && drawer.classList.contains('open')) return { type: 'drawer', el: drawer };
-      const modals = ['vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
+      const modals = ['vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
       for (const id of modals) {
         const el = document.getElementById(id);
         if (el && el.classList.contains('open')) return { type: 'modal', id, el };
@@ -9023,6 +9106,503 @@
         const steps = VENDOR_GUIDE_STEPS[state.lang] || VENDOR_GUIDE_STEPS.en;
         if (vgStep < steps.length - 1) { vgStep++; renderVendorGuideStep(); }
         else closeVendorGuide();
+      });
+      // v39: Touch + mouse swipe support for Vendor Guide (left = Next, right = Back)
+      const vgSheet = document.querySelector('#vendorGuideModal .modal-sheet');
+      if (vgSheet) {
+        let vgStartX = null;
+        let vgStartY = null;
+        const handleVgSwipe = (endX, endY) => {
+          if (vgStartX === null) return;
+          const dx = endX - vgStartX;
+          const dy = endY !== null && vgStartY !== null ? Math.abs(endY - vgStartY) : 0;
+          vgStartX = null;
+          vgStartY = null;
+          if (Math.abs(dx) < 45 || dy > Math.abs(dx)) return;
+          const steps = VENDOR_GUIDE_STEPS[state.lang] || VENDOR_GUIDE_STEPS.en;
+          if (dx < -45 && vgStep < steps.length - 1) { vgStep++; renderVendorGuideStep(); }
+          else if (dx > 45 && vgStep > 0) { vgStep--; renderVendorGuideStep(); }
+        };
+        vgSheet.addEventListener('touchstart', e => {
+          vgStartX = e.changedTouches[0].clientX;
+          vgStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
+        vgSheet.addEventListener('touchend', e => {
+          handleVgSwipe(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        }, { passive: true });
+        vgSheet.addEventListener('mousedown', e => { vgStartX = e.clientX; vgStartY = e.clientY; });
+        vgSheet.addEventListener('mouseup', e => { handleVgSwipe(e.clientX, e.clientY); });
+      }
+    })();
+
+  
+    // ===== v40: Route / Area Groups (Nearby House Clusters + Substitute Helper Share) =====
+    let vendorRouteFilter = 'all';
+
+    function ensureRouteGroupDefaults() {
+      ensureVendorV36();
+      const demoMap = { vc_demo_1: 'Block A - Gate 1', vc_demo_2: 'Block A - Gate 1', vc_demo_3: 'Block C - Lane 2' };
+      state.vendor.customers.forEach(c => {
+        if (!c.routeGroup && demoMap[c.id]) c.routeGroup = demoMap[c.id];
+      });
+    }
+
+    function getAllRouteGroups() {
+      ensureRouteGroupDefaults();
+      const set = new Set();
+      state.vendor.customers.forEach(c => {
+        const g = (c.routeGroup || '').trim();
+        if (g) set.add(g);
+      });
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }
+
+    function refreshRouteGroupDatalist() {
+      const dl = document.getElementById('vcRouteGroupList');
+      if (!dl) return;
+      dl.innerHTML = getAllRouteGroups().map(g => `<option value="${g.replace(/"/g, '&quot;')}"></option>`).join('');
+    }
+
+    function buildRouteShareText(groupFilter) {
+      ensureRouteGroupDefaults();
+      const dayLogs = state.vendor.logs[vendorViewDate] || {};
+      const list = [...state.vendor.customers]
+        .filter(c => groupFilter === 'all' || (c.routeGroup || 'Unassigned') === groupFilter)
+        .filter(c => !isCustPausedOn(c, vendorViewDate) && isCustScheduledOn(c, vendorViewDate))
+        .sort((a, b) => (a.routeGroup || 'ZZZ').localeCompare(b.routeGroup || 'ZZZ') || (Number(a.stopNo) || 999) - (Number(b.stopNo) || 999));
+      const lines = [`Delivery Route List (${vendorViewDate})`, groupFilter === 'all' ? 'All Routes' : `Route: ${groupFilter}`, ''];
+      let curGroup = null;
+      let totalL = 0;
+      list.forEach((c, idx) => {
+        const g = (c.routeGroup || 'Unassigned').trim();
+        if (g !== curGroup) {
+          curGroup = g;
+          lines.push(`📍 ${g}`);
+        }
+        const entry = dayLogs[c.id];
+        const statusMark = entry ? (entry.status === 'delivered' ? '✓' : 'SKIP') : '○';
+        const qty = entry ? Number(entry.qty) : Number(c.qty);
+        if (!entry || entry.status !== 'skipped') totalL += qty;
+        lines.push(`  ${statusMark} ${c.stopNo ? '#' + c.stopNo + ' ' : ''}${c.name}${c.flat ? ' (' + c.flat + ')' : ''} — ${fmtQty(qty)} ${c.unit} ${c.milkType || ''} [${c.shift}]${c.phone ? ' • ' + c.phone : ''}`);
+      });
+      lines.push('', `Total Milk Needed: ${fmtQty(totalL)} L (${list.length} houses)`);
+      return lines.join('\n');
+    }
+
+    // Hook openVendorCustModal to populate routeGroup input + datalist
+    const _origOpenVcV40 = openVendorCustModal;
+    openVendorCustModal = function(custId) {
+      _origOpenVcV40(custId);
+      refreshRouteGroupDatalist();
+      const c = custId ? state.vendor.customers.find(x => x.id === custId) : null;
+      const el = document.getElementById('vcRouteGroupInput');
+      if (el) el.value = (c && c.routeGroup) ? c.routeGroup : (vendorRouteFilter !== 'all' && vendorRouteFilter !== 'Unassigned' ? vendorRouteFilter : '');
+    };
+
+    // Wrap renderVendorPage to render Route Group chips + grouped headers with Mark Group Done!
+    const _origRenderVpV40 = renderVendorPage;
+    renderVendorPage = function() {
+      ensureRouteGroupDefaults();
+      _origRenderVpV40();
+
+      const dayLogs = state.vendor.logs[vendorViewDate] || {};
+      const groupsMap = {};
+      state.vendor.customers.forEach(c => {
+        const g = (c.routeGroup || '').trim() || 'Unassigned';
+        if (!groupsMap[g]) groupsMap[g] = { total: 0, done: 0, milk: 0 };
+        groupsMap[g].total++;
+        const e = dayLogs[c.id];
+        if (e) {
+          groupsMap[g].done++;
+          if (e.status === 'delivered') groupsMap[g].milk += Number(e.qty || 0);
+        } else if (!isCustPausedOn(c, vendorViewDate) && isCustScheduledOn(c, vendorViewDate)) {
+          groupsMap[g].milk += Number(c.qty || 0);
+        }
+      });
+
+      const groupNames = Object.keys(groupsMap).sort((a, b) => a === 'Unassigned' ? 1 : (b === 'Unassigned' ? -1 : a.localeCompare(b)));
+      if (vendorRouteFilter !== 'all' && !groupsMap[vendorRouteFilter]) vendorRouteFilter = 'all';
+
+      // Render Route Group Filter Chips
+      const chipBox = document.getElementById('vRouteGroupChips');
+      if (chipBox) {
+        const allDone = state.vendor.customers.filter(c => !!dayLogs[c.id]).length;
+        const chips = [
+          `<button type="button" data-vrg="all" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold transition ${vendorRouteFilter === 'all' ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">All (${allDone}/${state.vendor.customers.length})</button>`
+        ].concat(groupNames.map(g => {
+          const st = groupsMap[g];
+          const complete = st.total > 0 && st.done >= st.total;
+          const active = vendorRouteFilter === g;
+          const cls = active
+            ? 'bg-sky-600 text-white'
+            : (complete ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+          const safeG = g.replace(/"/g, '&quot;').replace(/</g, '&lt;');
+          return `<button type="button" data-vrg="${safeG}" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold transition ${cls}">${complete && !active ? '✓ ' : ''}${safeG} (${st.done}/${st.total})</button>`;
+        }));
+        chipBox.innerHTML = chips.join('');
+        chipBox.querySelectorAll('[data-vrg]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            vendorRouteFilter = btn.dataset.vrg;
+            renderVendorPage();
+          });
+        });
+      }
+
+      // Re-render #vendorCustomerList grouped by Route Group with per-group headers
+      const q = vendorSearchQuery.trim().toLowerCase();
+      const sorted = [...state.vendor.customers].sort((a, b) => {
+        const ga = (a.routeGroup || '').trim() || 'ZZZ_Unassigned';
+        const gb = (b.routeGroup || '').trim() || 'ZZZ_Unassigned';
+        if (ga !== gb) return ga.localeCompare(gb);
+        return (Number(a.stopNo) || 999) - (Number(b.stopNo) || 999);
+      });
+      const filtered = sorted.filter(c => {
+        const g = (c.routeGroup || '').trim() || 'Unassigned';
+        if (vendorRouteFilter !== 'all' && g !== vendorRouteFilter) return false;
+        if (vendorShiftFilter !== 'all' && c.shift !== vendorShiftFilter && c.shift !== 'Both') return false;
+        if (q && !`${c.name} ${c.flat || ''} ${c.phone || ''} ${c.milkType || ''} ${g}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('vendorCustomerList');
+      if (!listEl || !filtered.length) return;
+      const vt = VT();
+      const monthStr = vendorViewDate.slice(0, 7);
+      let lastGroup = null;
+      const parts = [];
+      filtered.forEach(c => {
+        const g = (c.routeGroup || '').trim() || 'Unassigned';
+        if (g !== lastGroup) {
+          lastGroup = g;
+          const gst = groupsMap[g] || { total: 0, done: 0, milk: 0 };
+          const allDone = gst.total > 0 && gst.done >= gst.total;
+          const safeG = g.replace(/"/g, '&quot;').replace(/</g, '&lt;');
+          parts.push(`
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${allDone ? 'bg-emerald-50 border-emerald-200' : 'bg-sky-50 border-sky-200'}">
+              <div class="min-w-0">
+                <p class="text-[11px] font-extrabold ${allDone ? 'text-emerald-900' : 'text-sky-900'} truncate">📍 ${safeG}</p>
+                <p class="text-[10px] ${allDone ? 'text-emerald-700' : 'text-sky-700'} font-medium">${gst.done}/${gst.total} done • ${fmtQty(gst.milk)} L</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-vrgshare="${safeG}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-slate-700 hover:bg-slate-50">Share</button>
+                ${!allDone ? `<button type="button" data-vrgdone="${safeG}" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">All ✓</button>` : ''}
+              </div>
+            </div>
+          `);
+        }
+
+        const entry = dayLogs[c.id];
+        const paused = isCustPausedOn(c, vendorViewDate);
+        const sched = isCustScheduledOn(c, vendorViewDate);
+        const status = entry ? entry.status : (paused ? 'paused' : (!sched ? 'off' : 'pending'));
+        const curQty = entry ? Number(entry.qty) : Number(c.qty);
+        const st = vendorMonthStats(c, monthStr);
+        const shiftColor = c.shift === 'AM' ? 'bg-amber-100 text-amber-800' : (c.shift === 'PM' ? 'bg-indigo-100 text-indigo-800' : 'bg-teal-100 text-teal-800');
+        const statusPill = status === 'delivered'
+          ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">✓ ${vt.delivered}</span>`
+          : status === 'skipped'
+              ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">${vt.skip}</span>`
+              : status === 'paused'
+                  ? `<span class="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">Paused</span>`
+                  : status === 'off'
+                      ? `<span class="text-[10px] font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">Off Day</span>`
+                      : `<span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${vt.pending}</span>`;
+        const cardBorder = status === 'delivered' ? 'border-emerald-300' : (status === 'paused' ? 'border-purple-200 opacity-85' : (status === 'skipped' ? 'border-rose-200 opacity-85' : 'border-slate-200'));
+        const todayAddons = state.vendor.addons.filter(a => a.custId === c.id && a.date === vendorViewDate);
+        const escName = (c.name || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const escFlat = (c.flat || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        parts.push(`
+          <div class="bg-white rounded-2xl border ${cardBorder} shadow-sm p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${c.stopNo ? `<span class="text-[9px] font-bold bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full">#${c.stopNo}</span>` : ''}
+                  <h4 class="text-xs font-bold text-slate-900 truncate">${escName}</h4>
+                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${shiftColor}">${c.shift}</span>
+                  ${c.milkType ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">${c.milkType}</span>` : ''}
+                  ${statusPill}
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 truncate">${escFlat ? escFlat + ' • ' : ''}${fmtQty(c.qty)} ${c.unit} × ₹${c.rate}${c.phone ? ' • ' + c.phone : ''}</p>
+                ${todayAddons.length ? `<p class="text-[10px] font-semibold text-amber-700 mt-0.5">+ ${todayAddons.map(a => `${a.item} (₹${a.amount})`).join(', ')}</p>` : ''}
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-[10px] text-slate-400">${st.due > 0 ? vt.due : vt.paidUp}</p>
+                <p class="text-xs font-extrabold ${st.due > 0 ? 'text-rose-600' : 'text-emerald-600'}">₹${Math.abs(st.due)}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 items-center">
+              <button type="button" data-vact="deliver" data-cid="${c.id}" class="py-1.5 px-2 rounded-xl text-[11px] font-bold transition ${status === 'delivered' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'}">✓ ${vt.delivered}</button>
+              <button type="button" data-vact="skip" data-cid="${c.id}" class="py-1.5 px-2 rounded-xl text-[11px] font-bold transition ${status === 'skipped' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'}">${vt.skip}</button>
+              <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-1 py-0.5">
+                <button type="button" data-vact="minus" data-cid="${c.id}" class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-xs">−</button>
+                <span class="text-[11px] font-bold text-slate-800">${fmtQty(curQty)} ${c.unit}</span>
+                <button type="button" data-vact="plus" data-cid="${c.id}" class="w-6 h-6 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-bold text-xs">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-1 pt-2 border-t border-slate-100 text-[10px] font-semibold flex-wrap">
+              <div class="flex items-center gap-1 flex-wrap">
+                ${c.phone ? `<a href="tel:${c.phone}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">📞</a>` : ''}
+                <button type="button" data-vact="wa" data-cid="${c.id}" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">💬 Bill</button>
+                <button type="button" data-vact="addon" data-cid="${c.id}" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200">+ Item</button>
+                <button type="button" data-vact="botInc" data-cid="${c.id}" class="px-1.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700" title="Bottles/cans held">🍼 ${c.bottles || 0}</button>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-vact="pay" data-cid="${c.id}" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200">₹ ${vt.pay}</button>
+                <button type="button" data-vact="edit" data-cid="${c.id}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">✏️</button>
+              </div>
+            </div>
+          </div>
+        `);
+      });
+
+      listEl.innerHTML = parts.join('');
+
+      // Re-bind card actions
+      listEl.querySelectorAll('[data-vact]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.cid;
+          const act = btn.dataset.vact;
+          const c = state.vendor.customers.find(x => x.id === cid);
+          if (!c) return;
+          const entry = (state.vendor.logs[vendorViewDate] || {})[cid];
+          const curQty = entry ? Number(entry.qty) : Number(c.qty);
+          if (act === 'deliver') setVendorDayEntry(vendorViewDate, cid, curQty > 0 ? curQty : Number(c.qty), 'delivered');
+          else if (act === 'skip') setVendorDayEntry(vendorViewDate, cid, 0, 'skipped');
+          else if (act === 'minus') {
+            const next = Math.max(0, +(curQty - 0.5).toFixed(2));
+            setVendorDayEntry(vendorViewDate, cid, next, next === 0 ? 'skipped' : 'delivered');
+          } else if (act === 'plus') {
+            const next = +(curQty + 0.5).toFixed(2);
+            setVendorDayEntry(vendorViewDate, cid, next, 'delivered');
+          } else if (act === 'wa') sendVendorWhatsAppBill(c);
+          else if (act === 'pay') openVendorPayModal(cid);
+          else if (act === 'edit') openVendorCustModal(cid);
+          else if (act === 'addon') openVendorAddonModal(cid);
+          else if (act === 'botInc') {
+            const val = prompt(`Bottles/cans held by ${c.name}:`, String(c.bottles || 0));
+            if (val !== null) { c.bottles = Math.max(0, parseInt(val, 10) || 0); saveState(); renderVendorPage(); }
+          }
+        });
+      });
+
+      // Group header actions: Mark Group Done & Share Group List
+      listEl.querySelectorAll('[data-vrgdone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = btn.dataset.vrgdone;
+          if (!state.vendor.logs[vendorViewDate]) state.vendor.logs[vendorViewDate] = {};
+          let cnt = 0;
+          state.vendor.customers.forEach(c => {
+            const cg = (c.routeGroup || '').trim() || 'Unassigned';
+            if (cg !== g) return;
+            if (!state.vendor.logs[vendorViewDate][c.id] && !isCustPausedOn(c, vendorViewDate) && isCustScheduledOn(c, vendorViewDate)) {
+              state.vendor.logs[vendorViewDate][c.id] = { qty: Number(c.qty), status: 'delivered' };
+              cnt++;
+            }
+          });
+          if (cnt > 0) { saveState(); renderVendorPage(); showToast(`Marked ${cnt} delivered in ${g}`); }
+        });
+      });
+      listEl.querySelectorAll('[data-vrgshare]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const txt = buildRouteShareText(btn.dataset.vrgshare);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast('Route checklist copied! Share on WhatsApp.')).catch(() => showToast('Route ready to share'));
+          } else showToast('Route ready to share');
+        });
+      });
+    };
+
+    // Save routeGroup field cleanly when customer is saved
+    (function initV40() {
+      const vcSave = document.getElementById('vcSaveBtn');
+      if (vcSave) {
+        vcSave.addEventListener('click', () => {
+          setTimeout(() => {
+            const target = editingVendorCustId
+              ? state.vendor.customers.find(x => x.id === editingVendorCustId)
+              : state.vendor.customers[state.vendor.customers.length - 1];
+            if (!target) return;
+            const rg = document.getElementById('vcRouteGroupInput')?.value.trim() || '';
+            target.routeGroup = rg;
+            saveState();
+            renderVendorPage();
+          }, 35);
+        });
+      }
+
+      document.getElementById('vShareRouteBtn')?.addEventListener('click', () => {
+        const txt = buildRouteShareText(vendorRouteFilter);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Full route checklist copied! Send to helper on WhatsApp.'));
+        }
+      });
+
+      // Enhance Packing Sheet to also show By Route Group breakdown
+      const _origPackV40 = openPackingSheetModal;
+      openPackingSheetModal = function() {
+        _origPackV40();
+        const box = document.getElementById('vpkContent');
+        if (!box) return;
+        const dayLogs = state.vendor.logs[vendorViewDate] || {};
+        const byGroup = {};
+        state.vendor.customers.forEach(c => {
+          if (isCustPausedOn(c, vendorViewDate) || !isCustScheduledOn(c, vendorViewDate)) return;
+          const e = dayLogs[c.id];
+          if (e && e.status === 'skipped') return;
+          const g = (c.routeGroup || '').trim() || 'Unassigned';
+          if (!byGroup[g]) byGroup[g] = { houses: 0, milk: 0 };
+          byGroup[g].houses++;
+          byGroup[g].milk += e ? Number(e.qty) : Number(c.qty);
+        });
+        const rows = Object.entries(byGroup).map(([g, d]) => `<div class="flex justify-between py-1 border-b border-slate-100"><span>📍 ${g} (${d.houses})</span><strong>${fmtQty(d.milk)} L</strong></div>`).join('');
+        if (rows) {
+          box.insertAdjacentHTML('beforeend', `<div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-3 space-y-1"><p class="text-[10px] font-bold text-sky-700 uppercase">By Route / Area Group</p>${rows}</div>`);
+        }
+      };
+    })();
+
+  
+    // ===== v41: Delivery Helpers / Staff Management & Route Dispatch =====
+    let editingHelperId = null;
+
+    function ensureVendorHelpers() {
+      ensureVendorV36();
+      if (!Array.isArray(state.vendor.helpers)) {
+        state.vendor.helpers = [
+          { id: 'vh_demo_1', name: 'Raju (Demo Helper)', phone: '', shift: 'AM', assignedRoute: 'Block A - Gate 1', salary: 8000 }
+        ];
+      }
+    }
+
+    function openVendorHelperModal(hid) {
+      ensureVendorHelpers();
+      editingHelperId = hid || null;
+      const h = hid ? state.vendor.helpers.find(x => x.id === hid) : null;
+      document.getElementById('vhModalTitle').textContent = h ? 'Edit Helper' : 'Add Helper';
+      document.getElementById('vhDeleteBtn').classList.toggle('hidden', !h);
+      document.getElementById('vhNameInput').value = h ? h.name : '';
+      document.getElementById('vhPhoneInput').value = h ? (h.phone || '') : '';
+      document.getElementById('vhShiftInput').value = h ? (h.shift || 'AM') : 'AM';
+      document.getElementById('vhRouteInput').value = h ? (h.assignedRoute || '') : '';
+      document.getElementById('vhSalaryInput').value = (h && h.salary) ? h.salary : '';
+      const dl = document.getElementById('vhRouteList');
+      if (dl && typeof getAllRouteGroups === 'function') {
+        dl.innerHTML = ['all', ...getAllRouteGroups()].map(g => `<option value="${g.replace(/"/g, '&quot;')}"></option>`).join('');
+      }
+      document.getElementById('vendorHelperModal').classList.add('open');
+    }
+
+    function closeVendorHelperModal() {
+      document.getElementById('vendorHelperModal').classList.remove('open');
+      editingHelperId = null;
+    }
+
+    function sendRouteToHelper(helper) {
+      const grp = (helper.assignedRoute && helper.assignedRoute.toLowerCase() !== 'all') ? helper.assignedRoute : 'all';
+      const txt = `Hello ${helper.name},\n` + buildRouteShareText(grp);
+      const phone = (helper.phone || '').replace(/\D/g, '');
+      const waPhone = phone.length === 10 ? '91' + phone : phone;
+      const waUrl = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(txt)}`
+        : `https://wa.me/?text=${encodeURIComponent(txt)}`;
+      document.getElementById('vwaCustTitle').textContent = `Route → ${helper.name}`;
+      document.getElementById('vwaMessageBox').value = txt;
+      document.getElementById('vwaOpenLink').href = waUrl;
+      document.getElementById('vwaPhoneNote').classList.toggle('hidden', !!waPhone);
+      const qrBox = document.getElementById('vwaQrBox');
+      if (qrBox) qrBox.classList.add('hidden');
+      document.getElementById('vendorWaPreviewModal').classList.add('open');
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    function renderVendorHelpersList() {
+      ensureVendorHelpers();
+      const box = document.getElementById('vsHelpersList');
+      if (!box) return;
+      if (!state.vendor.helpers.length) {
+        box.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">No helpers added yet. Tap "+ Helper" to add delivery staff.</p>`;
+        return;
+      }
+      box.innerHTML = state.vendor.helpers.map(h => {
+        const escName = (h.name || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const routeLbl = h.assignedRoute ? h.assignedRoute : 'All Routes';
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <p class="text-xs font-bold text-slate-900 truncate">${escName}</p>
+                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800">${h.shift || 'AM'}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 truncate">📍 ${routeLbl}${h.phone ? ' • ' + h.phone : ''}${h.salary ? ' • ₹' + h.salary + '/mo' : ''}</p>
+              </div>
+              <button type="button" data-vhact="edit" data-hid="${h.id}" class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Edit</button>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] font-bold">
+              ${h.phone ? `<a href="tel:${h.phone}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">📞 Call</a>` : ''}
+              <button type="button" data-vhact="send" data-hid="${h.id}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800">💬 Send Route (WA)</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.querySelectorAll('[data-vhact]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const h = state.vendor.helpers.find(x => x.id === btn.dataset.hid);
+          if (!h) return;
+          if (btn.dataset.vhact === 'edit') openVendorHelperModal(h.id);
+          else if (btn.dataset.vhact === 'send') sendRouteToHelper(h);
+        });
+      });
+    }
+
+    // Hook renderVendorSettingsPage to render Helpers list automatically
+    const _origRenderVsV41 = renderVendorSettingsPage;
+    renderVendorSettingsPage = function() {
+      _origRenderVsV41();
+      renderVendorHelpersList();
+    };
+
+    (function initV41() {
+      const bind = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+      bind('vsAddHelperBtn', 'click', () => openVendorHelperModal(null));
+      bind('vhCloseBtn', 'click', closeVendorHelperModal);
+      bind('vendorHelperModal', 'click', e => { if (e.target.id === 'vendorHelperModal') closeVendorHelperModal(); });
+      bind('vRouteHelpersBtn', 'click', () => {
+        switchTab('vendorSettings');
+        setTimeout(() => document.getElementById('vsHelpersList')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+      });
+
+      bind('vhSaveBtn', 'click', () => {
+        ensureVendorHelpers();
+        const name = document.getElementById('vhNameInput').value.trim();
+        if (!name) { showToast('Enter helper name'); return; }
+        const obj = {
+          id: editingHelperId || ('vh_' + Date.now()),
+          name,
+          phone: document.getElementById('vhPhoneInput').value.trim(),
+          shift: document.getElementById('vhShiftInput').value || 'AM',
+          assignedRoute: document.getElementById('vhRouteInput').value.trim(),
+          salary: parseFloat(document.getElementById('vhSalaryInput').value) || 0
+        };
+        if (editingHelperId) {
+          const idx = state.vendor.helpers.findIndex(x => x.id === editingHelperId);
+          if (idx >= 0) state.vendor.helpers[idx] = obj;
+        } else {
+          state.vendor.helpers.push(obj);
+        }
+        saveState();
+        closeVendorHelperModal();
+        renderVendorHelpersList();
+        showToast('Helper saved!');
+      });
+
+      bind('vhDeleteBtn', 'click', () => {
+        if (!editingHelperId) return;
+        state.vendor.helpers = state.vendor.helpers.filter(x => x.id !== editingHelperId);
+        saveState();
+        closeVendorHelperModal();
+        renderVendorHelpersList();
+        showToast('Helper removed');
       });
     })();
 
