@@ -85,18 +85,67 @@
     .drawer-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      background-color: rgba(15, 23, 42, 0.72) !important;
+      transition: opacity 0.2s ease;
+      isolation: isolate;
+      will-change: opacity;
     }
     .drawer-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
     .drawer-panel {
-      transform: translateX(-100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color: #ffffff !important;
+      opacity: 1 !important;
+      transform: translate3d(-100%, 0, 0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+      contain: layout paint;
     }
     .drawer-backdrop.open .drawer-panel {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
+    }
+    body.dark .drawer-panel {
+      background-color: #0f172a !important;
+      opacity: 1 !important;
+    }
+    body.dark .drawer-panel .drawer-item,
+    body.dark .drawer-panel .vdrw-item {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border: 1px solid #334155 !important;
+    }
+    body.dark .drawer-panel .drawer-item:hover,
+    body.dark .drawer-panel .vdrw-item:hover {
+      background-color: #273549 !important;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.74) !important;
+      isolation: isolate;
+    }
+    .modal-sheet {
+      background-color: #ffffff !important;
+      opacity: 1 !important;
+      overflow-x: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    body.dark .modal-sheet {
+      background-color: #1e293b !important;
+      opacity: 1 !important;
+    }
+    /* Prevent right-edge clipping of date/select/text inputs inside mobile CSS Grids */
+    .modal-sheet .grid > *,
+    section .grid > * {
+      min-width: 0;
+    }
+    .modal-sheet input,
+    .modal-sheet select,
+    .modal-sheet textarea {
+      max-width: 100%;
+      box-sizing: border-box;
     }
     .toast-msg {
       opacity: 0;
@@ -418,20 +467,17 @@
     <!-- Header -->
     <header class="bg-teal-800 text-white px-4 pt-3.5 pb-3.5 shrink-0 z-30 shadow-sm">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
           <button id="openDrawerBtn" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/20 flex items-center justify-center shrink-0 transition" aria-label="Open Menu">
             <i data-lucide="menu" class="w-5 h-5 text-white"></i>
           </button>
-          <div class="min-w-0">
-            <h1 id="headerTitle" class="text-[13px] sm:text-base font-bold leading-tight tracking-tight truncate">दिनचर्या असिस्टेंट</h1>
-            <p id="headerMeta" class="text-[11px] text-teal-100 truncate">दूध: 2 kg/दिन • ₹65/kg</p>
+          <div class="min-w-0 flex-1">
+            <h1 id="headerTitle" class="text-sm sm:text-base font-bold leading-tight tracking-tight truncate">Dincharya Assistant</h1>
+            <p id="headerMeta" class="text-[11px] text-teal-100 truncate">Milk: 2 kg/day • ₹65/kg</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="roleSwitchHeaderBtn" class="bg-white/20 hover:bg-white/30 active:scale-95 border border-white/40 text-white px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shrink-0 shadow-sm transition" title="Switch Customer / Vendor">
-            <i id="roleSwitchHeaderIcon" data-lucide="user" class="w-3 h-3"></i>
-            <span id="roleSwitchHeaderLbl">Customer</span><span class="opacity-80 text-[9px] ml-0.5">⇄</span>
-          </button>
+        <div class="flex items-center gap-1 shrink-0">
+          
           <button id="themeToggleHeaderBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white p-1.5 rounded-xl transition" title="Toggle Theme" aria-label="Toggle Theme"><i id="themeHeaderIcon" data-lucide="moon" class="w-4 h-4"></i></button>
           <button id="openGuideHeaderBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white p-1.5 rounded-xl transition" title="Onboarding Guide" aria-label="Onboarding Guide"><i data-lucide="help-circle" class="w-4 h-4"></i></button>
           <button id="langToggleBtn" class="bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition" title="Switch Language">
@@ -442,6 +488,13 @@
             <span id="simulateNotifLabel">चेक-इन</span>
           </button>
         </div>
+      </div>
+          <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-white/15">
+        <button type="button" id="roleSwitchHeaderBtn" class="bg-white/20 hover:bg-white/30 active:scale-95 border border-white/40 text-white px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shrink-0 shadow-sm transition" title="Switch Customer / Vendor">
+            <i id="roleSwitchHeaderIcon" data-lucide="user" class="w-3 h-3"></i>
+            <span id="roleSwitchHeaderLbl">Customer</span><span class="opacity-80 text-[9px] ml-0.5">⇄</span>
+          </button>
+        <span class="text-[10px] text-teal-100/80 font-medium truncate">Tap badge to switch mode</span>
       </div>
     </header>
 
@@ -1829,7 +1882,7 @@
     </nav>
 
     <!-- Edit Milk Quantity Modal -->
-    <div id="editModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="editModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-start justify-between">
           <div>
@@ -1899,7 +1952,7 @@
 
     <!-- Onboarding Guide Modal -->
     <!-- FULL NOTE VIEWER / EDITOR MODAL -->
-    <div id="noteViewModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="noteViewModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-2xl border border-slate-200 max-h-[85dvh] flex flex-col">
         <div class="flex items-start justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 min-w-0">
@@ -1941,7 +1994,7 @@
     </div>
 
     <!-- v22: DAILY CHANGE CHECK POPUP (YES / NO) -->
-    <div id="dailyChangeAskModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="dailyChangeAskModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl border border-slate-200">
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -1971,7 +2024,7 @@
     </div>
 
     <!-- v24: SETTINGS SECTION INFO MODAL -->
-    <div id="settingsInfoModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="settingsInfoModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl border border-slate-200">
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -1990,7 +2043,7 @@
     </div>
 
 <!-- v29: DND / REMINDER TIME CONFLICT POPUP MODAL -->
-    <div id="dndConflictModal" class="modal-backdrop fixed inset-0 z-[9998] bg-slate-900/65 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div id="dndConflictModal" class="modal-backdrop fixed inset-0 z-[9998] bg-slate-900/65 flex items-center justify-center p-4">
       <div class="modal-sheet bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl border border-slate-200">
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -2017,7 +2070,7 @@
     <!-- Vendor Add/Edit Customer Modal -->
     
     <!-- v34: First-Launch Role Chooser Modal (Customer vs Vendor) -->
-    <div id="roleSelectModal" class="modal-backdrop fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div id="roleSelectModal" class="modal-backdrop fixed inset-0 z-[60] bg-slate-900/70 flex items-center justify-center p-4">
       <div class="modal-sheet bg-white w-full max-w-[420px] rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="text-center space-y-1">
           <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mx-auto mb-2">
@@ -2063,8 +2116,56 @@
     <!-- v41: Add/Edit Delivery Helper Modal -->
     
     <!-- v43: Extracted PDF Bill Review & Edit Modal -->
-    <div id="docReviewModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3 shadow-2xl max-h-[88vh] overflow-y-auto">
+    
+    <!-- v47: In-App PDF / Image Viewer Modal (No popup blockers!) -->
+    
+    <!-- v48: Universal Delete Confirmation Modal (works everywhere, never blocked!) -->
+    <div id="deleteConfirmModal" class="modal-backdrop fixed inset-0 z-[80] bg-slate-900/75 flex items-center justify-center p-4">
+      <div class="modal-sheet bg-white w-full max-w-[360px] rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+            <i data-lucide="trash-2" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="delConfirmTitle" class="text-sm font-bold text-slate-900">Confirm Delete</h3>
+            <p id="delConfirmMsg" class="text-xs text-slate-600 leading-relaxed mt-1">Are you sure you want to delete this item? This action cannot be undone.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" id="delCancelBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">Cancel</button>
+          <button type="button" id="delOkBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition">OK, Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="docViewerModal" class="modal-backdrop fixed inset-0 z-[65] bg-slate-900/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-4 pb-5 space-y-3 shadow-2xl max-h-[90vh] flex flex-col">
+        <div class="flex items-start justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold text-rose-700 uppercase">Saved Document</p>
+            <h3 id="dvTitle" class="text-sm font-bold text-slate-900 truncate">Document</h3>
+            <p id="dvMeta" class="text-[11px] text-slate-500 truncate"></p>
+          </div>
+          <button type="button" id="dvCloseBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500 shrink-0" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div id="dvSummaryBox" class="hidden text-[11px] bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-700 max-h-24 overflow-y-auto shrink-0"></div>
+
+        <div class="flex-1 min-h-[260px] max-h-[55vh] rounded-2xl border border-slate-200 overflow-hidden bg-slate-100 flex items-center justify-center">
+          <iframe id="dvPdfFrame" title="PDF Preview" class="hidden w-full h-full min-h-[300px] border-0 bg-white"></iframe>
+          <img id="dvImgPreview" alt="Document Preview" class="hidden max-w-full max-h-full object-contain">
+          <p id="dvFallbackMsg" class="hidden text-xs text-slate-500 text-center p-4">Preview unavailable in this browser — tap Download or Open in New Tab below.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 shrink-0">
+          <a id="dvNewTabLink" href="#" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">Open New Tab</a>
+          <a id="dvDownloadLink" href="#" download="document.pdf" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">Download</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="docReviewModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 pb-6 space-y-3 shadow-2xl max-h-[88vh] overflow-y-auto overflow-x-hidden">
         <div class="flex items-start justify-between gap-2">
           <div>
             <p id="drKicker" class="text-[11px] font-semibold text-rose-700">Auto-Read Bill Review</p>
@@ -2121,7 +2222,7 @@
       </div>
     </div>
 
-    <div id="vendorHelperModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="vendorHelperModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -2173,7 +2274,7 @@
       </div>
     </div>
 
-    <div id="vendorGuideModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="vendorGuideModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/65 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -2199,7 +2300,7 @@
       </div>
     </div>
 
-    <div id="vendorPackingModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="vendorPackingModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl max-h-[86vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -2225,7 +2326,7 @@
     </div>
 
     <!-- v36: Multi-Product Add-ons Modal (Curd, Paneer, Ghee, etc.) -->
-    <div id="vendorAddonModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="vendorAddonModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -2250,7 +2351,7 @@
       </div>
     </div>
 
-    <div id="vendorCustModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="vendorCustModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/55 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3 shadow-2xl max-h-[88vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -2376,7 +2477,7 @@
     <!-- Vendor Record Customer Payment Modal -->
     
     <!-- v35: WhatsApp Bill Preview & Safe Copy/Send Modal -->
-    <div id="vendorWaPreviewModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="vendorWaPreviewModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3 shadow-2xl max-h-[88vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -2412,7 +2513,7 @@
       </div>
     </div>
 
-    <div id="vendorPayModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="vendorPayModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/55 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -2452,7 +2553,7 @@
       </div>
     </div>
 
-    <div id="onboardingModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="onboardingModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -2482,7 +2583,7 @@
     </div>
 
     <!-- Custom Service Advance Modal -->
-    <div id="svcAdvModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div id="svcAdvModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/55 flex items-center justify-center p-4">
       <div class="modal-sheet bg-white w-full max-w-xs rounded-2xl p-5 space-y-3 shadow-2xl">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">Add Advance / Payment</h3>
@@ -2501,7 +2602,7 @@
     </div>
 
     <!-- Confirm Clear Modal -->
-    <div id="confirmModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div id="confirmModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
       <div class="modal-sheet bg-white w-full max-w-xs rounded-2xl p-5 space-y-4 shadow-2xl">
         <h3 id="confirmTitle" class="text-base font-bold text-slate-900">सारा डेटा मिटाएं?</h3>
         <p id="confirmBody" class="text-xs text-slate-600"></p>
@@ -2513,7 +2614,7 @@
     </div>
 
     <!-- Left Side Drawer Menu -->
-    <div id="sideDrawer" class="drawer-backdrop fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] flex justify-start">
+    <div id="sideDrawer" class="drawer-backdrop fixed inset-0 z-50 bg-slate-900/55 flex justify-start">
       <aside class="drawer-panel bg-white w-[82%] max-w-[310px] h-full flex flex-col shadow-2xl overflow-hidden">
         <!-- Drawer Header -->
         <div class="bg-teal-800 text-white px-4 py-4 flex items-center justify-between gap-2 shrink-0">
@@ -2603,7 +2704,6 @@
               <i data-lucide="send" class="w-4 h-4 text-emerald-600 shrink-0"></i>
               <span id="drwPartner">Quick Partner Message</span>
             </button>
-          </div>
 
           <!-- Group 2: Calendar & Billing -->
           <div class="space-y-1 border-t border-slate-100 pt-3">
@@ -2645,6 +2745,7 @@
               <i data-lucide="book-open" class="w-4 h-4 text-indigo-600 shrink-0"></i>
               <span id="drwGuide">7-Step Onboarding Guide</span>
             </button>
+          </div>
           </div>
           </div>
         </div>
@@ -7060,7 +7161,7 @@
     function getTopOpenOverlay() {
       const drawer = document.getElementById('sideDrawer');
       if (drawer && drawer.classList.contains('open')) return { type: 'drawer', el: drawer };
-      const modals = ['docReviewModal', 'vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
+      const modals = ['deleteConfirmModal', 'docViewerModal', 'docReviewModal', 'vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
       for (const id of modals) {
         const el = document.getElementById(id);
         if (el && el.classList.contains('open')) return { type: 'modal', id, el };
@@ -8523,7 +8624,6 @@
 
       // Vendor Reset Data
       bind('vsClearDemoBtn', 'click', () => {
-        if (!confirm('Clear all vendor customers, deliveries and payments?')) return;
         state.vendor.customers = [];
         state.vendor.logs = {};
         state.vendor.payments = [];
@@ -10033,15 +10133,10 @@
           } else if (doc.blob) {
             const url = URL.createObjectURL(doc.blob);
             if (btn.dataset.dact === 'view') {
-              const w = window.open(url, '_blank');
-              if (!w) showToast('Popup blocked — try Download');
+              openDocViewer(doc, url);
             } else {
-              const a = document.createElement('a');
-              a.href = url;
-              a.download = doc.fileName || `${doc.merchant || 'bill'}.pdf`;
-              a.click();
+              triggerReliableDownload(doc.blob, doc.fileName || `${doc.merchant || 'bill'}.pdf`, url);
             }
-            setTimeout(() => URL.revokeObjectURL(url), 5000);
           }
         });
       });
@@ -10357,6 +10452,195 @@
     (function initV45() {
       wireRouteDropdown('vcRouteGroupSelect', 'vcRouteGroupInput');
       wireRouteDropdown('vhRouteSelect', 'vhRouteInput');
+    })();
+
+  
+    // ===== v47: In-App PDF/Image Viewer (zero popup blockers!) =====
+    let currentViewerBlobUrl = null;
+
+    function openDocViewer(doc, blobUrl) {
+      if (currentViewerBlobUrl && currentViewerBlobUrl !== blobUrl) {
+        try { URL.revokeObjectURL(currentViewerBlobUrl); } catch (e) {}
+      }
+      currentViewerBlobUrl = blobUrl;
+      const modal = document.getElementById('docViewerModal');
+      if (!modal) return;
+      document.getElementById('dvTitle').textContent = doc.merchant || doc.fileName || 'Document';
+      document.getElementById('dvMeta').textContent = `${doc.tag || 'Bill'}${doc.amount ? ' • ₹' + doc.amount : ''}${doc.date ? ' • ' + doc.date : ''}`;
+      const sumBox = document.getElementById('dvSummaryBox');
+      if (sumBox) {
+        sumBox.textContent = doc.summary || '';
+        sumBox.classList.toggle('hidden', !doc.summary);
+      }
+
+      const frame = document.getElementById('dvPdfFrame');
+      const img = document.getElementById('dvImgPreview');
+      const fb = document.getElementById('dvFallbackMsg');
+      const isImg = (doc.mimeType || '').startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(doc.fileName || '');
+      if (isImg) {
+        img.src = blobUrl;
+        img.classList.remove('hidden');
+        frame.classList.add('hidden');
+        frame.src = 'about:blank';
+        fb.classList.add('hidden');
+      } else {
+        frame.src = blobUrl;
+        frame.classList.remove('hidden');
+        img.classList.add('hidden');
+        fb.classList.add('hidden');
+      }
+
+      const newTab = document.getElementById('dvNewTabLink');
+      const dlLink = document.getElementById('dvDownloadLink');
+      if (newTab) newTab.href = blobUrl;
+      if (dlLink) {
+        dlLink.href = blobUrl;
+        dlLink.download = doc.fileName || `${doc.merchant || 'bill'}.pdf`;
+      }
+      modal.classList.add('open');
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    (function initV47DocViewer() {
+      const closeDv = () => {
+        document.getElementById('docViewerModal')?.classList.remove('open');
+        const frame = document.getElementById('dvPdfFrame');
+        if (frame) frame.src = 'about:blank';
+        if (currentViewerBlobUrl) {
+          setTimeout(() => {
+            try { URL.revokeObjectURL(currentViewerBlobUrl); } catch (e) {}
+            currentViewerBlobUrl = null;
+          }, 500);
+        }
+      };
+      document.getElementById('dvCloseBtn')?.addEventListener('click', closeDv);
+      document.getElementById('docViewerModal')?.addEventListener('click', e => {
+        if (e.target.id === 'docViewerModal') closeDv();
+      });
+    })();
+
+  
+    // ===== v48: Universal Delete Confirmation Popup + Reliable PDF Download =====
+    let _pendingDeleteTarget = null;
+    let _pendingDeleteCallback = null;
+    let _allowDeleteOnce = false;
+
+    const DEL_MSG_MAP = {
+      modalDeleteBtn: 'Delete this calendar milk entry?',
+      noteViewDeleteBtn: 'Delete this note permanently?',
+      clearDoneNotesBtn: 'Clear all completed notes?',
+      clearDataBtn: 'Reset ALL customer app data? This cannot be undone.',
+      vcDeleteBtn: 'Delete this customer along with all their deliveries & payments?',
+      vhDeleteBtn: 'Remove this delivery helper?',
+      vsClearDemoBtn: 'Clear ALL vendor customers, deliveries & payments?'
+    };
+
+    function askDeleteConfirm(message, onOk) {
+      _pendingDeleteTarget = null;
+      _pendingDeleteCallback = onOk || null;
+      const msgEl = document.getElementById('delConfirmMsg');
+      if (msgEl) msgEl.textContent = message || 'Are you sure you want to delete this item?';
+      document.getElementById('deleteConfirmModal')?.classList.add('open');
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    function closeDeleteConfirm() {
+      document.getElementById('deleteConfirmModal')?.classList.remove('open');
+      _pendingDeleteTarget = null;
+      _pendingDeleteCallback = null;
+    }
+
+    function getDeleteConfirmMessage(btn) {
+      if (!btn) return null;
+      if (btn.id === 'delOkBtn' || btn.id === 'delCancelBtn') return null;
+      if (btn.id === 'ledgerSearchClearBtn' || btn.id === 'notesSearchClearBtn') return null;
+      if (DEL_MSG_MAP[btn.id]) return DEL_MSG_MAP[btn.id];
+      if (btn.dataset.dact === 'del') return 'Delete this saved PDF / document from your vault?';
+      if (btn.hasAttribute('data-vpdel')) return 'Delete this customer payment record?';
+      if (btn.hasAttribute('data-vadel')) return 'Remove this add-on item from the bill?';
+      if (btn.hasAttribute('data-vedel')) return 'Delete this expense entry?';
+      // Catch dynamic inline delete buttons (notes, payments, services, contacts, templates, vacation)
+      const dsKeys = Object.keys(btn.dataset || {});
+      if (dsKeys.some(k => /del|remove/i.test(k))) return 'Delete this item permanently?';
+      const aria = (btn.getAttribute('aria-label') || '') + ' ' + (btn.getAttribute('title') || '');
+      if (/\bdelete\b|\bremove\b/i.test(aria)) return 'Delete this item permanently?';
+      const txt = (btn.textContent || '').trim();
+      const cls = btn.className || '';
+      if (typeof cls === 'string' && cls.includes('rose') && (txt === '×' || txt === '✕' || txt.toLowerCase() === 'delete' || btn.querySelector('[data-lucide="trash-2"], [data-lucide="x"]'))) {
+        return 'Delete this item permanently?';
+      }
+      if (btn.querySelector && btn.querySelector('[data-lucide="trash-2"]') && btn.closest('section, .modal-sheet')) {
+        return 'Delete this item permanently?';
+      }
+      return null;
+    }
+
+    // Single capture-phase interceptor guarantees EVERY delete button in Customer & Vendor asks first!
+    document.addEventListener('click', function(e) {
+      if (_allowDeleteOnce) {
+        _allowDeleteOnce = false;
+        return;
+      }
+      const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!btn) return;
+      const msg = getDeleteConfirmMessage(btn);
+      if (!msg) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      _pendingDeleteTarget = btn;
+      _pendingDeleteCallback = null;
+      const msgEl = document.getElementById('delConfirmMsg');
+      if (msgEl) msgEl.textContent = msg;
+      document.getElementById('deleteConfirmModal')?.classList.add('open');
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }, true);
+
+    function triggerReliableDownload(blob, fileName, existingUrl) {
+      try {
+        const url = existingUrl || URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = fileName || 'document.pdf';
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          try { document.body.removeChild(a); } catch (e) {}
+        }, 300);
+        setTimeout(() => {
+          if (!existingUrl) { try { URL.revokeObjectURL(url); } catch (e) {} }
+        }, 60000);
+        showToast('Download started! (If blocked inside preview, open app directly in Chrome)');
+      } catch (err) {
+        showToast('Download blocked here — open the app directly in Chrome to save files.');
+      }
+    }
+
+    (function initV48() {
+      document.getElementById('delCancelBtn')?.addEventListener('click', closeDeleteConfirm);
+      document.getElementById('deleteConfirmModal')?.addEventListener('click', e => {
+        if (e.target.id === 'deleteConfirmModal') closeDeleteConfirm();
+      });
+      document.getElementById('delOkBtn')?.addEventListener('click', () => {
+        const target = _pendingDeleteTarget;
+        const cb = _pendingDeleteCallback;
+        closeDeleteConfirm();
+        if (cb) { cb(); return; }
+        if (target) {
+          _allowDeleteOnce = true;
+          target.click();
+        }
+      });
+
+      // Also wire #dvDownloadLink inside In-App Viewer to use reliable anchor + toast
+      const dvDl = document.getElementById('dvDownloadLink');
+      if (dvDl) {
+        dvDl.addEventListener('click', () => {
+          showToast('Download started! (If blocked inside preview, open app in Chrome)');
+        });
+      }
     })();
 
   </script>
