@@ -865,7 +865,7 @@
               <i data-lucide="milk" class="w-4 h-4 text-teal-600"></i>
               <span id="setBaselineTitle">रोज़ का दूध सेटअप</span>
             </h2>
-            <p class="text-[10px] text-slate-500 mt-0.5">एक बार भरें — Today पेज हर दिन यही अपने-आप भरेगा</p>
+            <p id="setBaselineSub" class="text-[10px] text-slate-500 mt-0.5">एक बार भरें — Today पेज हर दिन यही अपने-आप भरेगा</p>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -904,8 +904,8 @@
           <!-- v22: Silent Auto-Fill Toggle (No Daily Confirmation Needed) -->
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-bold text-emerald-900">बिना पूछे रोज़ ऑटो-एंट्री (Silent Auto-Fill)</p>
-              <p class="text-[10px] text-emerald-800">हर दिन डिफ़ॉल्ट दूध अपने-आप जुड़ता रहेगा — सिर्फ़ बदलाव या छुट्टी होने पर बदलें</p>
+              <p id="setSilentTitle" class="text-xs font-bold text-emerald-900">बिना पूछे रोज़ ऑटो-एंट्री (Silent Auto-Fill)</p>
+              <p id="setSilentSub" class="text-[10px] text-emerald-800">हर दिन डिफ़ॉल्ट दूध अपने-आप जुड़ता रहेगा — सिर्फ़ बदलाव या छुट्टी होने पर बदलें</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer shrink-0">
               <input id="settingSilentAutoFill" type="checkbox" checked class="sr-only peer">
@@ -915,7 +915,7 @@
 
           <!-- Milk Type Presets -->
           <div class="pt-1">
-            <p class="text-[11px] text-slate-500 mb-1.5">दूध का प्रकार (Milk Type Preset)</p>
+            <p id="setMilkTypeLbl" class="text-[11px] text-slate-500 mb-1.5">दूध का प्रकार (Milk Type Preset)</p>
             <div class="grid grid-cols-3 gap-1.5">
               <button type="button" data-mtype="buffalo" class="mtype-btn py-1.5 rounded-xl text-[11px] font-semibold border border-teal-600 bg-teal-50 text-teal-800">भैंस (₹70)</button>
               <button type="button" data-mtype="cow" class="mtype-btn py-1.5 rounded-xl text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-700">गाय (₹60)</button>
@@ -927,8 +927,8 @@
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <p class="text-xs font-semibold text-slate-900">सुबह-शाम अलग डिलीवरी (AM / PM Split)</p>
-                <p class="text-[10px] text-slate-500">सुबह और शाम की मात्रा अलग-अलग लॉग करें</p>
+                <p id="setSplitTitle" class="text-xs font-semibold text-slate-900">सुबह-शाम अलग डिलीवरी (AM / PM Split)</p>
+                <p id="setSplitSub" class="text-[10px] text-slate-500">सुबह और शाम की मात्रा अलग-अलग लॉग करें</p>
               </div>
               <label class="relative inline-flex items-center cursor-pointer shrink-0">
                 <input id="settingSplitShifts" type="checkbox" class="sr-only peer">
@@ -937,11 +937,11 @@
             </div>
             <div id="splitQtyInputs" class="hidden grid grid-cols-2 gap-2 pt-1 border-t border-slate-200">
               <div>
-                <label for="settingAmQty" class="block text-[10px] text-slate-500 mb-0.5">सुबह (AM)</label>
+                <label for="settingAmQty" id="lblSetAmQty" class="block text-[10px] text-slate-500 mb-0.5">सुबह (AM)</label>
                 <input id="settingAmQty" type="number" min="0" max="15" step="0.25" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
               </div>
               <div>
-                <label for="settingPmQty" class="block text-[10px] text-slate-500 mb-0.5">शाम (PM)</label>
+                <label for="settingPmQty" id="lblSetPmQty" class="block text-[10px] text-slate-500 mb-0.5">शाम (PM)</label>
                 <input id="settingPmQty" type="number" min="0" max="15" step="0.25" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
               </div>
             </div>
@@ -961,8 +961,8 @@
           <div class="border-t border-slate-100 pt-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-900">रोज़ एक बार बदलाव पूछें (Daily Change Check)</p>
-                <p class="text-[10px] text-slate-500">"क्या आज दूध में कोई बदलाव करना है?" — नहीं कहने पर डिफ़ॉल्ट चलता रहेगा</p>
+                <p id="setDailyAskTitle" class="text-xs font-bold text-slate-900">रोज़ एक बार बदलाव पूछें (Daily Change Check)</p>
+                <p id="setDailyAskSub" class="text-[10px] text-slate-500">"क्या आज दूध में कोई बदलाव करना है?" — नहीं कहने पर डिफ़ॉल्ट चलता रहेगा</p>
               </div>
               <label class="relative inline-flex items-center cursor-pointer shrink-0">
                 <input id="settingDailyAskEnabled" type="checkbox" checked class="sr-only peer">
@@ -971,7 +971,7 @@
             </div>
             <div class="flex items-center gap-2">
               <div class="flex-1 min-w-0">
-                <label for="settingDailyAskTime" class="block text-[10px] text-slate-500 mb-0.5">पूछने का समय</label>
+                <label for="settingDailyAskTime" id="lblDailyAskTime" class="block text-[10px] text-slate-500 mb-0.5">पूछने का समय</label>
                 <input id="settingDailyAskTime" type="time" value="21:00" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold">
               </div>
               <button type="button" id="testDailyAskBtn" class="mt-4 shrink-0 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-bold transition">Test Prompt</button>
@@ -980,7 +980,7 @@
 
           <div class="border-t border-slate-100 pt-3 space-y-2">
             <p id="setQuietHeading" class="text-xs font-semibold text-slate-800">Do Not Disturb (DND) — कोई अलर्ट नहीं</p>
-            <p class="text-[10px] text-slate-500">उदाहरण: रात 22:00 से सुबह 06:00 तक कोई भी नोटिफिकेशन या अलर्ट नहीं आएगा।</p>
+            <p id="setDndSub" class="text-[10px] text-slate-500">उदाहरण: रात 22:00 से सुबह 06:00 तक कोई भी नोटिफिकेशन या अलर्ट नहीं आएगा।</p>
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label for="quietStart" id="lblQuietStart" class="block text-[11px] text-slate-500 mb-1">शुरू</label>
@@ -995,7 +995,7 @@
 
           <div class="border-t border-slate-100 pt-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-slate-900">चेक-इन रिमाइंडर नोटिफिकेशन</p>
+              <p id="setNotifTitle" class="text-xs font-semibold text-slate-900">चेक-इन रिमाइंडर नोटिफिकेशन</p>
               <p id="notifPermStatusText" class="text-[10px] text-slate-500">तय समय पर हिसाब बाकी होने पर हल्का अलर्ट और Pending बैज</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1009,7 +1009,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h2 id="setContactsTitle" class="text-sm font-bold text-slate-900">संपर्क जानकारी (Dynamic Contacts)</h2>
-              <p class="text-[10px] text-slate-500">पार्टनर, दूधवाला या कस्टम रोल जोड़ें / एडिट / डिलीट करें</p>
+              <p id="setContactsSub" class="text-[10px] text-slate-500">पार्टनर, दूधवाला या कस्टम रोल जोड़ें / एडिट / डिलीट करें</p>
             </div>
             <button type="button" id="openAddContactBtn" class="shrink-0 bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition">+ जोड़ें</button>
           </div>
@@ -1027,17 +1027,17 @@
             <input type="hidden" id="contactEditId">
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-[10px] text-slate-500 mb-0.5">रोल / टाइप</label>
+                <label id="lblContactRole" class="block text-[10px] text-slate-500 mb-0.5">रोल / टाइप</label>
                 <select id="contactRoleSelect" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
                   <option value="Partner">Partner</option>
                   <option value="Milkman">Milkman / Vendor</option>
                   <option value="Family">Family</option>
                   <option value="Emergency">Emergency</option>
-                  <option value="Custom">Custom (खुद लिखें)</option>
+                  <option id="optContactCustom" value="Custom">Custom (खुद लिखें)</option>
                 </select>
               </div>
               <div id="contactCustomRoleWrap" class="hidden">
-                <label class="block text-[10px] text-slate-500 mb-0.5">कस्टम रोल</label>
+                <label id="lblContactCustomRole" class="block text-[10px] text-slate-500 mb-0.5">कस्टम रोल</label>
                 <input id="contactCustomRoleInput" type="text" placeholder="जैसे: डॉक्टर, ड्राइवर" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs">
               </div>
             </div>
@@ -1542,7 +1542,7 @@
             </div>
             <div>
               <p class="text-[10px] font-bold uppercase tracking-wide text-amber-700">Daily Change Check</p>
-              <h3 class="text-sm font-bold text-slate-900">क्या आज दूध में कोई बदलाव करना है?</h3>
+              <h3 id="dailyAskModalTitle" class="text-sm font-bold text-slate-900">क्या आज दूध में कोई बदलाव करना है?</h3>
             </div>
           </div>
           <button type="button" id="dailyAskCloseBtn" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600" aria-label="Close">
@@ -5795,6 +5795,218 @@
       setTimeout(checkDailyChangePrompt, 1500);
       setInterval(checkDailyChangePrompt, 60000);
     })();
+
+  
+    // =========================================================================
+    // v23: COMPLETE 4-LANGUAGE LOCALIZATION FOR SETTINGS & DAILY CHANGE MODAL
+    // =========================================================================
+    const SETTINGS_EXTRA_I18N = {
+      hi: {
+        baselineTitle: 'रोज़ का दूध सेटअप',
+        baselineSub: 'एक बार भरें — Today पेज हर दिन यही अपने-आप भरेगा',
+        silentTitle: 'बिना पूछे रोज़ ऑटो-एंट्री (Silent Auto-Fill)',
+        silentSub: 'हर दिन डिफ़ॉल्ट दूध अपने-आप जुड़ता रहेगा — सिर्फ़ बदलाव या छुट्टी होने पर बदलें',
+        milkTypeLbl: 'दूध का प्रकार (Milk Type Preset)',
+        buffalo: 'भैंस (₹70)', cow: 'गाय (₹60)', packet: 'पैकेट (₹66)',
+        splitTitle: 'सुबह-शाम अलग डिलीवरी (AM / PM Split)',
+        splitSub: 'सुबह और शाम की मात्रा अलग-अलग लॉग करें',
+        amLbl: 'सुबह (AM)', pmLbl: 'शाम (PM)',
+        dailyAskTitle: 'रोज़ एक बार बदलाव पूछें (Daily Change Check)',
+        dailyAskSub: '"क्या आज दूध में कोई बदलाव करना है?" — नहीं कहने पर डिफ़ॉल्ट चलता रहेगा',
+        dailyAskTimeLbl: 'पूछने का समय',
+        testPrompt: 'Test Prompt',
+        dndTitle: 'Do Not Disturb (DND) — कोई अलर्ट नहीं',
+        dndSub: 'उदाहरण: रात 22:00 से सुबह 06:00 तक कोई भी नोटिफिकेशन या अलर्ट नहीं आएगा।',
+        notifTitle: 'चेक-इन रिमाइंडर नोटिफिकेशन',
+        notifSub: 'तय समय पर हिसाब बाकी होने पर हल्का अलर्ट और Pending बैज',
+        contactsTitle: 'संपर्क जानकारी (Dynamic Contacts)',
+        contactsSub: 'पार्टनर, दूधवाला या कस्टम रोल जोड़ें / एडिट / डिलीट करें',
+        addContactBtn: '+ जोड़ें',
+        roleLbl: 'रोल / टाइप',
+        customOpt: 'Custom (खुद लिखें)',
+        customRoleLbl: 'कस्टम रोल',
+        customRolePh: 'जैसे: डॉक्टर, ड्राइवर',
+        namePh: 'नाम',
+        notePh: 'नोट (optional — जैसे: सुबह वाले दूधवाले)',
+        saveContact: 'Save Contact',
+        cancel: 'Cancel',
+        askModalTitle: 'क्या आज दूध में कोई बदलाव करना है?',
+        askNo: 'नहीं, ठीक है',
+        askYes: 'हाँ, बदलाव करें',
+        themeTitle: 'थीम / Theme',
+        themeSub: 'नॉर्मल (Light) या डार्क थीम चुनें',
+        subRates: 'Mid-Month Rate Revision',
+        subVac: 'Vacation Auto-Pause',
+        subBackup: 'Backup, Restore & Reset Data'
+      },
+      en: {
+        baselineTitle: 'Daily Milk Setup',
+        baselineSub: 'Set once — Today auto-fills this every single day',
+        silentTitle: 'Silent Auto-Fill (No Daily Confirmation)',
+        silentSub: 'Adds your default milk automatically — only edit when skipped or changed',
+        milkTypeLbl: 'Milk Type Preset',
+        buffalo: 'Buffalo (₹70)', cow: 'Cow (₹60)', packet: 'Packet (₹66)',
+        splitTitle: 'AM / PM Split Delivery',
+        splitSub: 'Track morning and evening quantities separately',
+        amLbl: 'Morning (AM)', pmLbl: 'Evening (PM)',
+        dailyAskTitle: 'Daily Change Check (Once a Day)',
+        dailyAskSub: 'Asks "Any change in today’s milk?" — No keeps the default as-is',
+        dailyAskTimeLbl: 'Prompt Time',
+        testPrompt: 'Test Prompt',
+        dndTitle: 'Do Not Disturb (DND) — No Alerts',
+        dndSub: 'Example: No alerts or notifications from 22:00 to 06:00.',
+        notifTitle: 'Check-In Reminder Notification',
+        notifSub: 'Gentle alert and Pending badge if an entry is overdue',
+        contactsTitle: 'Dynamic Contacts',
+        contactsSub: 'Add, edit, or delete Partner, Milkman, or custom roles',
+        addContactBtn: '+ Add',
+        roleLbl: 'Role / Type',
+        customOpt: 'Custom (Type Role)',
+        customRoleLbl: 'Custom Role',
+        customRolePh: 'e.g. Doctor, Driver',
+        namePh: 'Name',
+        notePh: 'Note (optional — e.g. Morning milkman)',
+        saveContact: 'Save Contact',
+        cancel: 'Cancel',
+        askModalTitle: 'Any change in today’s milk?',
+        askNo: 'No, Keep Same',
+        askYes: 'Yes, Edit',
+        themeTitle: 'Theme',
+        themeSub: 'Choose Light or Dark theme',
+        subRates: 'Mid-Month Rate Revision',
+        subVac: 'Vacation Auto-Pause',
+        subBackup: 'Backup, Restore & Reset Data'
+      },
+      hinglish: {
+        baselineTitle: 'Roz ka Doodh Setup',
+        baselineSub: 'Ek baar bharein — Today page har din yahi auto-fill karega',
+        silentTitle: 'Bina Puche Roz Auto-Entry (Silent Auto-Fill)',
+        silentSub: 'Har din default doodh auto judta rahega — sirf badlav ya chhutti pe edit karein',
+        milkTypeLbl: 'Milk Type Preset',
+        buffalo: 'Buffalo (₹70)', cow: 'Cow (₹60)', packet: 'Packet (₹66)',
+        splitTitle: 'Subah-Shaam Alag Delivery (AM / PM Split)',
+        splitSub: 'Morning aur evening qty alag-alag log karein',
+        amLbl: 'Subah (AM)', pmLbl: 'Shaam (PM)',
+        dailyAskTitle: 'Roz Ek Baar Badlav Puchein (Daily Check)',
+        dailyAskSub: '"Kya aaj doodh mein koi badlav karna hai?" — Nahi pe default chalta rahega',
+        dailyAskTimeLbl: 'Puchne ka Time',
+        testPrompt: 'Test Prompt',
+        dndTitle: 'Do Not Disturb (DND) — No Alerts',
+        dndSub: 'Example: Raat 22:00 se subah 06:00 tak koi notification ya alert nahi aayega.',
+        notifTitle: 'Check-In Reminder Notification',
+        notifSub: 'Time hone par agar entry pending ho to alert aur Pending badge',
+        contactsTitle: 'Dynamic Contacts',
+        contactsSub: 'Partner, Doodhwala ya custom role add / edit / delete karein',
+        addContactBtn: '+ Add',
+        roleLbl: 'Role / Type',
+        customOpt: 'Custom (Khud Likhein)',
+        customRoleLbl: 'Custom Role',
+        customRolePh: 'e.g. Doctor, Driver',
+        namePh: 'Naam',
+        notePh: 'Note (optional — e.g. Subah wale doodhwale)',
+        saveContact: 'Save Contact',
+        cancel: 'Cancel',
+        askModalTitle: 'Kya aaj doodh mein koi badlav karna hai?',
+        askNo: 'Nahi, Theek Hai',
+        askYes: 'Haan, Badlav Karein',
+        themeTitle: 'Theme',
+        themeSub: 'Normal (Light) ya Dark theme chunein',
+        subRates: 'Mid-Month Rate Revision',
+        subVac: 'Vacation Auto-Pause',
+        subBackup: 'Backup, Restore & Reset Data'
+      },
+      te: {
+        baselineTitle: 'రోజువారీ పాల సెటప్',
+        baselineSub: 'ఒక్కసారి సెట్ చేయండి — Today పేజీ ప్రతి రోజు ఆటో-ఫిల్ చేస్తుంది',
+        silentTitle: 'సైలెంట్ ఆటో-ఫిల్ (అడగకుండా నమోదు)',
+        silentSub: 'ప్రతి రోజు డిఫాల్ట్ పాలు ఆటోగా చేరతాయి — మార్పు ఉన్నప్పుడే ఎడిట్ చేయండి',
+        milkTypeLbl: 'పాల రకం (Preset)',
+        buffalo: 'గేదె (₹70)', cow: 'ఆవు (₹60)', packet: 'ప్యాకెట్ (₹66)',
+        splitTitle: 'ఉదయం-సాయంత్రం వేరుగా (AM / PM Split)',
+        splitSub: 'ఉదయం మరియు సాయంత్రం పరిమాణం విడిగా నమోదు చేయండి',
+        amLbl: 'ఉదయం (AM)', pmLbl: 'సాయంత్రం (PM)',
+        dailyAskTitle: 'రోజుకు ఒక్కసారి మార్పు అడగండి',
+        dailyAskSub: '"ఈ రోజు పాలలో మార్పు ఉందా?" — లేదంటే డిఫాల్ట్ కొనసాగుతుంది',
+        dailyAskTimeLbl: 'సమయం',
+        testPrompt: 'Test Prompt',
+        dndTitle: 'Do Not Disturb (DND) — అలర్ట్స్ వద్దు',
+        dndSub: 'ఉదా: రాత్రి 22:00 నుండి ఉదయం 06:00 వరకు ఏ నోటిఫికేషన్ రాదు.',
+        notifTitle: 'చెక్-ఇన్ రిమైండర్ నోటిఫికేషన్',
+        notifSub: 'సమయం దాటాక ఎంట్రీ పెండింగ్‌లో ఉంటే అలర్ట్ & బ్యాడ్జ్',
+        contactsTitle: 'డైనమిక్ కాంటాక్ట్స్',
+        contactsSub: 'పార్ట్‌నర్, పాలవారు లేదా కస్టమ్ రోల్ జోడించండి / ఎడిట్ / డిలీట్ చేయండి',
+        addContactBtn: '+ జోడించండి',
+        roleLbl: 'రోల్ / రకం',
+        customOpt: 'Custom (మీరే రాయండి)',
+        customRoleLbl: 'కస్టమ్ రోల్',
+        customRolePh: 'ఉదా: డాక్టర్, డ్రైవర్',
+        namePh: 'పేరు',
+        notePh: 'నోట్ (ఐచ్ఛికం)',
+        saveContact: 'Save Contact',
+        cancel: 'Cancel',
+        askModalTitle: 'ఈ రోజు పాలలో ఏమైనా మార్పు ఉందా?',
+        askNo: 'లేదు, అలాగే ఉంచండి',
+        askYes: 'అవును, మార్చండి',
+        themeTitle: 'థీమ్ / Theme',
+        themeSub: 'లైట్ లేదా డార్క్ థీమ్ ఎంచుకోండి',
+        subRates: 'Mid-Month Rate Revision',
+        subVac: 'Vacation Auto-Pause',
+        subBackup: 'Backup, Restore & Reset Data'
+      }
+    };
+
+    function applySettingsExtraI18n() {
+      const e = SETTINGS_EXTRA_I18N[state.lang] || SETTINGS_EXTRA_I18N.hi;
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const ph = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+      set('setThemeTitle', e.themeTitle);
+      set('setThemeSub', e.themeSub);
+      set('setBaselineTitle', e.baselineTitle);
+      set('setBaselineSub', e.baselineSub);
+      set('setSilentTitle', e.silentTitle);
+      set('setSilentSub', e.silentSub);
+      set('setMilkTypeLbl', e.milkTypeLbl);
+      const mMap = { buffalo: e.buffalo, cow: e.cow, packet: e.packet };
+      document.querySelectorAll('.mtype-btn').forEach(b => { if (mMap[b.dataset.mtype]) b.textContent = mMap[b.dataset.mtype]; });
+      set('setSplitTitle', e.splitTitle);
+      set('setSplitSub', e.splitSub);
+      set('lblSetAmQty', e.amLbl);
+      set('lblSetPmQty', e.pmLbl);
+      set('setDailyAskTitle', e.dailyAskTitle);
+      set('setDailyAskSub', e.dailyAskSub);
+      set('lblDailyAskTime', e.dailyAskTimeLbl);
+      set('testDailyAskBtn', e.testPrompt);
+      set('setQuietHeading', e.dndTitle);
+      set('setDndSub', e.dndSub);
+      set('setNotifTitle', e.notifTitle);
+      set('notifPermStatusText', e.notifSub);
+      set('setContactsTitle', e.contactsTitle);
+      set('setContactsSub', e.contactsSub);
+      set('openAddContactBtn', e.addContactBtn);
+      set('lblContactRole', e.roleLbl);
+      set('optContactCustom', e.customOpt);
+      set('lblContactCustomRole', e.customRoleLbl);
+      ph('contactCustomRoleInput', e.customRolePh);
+      ph('contactNameInput', e.namePh);
+      ph('contactNoteInput', e.notePh);
+      set('saveContactBtn', e.saveContact);
+      set('cancelContactBtn', e.cancel);
+      set('dailyAskModalTitle', e.askModalTitle);
+      set('dailyAskNoBtn', e.askNo);
+      set('dailyAskYesBtn', e.askYes);
+      if (typeof updateBaselinePreview === 'function') updateBaselinePreview();
+    }
+
+    // Hook into renderAll & setLanguage cleanly
+    if (typeof renderAll === 'function') {
+      const _origRenderAllV23 = renderAll;
+      renderAll = function() {
+        _origRenderAllV23();
+        applySettingsExtraI18n();
+      };
+    }
+    setTimeout(applySettingsExtraI18n, 60);
 
   </script>
 </body>
