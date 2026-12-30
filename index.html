@@ -1437,10 +1437,15 @@
                   <p id="vendorSub" class="text-[11px] text-slate-500 truncate">Daily delivery route, milk total & customer bills</p>
                 </div>
               </div>
-              <button type="button" id="vendorAddCustBtn" class="shrink-0 bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="vRouteGuideBtn" class="w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center transition" title="Vendor Guide" aria-label="Vendor Guide">
+                  <i data-lucide="help-circle" class="w-4 h-4"></i>
+                </button>
+                <button type="button" id="vendorAddCustBtn" class="shrink-0 bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition">
                 <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
                 <span id="vendorAddCustLbl">Customer</span>
               </button>
+              </div>
             </div>
 
             <!-- 3 Summary KPIs -->
@@ -1713,6 +1718,10 @@
 
           <!-- Vendor Data & Backup -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <button type="button" id="vsOpenGuideBtn" class="w-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span id="vsOpenGuideLbl">Open Vendor Guide (7 Steps)</span>
+            </button>
             <h2 id="vsDataTitle" class="text-sm font-bold text-slate-900">Vendor Data & Backup</h2>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="vsExportBtn" class="bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold py-2.5 rounded-xl transition">Export Backup</button>
@@ -1985,6 +1994,34 @@
 
     
     <!-- v36: Morning Packing Sheet Modal -->
+    
+    <!-- v38: 7-Step Vendor Guide Modal -->
+    <div id="vendorGuideModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+              <i id="vgStepIcon" data-lucide="truck" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p id="vgKicker" class="text-[11px] font-semibold text-sky-700">Step 1 / 7</p>
+              <h3 id="vgTitle" class="text-base font-bold text-slate-900">Vendor Guide</h3>
+            </div>
+          </div>
+          <button type="button" id="vgCloseBtn" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div id="vgBody" class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-xs text-slate-700 leading-relaxed space-y-2"></div>
+
+        <div id="vgDots" class="flex items-center justify-center gap-1.5"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" id="vgPrevBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Back</button>
+          <button type="button" id="vgNextBtn" class="flex-1 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">Next</button>
+        </div>
+      </div>
+    </div>
+
     <div id="vendorPackingModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="modal-sheet bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl max-h-[86vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-2">
@@ -2318,6 +2355,9 @@
               </button>
               <button type="button" data-vdrw="vendorSettings" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-slate-800 text-xs font-semibold transition text-left">
                 <i data-lucide="settings" class="w-4 h-4 text-slate-600 shrink-0"></i><span>Vendor Settings</span>
+              </button>
+              <button type="button" data-vdrw="vendorGuide" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-sky-50 text-slate-800 text-xs font-semibold transition text-left">
+                <i data-lucide="book-open" class="w-4 h-4 text-amber-600 shrink-0"></i><span>Vendor Guide (7 Steps)</span>
               </button>
               <button type="button" data-vdrw="switchCust" class="vdrw-item w-full flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-teal-50 text-teal-700 text-xs font-bold transition text-left">
                 <i data-lucide="repeat" class="w-4 h-4 text-teal-600 shrink-0"></i><span>Switch to Customer Mode</span>
@@ -6806,7 +6846,7 @@
     function getTopOpenOverlay() {
       const drawer = document.getElementById('sideDrawer');
       if (drawer && drawer.classList.contains('open')) return { type: 'drawer', el: drawer };
-      const modals = ['vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
+      const modals = ['vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
       for (const id of modals) {
         const el = document.getElementById(id);
         if (el && el.classList.contains('open')) return { type: 'modal', id, el };
@@ -8284,6 +8324,7 @@
           const act = btn.dataset.vdrw;
           if (typeof closeDrawer === 'function') closeDrawer();
           if (act === 'switchCust') selectAppRole('customer', false);
+          else if (act === 'vendorGuide') openVendorGuide(0);
           else switchTab(act);
         });
       });
@@ -8895,6 +8936,93 @@
         rec.onerror = () => showToast('Voice error — try again');
         rec.onend = () => { if (lbl) lbl.textContent = 'Voice Mark'; };
         rec.start();
+      });
+    })();
+
+  
+    // ===== v38: 7-Step Vendor Guide (en, hi, hinglish, te) =====
+    const VENDOR_GUIDE_STEPS = {
+      en: [
+        { icon: 'truck', title: 'Welcome to Vendor Mode', body: '<p>Built specially for milkmen & dairy vendors. Use the 4 bottom tabs:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> Today’s delivery checklist</li><li><strong>Customers:</strong> Full house directory</li><li><strong>Bills:</strong> Dues, Cash/UPI & Net Profit</li><li><strong>Settings:</strong> Dairy profile, UPI ID & defaults</li></ul>' },
+        { icon: 'user-plus', title: 'Add & Organize Customers', body: '<p>Tap <strong>+ Customer</strong> on Route or Customers to add:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Milk Type:</strong> Buffalo, Cow, Mixed, or Toned</li><li><strong>Stop #:</strong> Auto-sorts your morning route order</li><li><strong>Schedule:</strong> Daily, Alternate Days, Mon–Fri, MWF, TTS</li><li><strong>Prev Bal / Advance:</strong> Use <code>+</code> for old due, <code>-</code> for advance</li></ul>' },
+        { icon: 'check-check', title: 'Daily Route & Voice Mark', body: '<p>Tap <strong>Delivered ✓</strong>, <strong>Skip (0)</strong>, or <strong>−/+</strong> to adjust extra milk. Use <strong>Mark All Delivered</strong> for fast morning entry.</p><p>Hands busy? Tap <strong>Voice Mark</strong> and say <em>"Sharma delivered"</em>, <em>"Verma skip"</em>, or <em>"Reddy 3"</em>.</p>' },
+        { icon: 'clipboard-list', title: 'Packing Sheet & Vacation Pause', body: '<p>Before starting delivery, tap <strong>Packing Sheet</strong> on Route to see total liters needed today split by <strong>Buffalo / Cow</strong> and <strong>AM / PM shift</strong>.</p><p>Set <strong>Pause From → To</strong> in any customer’s profile to auto-exclude them while on vacation.</p>' },
+        { icon: 'package-plus', title: 'Add-ons & Bottle Tracking', body: '<p>Tap <strong>+ Item</strong> on any customer card to add <strong>Curd, Paneer, Ghee, Chaach, Butter</strong> or custom items directly into their monthly bill.</p><p>Tap the <strong>🍼</strong> badge to track glass bottles or steel cans held at each house.</p>' },
+        { icon: 'qr-code', title: 'UPI QR & WhatsApp Bill', body: '<p>Save your <strong>UPI ID</strong> in <strong>Vendor Settings</strong> once. Then tap <strong>💬 Bill</strong> on any customer to see:</p><ul class="list-disc pl-4 space-y-1"><li>Ready bill in that customer’s <strong>preferred language</strong></li><li>Automatic <strong>UPI QR Code</strong> for their exact due amount</li><li><strong>PDF Bill</strong> (Print / Save PDF), <strong>Copy Bill</strong> & <strong>Open WhatsApp</strong></li></ul>' },
+        { icon: 'wallet', title: 'Payments, Expenses & Profit', body: '<p>Record payments as <strong>UPI</strong>, <strong>Cash</strong>, or <strong>Other</strong> — the <strong>Bills</strong> tab tracks your exact Cash vs UPI collection.</p><p>Add your own expenses (Milk Purchase, Fuel, Feed) to see live <strong>Net Profit</strong>. Use <strong>Export Backup</strong> in Vendor Settings regularly.</p>' }
+      ],
+      hi: [
+        { icon: 'truck', title: 'वेंडर मोड में स्वागत है', body: '<p>यह मोड दूधवालों और डेयरी वेंडर के लिए बना है। नीचे 4 टैब हैं:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> आज की डिलीवरी लिस्ट</li><li><strong>Customers:</strong> सभी घरों की डायरेक्टरी</li><li><strong>Bills:</strong> बकाया, Cash/UPI और Net Profit</li><li><strong>Settings:</strong> डेयरी नाम, UPI ID और डिफ़ॉल्ट रेट</li></ul>' },
+        { icon: 'user-plus', title: 'ग्राहक जोड़ें और क्रम सेट करें', body: '<p><strong>+ Customer</strong> से ये डिटेल्स डालें:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Milk Type:</strong> भैंस / गाय / Mixed / Toned</li><li><strong>Stop #:</strong> सुबह के रूट का सही क्रम</li><li><strong>Schedule:</strong> Daily, Alternate Days, MWF आदि</li><li><strong>Prev Bal / Advance:</strong> पुराना बकाया (<code>+</code>) या एडवांस (<code>-</code>)</li></ul>' },
+        { icon: 'check-check', title: 'रोज़ की डिलीवरी और Voice Mark', body: '<p>हर घर पर <strong>Delivered ✓</strong>, <strong>Skip (0)</strong>, या <strong>−/+</strong> से मात्रा बदलें। तेज़ी के लिए <strong>Mark All Delivered</strong> दबाएं।</p><p>बोलकर मार्क करने के लिए <strong>Voice Mark</strong> दबाकर बोलें: <em>"Sharma delivered"</em> या <em>"Verma skip"</em>।</p>' },
+        { icon: 'clipboard-list', title: 'Packing Sheet और छुट्टी (Pause)', body: '<p>निकलने से पहले <strong>Packing Sheet</strong> देखें — आज <strong>भैंस/गाय</strong> और <strong>AM/PM</strong> में कुल कितना दूध ले जाना है, सब दिखेगा।</p><p>बाहर गए ग्राहकों के लिए <strong>Pause From → To</strong> डेट डाल दें — वे अपने-आप रुक जाएंगे।</p>' },
+        { icon: 'package-plus', title: 'दही/पनीर Add-ons और बोतल ट्रैकर', body: '<p>कार्ड पर <strong>+ Item</strong> दबाकर <strong>दही, पनीर, घी, छाछ, मक्खन</strong> जोड़ें — सीधे बिल में जुड़ जाएगा।</p><p><strong>🍼</strong> बटन से किस घर पर कितनी बोतल/डिब्बा बकाया है, यह ट्रैक करें।</p>' },
+        { icon: 'qr-code', title: 'UPI QR और WhatsApp बिल', body: '<p><strong>Vendor Settings</strong> में अपनी <strong>UPI ID</strong> सेव करें। फिर <strong>💬 Bill</strong> पर टैप करते ही मिलेगा:</p><ul class="list-disc pl-4 space-y-1"><li>ग्राहक की <strong>अपनी भाषा</strong> में तैयार बिल</li><li>बकाया रकम वाला <strong>UPI QR Code</strong></li><li><strong>PDF Bill</strong>, <strong>Copy Bill</strong> और <strong>Open WhatsApp</strong></li></ul>' },
+        { icon: 'wallet', title: 'पेमेंट, खर्च और Net Profit', body: '<p>पेमेंट में <strong>UPI / Cash / Other</strong> चुनें ताकि <strong>Bills</strong> टैब में पूरा हिसाब अलग-अलग दिखे।</p><p>अपने खर्च (दूध खरीद, पेट्रोल, चारा) जोड़कर असली <strong>Net Profit</strong> देखें और समय-समय पर <strong>Export Backup</strong> ले लें।</p>' }
+      ],
+      hinglish: [
+        { icon: 'truck', title: 'Vendor Mode mein swagat hai', body: '<p>Ye mode milkmen aur dairy vendors ke liye bana hai. Neeche 4 tabs hain:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> Aaj ki delivery checklist</li><li><strong>Customers:</strong> Saare gharon ki directory</li><li><strong>Bills:</strong> Dues, Cash/UPI aur Net Profit</li><li><strong>Settings:</strong> Dairy profile, UPI ID aur defaults</li></ul>' },
+        { icon: 'user-plus', title: 'Customers add & organize karein', body: '<p><strong>+ Customer</strong> se add karein:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Milk Type:</strong> Buffalo / Cow / Mixed / Toned</li><li><strong>Stop #:</strong> Morning route ka exact order</li><li><strong>Schedule:</strong> Daily, Alternate Days, MWF etc.</li><li><strong>Prev Bal / Advance:</strong> Old due (<code>+</code>) ya advance (<code>-</code>)</li></ul>' },
+        { icon: 'check-check', title: 'Daily Route & Voice Mark', body: '<p><strong>Delivered ✓</strong>, <strong>Skip (0)</strong>, ya <strong>−/+</strong> se qty update karein. Fast entry ke liye <strong>Mark All Delivered</strong> dabayein.</p><p>Hands busy hon to <strong>Voice Mark</strong> dabakar bolein: <em>"Sharma delivered"</em> ya <em>"Verma skip"</em>.</p>' },
+        { icon: 'clipboard-list', title: 'Packing Sheet & Vacation Pause', body: '<p>Nikalne se pehle <strong>Packing Sheet</strong> dekhein — <strong>Buffalo/Cow</strong> aur <strong>AM/PM</strong> ka total milk mil jayega.</p><p>Vacation ke liye <strong>Pause From → To</strong> date set karein.</p>' },
+        { icon: 'package-plus', title: 'Add-ons & Bottle Tracking', body: '<p><strong>+ Item</strong> se <strong>Curd, Paneer, Ghee, Chaach, Butter</strong> directly bill mein add karein.</p><p><strong>🍼</strong> badge se har ghar ki bottles/cans track karein.</p>' },
+        { icon: 'qr-code', title: 'UPI QR & WhatsApp Bill', body: '<p><strong>Vendor Settings</strong> mein <strong>UPI ID</strong> save karein. Fir <strong>💬 Bill</strong> dabate hi milega:</p><ul class="list-disc pl-4 space-y-1"><li>Customer ki <strong>preferred language</strong> mein bill</li><li>Exact due amount ka <strong>UPI QR Code</strong></li><li><strong>PDF Bill</strong>, <strong>Copy Bill</strong> & <strong>Open WhatsApp</strong></li></ul>' },
+        { icon: 'wallet', title: 'Payments, Expenses & Net Profit', body: '<p><strong>UPI / Cash / Other</strong> mode se payment record karein aur <strong>Bills</strong> tab mein live breakdown dekhein.</p><p>Apne expenses add karke <strong>Net Profit</strong> check karein aur <strong>Export Backup</strong> lete rahein.</p>' }
+      ],
+      te: [
+        { icon: 'truck', title: 'వెండర్ మోడ్‌కు స్వాగతం', body: '<p>ఇది పాల వ్యాపారుల కోసం ప్రత్యేకంగా రూపొందించబడింది. కింద 4 ట్యాబ్‌లు ఉన్నాయి:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Route:</strong> నేటి డెలివరీ చెక్‌లిస్ట్</li><li><strong>Customers:</strong> అన్ని ఇళ్ల జాబితా</li><li><strong>Bills:</strong> బాకీలు, Cash/UPI & Net Profit</li><li><strong>Settings:</strong> డెయిరీ పేరు, UPI ID & డిఫాల్ట్‌లు</li></ul>' },
+        { icon: 'user-plus', title: 'కస్టమర్లను జోడించండి', body: '<p><strong>+ Customer</strong> ద్వారా:</p><ul class="list-disc pl-4 space-y-1"><li><strong>Milk Type:</strong> గేదె / ఆవు / Mixed / Toned</li><li><strong>Stop #:</strong> ఉదయం రూట్ క్రమం</li><li><strong>Schedule:</strong> రోజువారీ, రోజు విడిచి రోజు, MWF</li><li><strong>Prev Bal / Advance:</strong> పాత బాకీ (<code>+</code>) లేదా అడ్వాన్స్ (<code>-</code>)</li></ul>' },
+        { icon: 'check-check', title: 'రోజువారీ డెలివరీ & Voice Mark', body: '<p><strong>Delivered ✓</strong>, <strong>Skip (0)</strong>, లేదా <strong>−/+</strong> తో మార్క్ చేయండి. వేగంగా పూర్తి చేయడానికి <strong>Mark All Delivered</strong> నొక్కండి.</p><p><strong>Voice Mark</strong> తో మాట్లాడి కూడా మార్క్ చేయవచ్చు.</p>' },
+        { icon: 'clipboard-list', title: 'Packing Sheet & సెలవు Pause', body: '<p>బయలుదేరే ముందు <strong>Packing Sheet</strong> లో నేటి మొత్తం పాలు (గేదె/ఆవు, AM/PM) చూడండి.</p><p>సెలవులో ఉన్న వారికి <strong>Pause From → To</strong> తేదీలు సెట్ చేయండి.</p>' },
+        { icon: 'package-plus', title: 'Add-ons & బాటిల్ ట్రాకింగ్', body: '<p><strong>+ Item</strong> తో పెరుగు, పనీర్, నెయ్యి, మజ్జిగ నేరుగా బిల్లులో చేర్చండి.</p><p><strong>🍼</strong> తో ప్రతి ఇంటి వద్ద ఉన్న బాటిళ్లను ట్రాక్ చేయండి.</p>' },
+        { icon: 'qr-code', title: 'UPI QR & WhatsApp బిల్లు', body: '<p><strong>Vendor Settings</strong> లో <strong>UPI ID</strong> సేవ్ చేయండి. తర్వాత <strong>💬 Bill</strong> నొక్కితే కస్టమర్ భాషలో బిల్లు, <strong>UPI QR Code</strong>, <strong>PDF Bill</strong> & WhatsApp లింక్ వస్తాయి.</p>' },
+        { icon: 'wallet', title: 'పేమెంట్స్, ఖర్చులు & Net Profit', body: '<p><strong>UPI / Cash / Other</strong> వారీగా పేమెంట్లు నమోదు చేయండి. ఖర్చులు జోడించి మీ <strong>Net Profit</strong> చూడండి. <strong>Export Backup</strong> ద్వారా డేటాను సురక్షితంగా ఉంచండి.</p>' }
+      ]
+    };
+
+    let vgStep = 0;
+    function renderVendorGuideStep() {
+      const steps = VENDOR_GUIDE_STEPS[state.lang] || VENDOR_GUIDE_STEPS.en;
+      if (vgStep < 0) vgStep = 0;
+      if (vgStep >= steps.length) vgStep = steps.length - 1;
+      const s = steps[vgStep];
+      document.getElementById('vgKicker').textContent = `Step ${vgStep + 1} / ${steps.length}`;
+      document.getElementById('vgTitle').textContent = s.title;
+      document.getElementById('vgBody').innerHTML = s.body;
+      const ic = document.getElementById('vgStepIcon');
+      if (ic) ic.setAttribute('data-lucide', s.icon);
+      const dots = document.getElementById('vgDots');
+      if (dots) {
+        dots.innerHTML = steps.map((_, i) => `<button type="button" data-vgdot="${i}" class="h-1.5 rounded-full transition-all ${i === vgStep ? 'w-5 bg-sky-600' : 'w-1.5 bg-slate-300'}"></button>`).join('');
+        dots.querySelectorAll('[data-vgdot]').forEach(d => d.addEventListener('click', () => { vgStep = Number(d.dataset.vgdot); renderVendorGuideStep(); }));
+      }
+      document.getElementById('vgPrevBtn').disabled = vgStep === 0;
+      document.getElementById('vgPrevBtn').classList.toggle('opacity-40', vgStep === 0);
+      document.getElementById('vgNextBtn').textContent = vgStep === steps.length - 1 ? 'Done ✓' : 'Next →';
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    function openVendorGuide(startAt = 0) {
+      vgStep = startAt;
+      renderVendorGuideStep();
+      document.getElementById('vendorGuideModal').classList.add('open');
+    }
+
+    function closeVendorGuide() {
+      document.getElementById('vendorGuideModal').classList.remove('open');
+    }
+
+    (function initVendorGuideV38() {
+      const bind = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+      bind('vRouteGuideBtn', 'click', () => openVendorGuide(0));
+      bind('vsOpenGuideBtn', 'click', () => openVendorGuide(0));
+      bind('vgCloseBtn', 'click', closeVendorGuide);
+      bind('vendorGuideModal', 'click', e => { if (e.target.id === 'vendorGuideModal') closeVendorGuide(); });
+      bind('vgPrevBtn', 'click', () => { if (vgStep > 0) { vgStep--; renderVendorGuideStep(); } });
+      bind('vgNextBtn', 'click', () => {
+        const steps = VENDOR_GUIDE_STEPS[state.lang] || VENDOR_GUIDE_STEPS.en;
+        if (vgStep < steps.length - 1) { vgStep++; renderVendorGuideStep(); }
+        else closeVendorGuide();
       });
     })();
 
