@@ -423,68 +423,98 @@
     body.dark input[type="time"] { color-scheme: dark; }
 
   
-    /* ===== v50: Curated Accent Color Themes (Light + Dark compatible) ===== */
-    /* Royal Indigo */
-    body.theme-indigo header.bg-teal-800,
-    body.theme-indigo .drawer-panel > div.bg-teal-800 { background-color: #312e81 !important; }
-    body.theme-indigo .bg-teal-600,
-    body.theme-indigo .bg-sky-600 { background-color: #4f46e5 !important; }
-    body.theme-indigo .hover\:bg-teal-700:hover,
-    body.theme-indigo .hover\:bg-sky-700:hover { background-color: #4338ca !important; }
-    body.theme-indigo .text-teal-700,
-    body.theme-indigo .text-sky-700 { color: #4338ca !important; }
-    body.theme-indigo .text-teal-800,
-    body.theme-indigo .text-teal-900 { color: #312e81 !important; }
-    body.theme-indigo .bg-teal-50 { background-color: #eef2ff !important; }
-    body.theme-indigo .border-teal-200,
-    body.theme-indigo .border-teal-300 { border-color: #c7d2fe !important; }
-    body.dark.theme-indigo .text-teal-700,
-    body.dark.theme-indigo .text-sky-700 { color: #a5b4fc !important; }
-    body.dark.theme-indigo .bg-teal-50 { background-color: rgba(79, 70, 229, 0.2) !important; }
+    /* ===== v54: Dynamic Accent Color Theme System (Full Tailwind teal/sky coverage, Light + Dark) ===== */
+    body.has-accent header.bg-teal-800,
+    body.has-accent .drawer-panel > div.bg-teal-800,
+    body.has-accent .bg-teal-800 { background-color: var(--ac-hdr) !important; }
+    body.has-accent .bg-teal-500,
+    body.has-accent .bg-teal-600,
+    body.has-accent .bg-sky-600 { background-color: var(--ac-pri) !important; }
+    body.has-accent .bg-teal-700,
+    body.has-accent .bg-sky-700,
+    body.has-accent .hover\:bg-teal-700:hover,
+    body.has-accent .hover\:bg-sky-700:hover { background-color: var(--ac-hov) !important; }
+    body.has-accent .text-teal-600,
+    body.has-accent .text-teal-700,
+    body.has-accent .text-sky-600,
+    body.has-accent .text-sky-700 { color: var(--ac-txt) !important; }
+    body.has-accent .text-teal-800,
+    body.has-accent .text-teal-900,
+    body.has-accent .text-sky-800,
+    body.has-accent .text-sky-900 { color: var(--ac-hdr) !important; }
+    body.has-accent .text-teal-100 { color: rgba(255, 255, 255, 0.88) !important; }
+    body.has-accent .bg-teal-50,
+    body.has-accent .bg-sky-50,
+    body.has-accent .bg-teal-100,
+    body.has-accent .bg-sky-100 { background-color: var(--ac-bg) !important; }
+    body.has-accent .border-teal-200,
+    body.has-accent .border-teal-300,
+    body.has-accent .border-teal-400,
+    body.has-accent .border-sky-200,
+    body.has-accent .border-sky-300 { border-color: var(--ac-bd) !important; }
+    body.has-accent .border-teal-500,
+    body.has-accent .border-teal-600 { border-color: var(--ac-pri) !important; }
+    body.has-accent .focus\:ring-teal-500:focus,
+    body.has-accent .focus\:ring-sky-500:focus,
+    body.has-accent .focus\:ring-teal-600:focus { --tw-ring-color: var(--ac-pri) !important; }
+    body.has-accent .from-teal-700 { --tw-gradient-from: var(--ac-hov) var(--tw-gradient-from-position) !important; }
+    body.dark.has-accent .text-teal-600,
+    body.dark.has-accent .text-teal-700,
+    body.dark.has-accent .text-sky-600,
+    body.dark.has-accent .text-sky-700,
+    body.dark.has-accent .text-teal-800,
+    body.dark.has-accent .text-teal-900,
+    body.dark.has-accent .text-sky-800,
+    body.dark.has-accent .text-sky-900 { color: var(--ac-dk-txt) !important; }
+    body.dark.has-accent .bg-teal-50,
+    body.dark.has-accent .bg-sky-50,
+    body.dark.has-accent .bg-teal-100,
+    body.dark.has-accent .bg-sky-100 { background-color: var(--ac-dk-bg) !important; }
+    body.dark.has-accent .border-teal-200,
+    body.dark.has-accent .border-teal-300,
+    body.dark.has-accent .border-teal-400,
+    body.dark.has-accent .border-sky-200,
+    body.dark.has-accent .border-sky-300 { border-color: var(--ac-dk-bd) !important; }
 
-    /* Emerald Green */
-    body.theme-emerald header.bg-teal-800,
-    body.theme-emerald .drawer-panel > div.bg-teal-800 { background-color: #065f46 !important; }
-    body.theme-emerald .bg-teal-600,
-    body.theme-emerald .bg-sky-600 { background-color: #059669 !important; }
-    body.theme-emerald .hover\:bg-teal-700:hover,
-    body.theme-emerald .hover\:bg-sky-700:hover { background-color: #047857 !important; }
-    body.theme-emerald .text-teal-700,
-    body.theme-emerald .text-sky-700 { color: #047857 !important; }
-    body.theme-emerald .text-teal-800,
-    body.theme-emerald .text-teal-900 { color: #064e3b !important; }
-    body.theme-emerald .bg-teal-50 { background-color: #ecfdf5 !important; }
-    body.theme-emerald .border-teal-200,
-    body.theme-emerald .border-teal-300 { border-color: #a7f3d0 !important; }
-    body.dark.theme-emerald .text-teal-700,
-    body.dark.theme-emerald .text-sky-700 { color: #6ee7b7 !important; }
-    body.dark.theme-emerald .bg-teal-50 { background-color: rgba(5, 150, 105, 0.2) !important; }
-
-    /* Sunset Amber */
-    body.theme-amber header.bg-teal-800,
-    body.theme-amber .drawer-panel > div.bg-teal-800 { background-color: #92400e !important; }
-    body.theme-amber .bg-teal-600,
-    body.theme-amber .bg-sky-600 { background-color: #d97706 !important; }
-    body.theme-amber .hover\:bg-teal-700:hover,
-    body.theme-amber .hover\:bg-sky-700:hover { background-color: #b45309 !important; }
-    body.theme-amber .text-teal-700,
-    body.theme-amber .text-sky-700 { color: #b45309 !important; }
-    body.theme-amber .text-teal-800,
-    body.theme-amber .text-teal-900 { color: #78350f !important; }
-    body.theme-amber .bg-teal-50 { background-color: #fffbeb !important; }
-    body.theme-amber .border-teal-200,
-    body.theme-amber .border-teal-300 { border-color: #fde68a !important; }
-    body.dark.theme-amber .text-teal-700,
-    body.dark.theme-amber .text-sky-700 { color: #fcd34d !important; }
-    body.dark.theme-amber .bg-teal-50 { background-color: rgba(217, 119, 6, 0.2) !important; }
-
-    .accent-swatch.active {
+    .accent-swatch.active,
+    .color-theme-card.active {
       outline: 2.5px solid #0f172a;
       outline-offset: 2px;
-      transform: scale(1.04);
+      transform: scale(1.02);
     }
-    body.dark .accent-swatch.active {
+    body.dark .accent-swatch.active,
+    body.dark .color-theme-card.active {
       outline-color: #f8fafc;
+    }
+    .color-cat-chip.active {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+    body.dark .color-cat-chip.active {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #f8fafc !important;
+    }
+    body.dark #colorThemeModal .modal-sheet {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark .color-theme-card {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark .color-theme-card-title {
+      color: #f1f5f9 !important;
+    }
+    body.dark #colorSearchInput {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark #customColorBox {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
     }
 
   </style>
@@ -995,15 +1025,19 @@
             </div>
           </div>
 
-          <!-- v50: Accent Color Theme Picker -->
+          <!-- v52: Accent Color Theme Picker (6 Quick + See More 32 & Custom) -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <div>
+              <div class="min-w-0">
                 <p class="text-xs font-bold text-slate-900">App Color Theme</p>
-                <p class="text-[10px] text-slate-500">Pick your favorite look (works in Light & Dark mode)</p>
+                <p class="text-[10px] text-slate-500">Customer Mode theme (Light & Dark)</p>
               </div>
+              <span data-active-accent-badge class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 shrink-0">
+                <span data-active-accent-dot class="w-2.5 h-2.5 rounded-full" style="background:#0f766e"></span>
+                <span data-active-accent-name>Teal</span>
+              </span>
             </div>
-            <div class="grid grid-cols-4 gap-2">
+            <div class="grid grid-cols-3 gap-2">
               <button type="button" data-accent-pick="teal" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
                 <span class="w-6 h-6 rounded-full" style="background:#0f766e"></span>
                 <span class="text-[10px] font-bold text-slate-700">Teal</span>
@@ -1020,7 +1054,19 @@
                 <span class="w-6 h-6 rounded-full" style="background:#d97706"></span>
                 <span class="text-[10px] font-bold text-slate-700">Amber</span>
               </button>
+              <button type="button" data-accent-pick="rose" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#e11d48"></span>
+                <span class="text-[10px] font-bold text-slate-700">Rose</span>
+              </button>
+              <button type="button" data-accent-pick="ocean" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#0284c7"></span>
+                <span class="text-[10px] font-bold text-slate-700">Ocean</span>
+              </button>
             </div>
+            <button type="button" data-open-color-modal class="w-full py-2 px-3 rounded-xl border border-teal-200 bg-teal-50 text-teal-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span>See More Colors (32+) & Search</span>
+              <span>&#9662;</span>
+            </button>
           </div>
         <!-- Language Switcher Card (4 Languages) -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
@@ -1835,15 +1881,19 @@
             </div>
           </div>
 
-          <!-- v50: Accent Color Theme Picker -->
+          <!-- v52: Accent Color Theme Picker (6 Quick + See More 32 & Custom) -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <div>
+              <div class="min-w-0">
                 <p class="text-xs font-bold text-slate-900">App Color Theme</p>
-                <p class="text-[10px] text-slate-500">Pick your favorite look (works in Light & Dark mode)</p>
+                <p class="text-[10px] text-slate-500">Vendor Mode theme (Light & Dark)</p>
               </div>
+              <span data-active-accent-badge class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 shrink-0">
+                <span data-active-accent-dot class="w-2.5 h-2.5 rounded-full" style="background:#0f766e"></span>
+                <span data-active-accent-name>Teal</span>
+              </span>
             </div>
-            <div class="grid grid-cols-4 gap-2">
+            <div class="grid grid-cols-3 gap-2">
               <button type="button" data-accent-pick="teal" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
                 <span class="w-6 h-6 rounded-full" style="background:#0f766e"></span>
                 <span class="text-[10px] font-bold text-slate-700">Teal</span>
@@ -1860,7 +1910,19 @@
                 <span class="w-6 h-6 rounded-full" style="background:#d97706"></span>
                 <span class="text-[10px] font-bold text-slate-700">Amber</span>
               </button>
+              <button type="button" data-accent-pick="rose" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#e11d48"></span>
+                <span class="text-[10px] font-bold text-slate-700">Rose</span>
+              </button>
+              <button type="button" data-accent-pick="ocean" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#0284c7"></span>
+                <span class="text-[10px] font-bold text-slate-700">Ocean</span>
+              </button>
             </div>
+            <button type="button" data-open-color-modal class="w-full py-2 px-3 rounded-xl border border-teal-200 bg-teal-50 text-teal-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span>See More Colors (32+) & Search</span>
+              <span>&#9662;</span>
+            </button>
           </div>
 
           <!-- Business / Dairy Profile -->
@@ -2241,6 +2303,49 @@
     <!-- v47: In-App PDF / Image Viewer Modal (No popup blockers!) -->
     
     <!-- v48: Universal Delete Confirmation Modal (works everywhere, never blocked!) -->
+        <!-- v52: Color Theme Browser Modal (32 Curated + Search + Custom Picker) -->
+    <div id="colorThemeModal" class="modal-backdrop fixed inset-0 z-[75] bg-slate-900/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full sm:max-w-md max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-200 shrink-0">
+          <div>
+            <h3 id="colorModalTitle" class="text-sm font-extrabold text-slate-900">Choose App Color (32+)</h3>
+            <p class="text-[11px] text-slate-500">All themes tuned for Light & Dark mode</p>
+          </div>
+          <button type="button" id="closeColorModalBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-base flex items-center justify-center">&times;</button>
+        </div>
+        <div class="px-4 pt-3 pb-2 space-y-2.5 shrink-0 border-b border-slate-100">
+          <div class="relative">
+            <input id="colorSearchInput" type="search" placeholder="Search color (e.g. blue, green, warm, dark)..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div id="colorCatChips" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <button type="button" data-color-cat="all" class="color-cat-chip active px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 whitespace-nowrap">All (32)</button>
+            <button type="button" data-color-cat="fresh" class="color-cat-chip px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 whitespace-nowrap">Fresh</button>
+            <button type="button" data-color-cat="cool" class="color-cat-chip px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 whitespace-nowrap">Cool</button>
+            <button type="button" data-color-cat="vibrant" class="color-cat-chip px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 whitespace-nowrap">Vibrant</button>
+            <button type="button" data-color-cat="warm" class="color-cat-chip px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 whitespace-nowrap">Warm</button>
+            <button type="button" data-color-cat="classic" class="color-cat-chip px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold text-slate-700 whitespace-nowrap">Classic</button>
+          </div>
+        </div>
+        <div class="p-4 overflow-y-auto flex-1 space-y-3">
+          <div id="colorThemeGrid" class="grid grid-cols-2 gap-2"></div>
+          <p id="colorSearchEmpty" class="hidden text-center text-xs text-slate-500 py-4">No matching colors found. Try another word or pick a custom color below.</p>
+          <div id="customColorBox" class="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold text-slate-900">Custom Color Picker</p>
+                <p class="text-[10px] text-slate-500">Pick any color — Light & Dark shades auto-adjust</p>
+              </div>
+              <input id="customColorInput" type="color" value="#2563eb" class="w-10 h-9 rounded-lg border border-slate-300 cursor-pointer bg-transparent p-0.5 shrink-0" />
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="customColorHexLabel" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-mono font-bold text-slate-700">#2563EB</span>
+              <button type="button" id="applyCustomColorBtn" class="px-3.5 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold shrink-0">Apply Custom</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="deleteConfirmModal" class="modal-backdrop fixed inset-0 z-[80] bg-slate-900/75 flex items-center justify-center p-4">
       <div class="modal-sheet bg-white w-full max-w-[360px] rounded-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-start gap-3">
@@ -7282,7 +7387,7 @@
     function getTopOpenOverlay() {
       const drawer = document.getElementById('sideDrawer');
       if (drawer && drawer.classList.contains('open')) return { type: 'drawer', el: drawer };
-      const modals = ['deleteConfirmModal', 'docViewerModal', 'docReviewModal', 'vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
+      const modals = ['colorThemeModal', 'deleteConfirmModal', 'docViewerModal', 'docReviewModal', 'vendorHelperModal', 'vendorGuideModal', 'vendorAddonModal', 'vendorPackingModal', 'vendorWaPreviewModal', 'roleSelectModal', 'vendorPayModal', 'vendorCustModal', 'dndConflictModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
       for (const id of modals) {
         const el = document.getElementById(id);
         if (el && el.classList.contains('open')) return { type: 'modal', id, el };
@@ -8435,6 +8540,7 @@
         const demoBanner = document.getElementById('demoDataBanner');
         if (demoBanner) demoBanner.classList.add('hidden');
       }
+      if (typeof syncAccentThemeForCurrentRole === 'function') syncAccentThemeForCurrentRole();
       if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
     }
 
@@ -10782,31 +10888,283 @@
     })();
 
   
-    // ===== v50: Accent Color Theme Switcher (Teal, Indigo, Emerald, Amber) =====
-    const ACCENT_THEMES = ['teal', 'indigo', 'emerald', 'amber'];
-    const ACCENT_META_COLORS = { teal: '#115e59', indigo: '#312e81', emerald: '#065f46', amber: '#92400e' };
+    // ===== v52: 32 Curated Accent Color Themes + Search + Custom Color Picker =====
+    const COLOR_THEMES_V52 = [
+      // Fresh — Teal & Aqua
+      { id: 'teal',      name: 'Teal',         cat: 'fresh',   tags: 'default aqua clean calm green blue',   hdr: '#115e59', pri: '#0f766e', hov: '#115e59', txt: '#0f766e', dkTxt: '#5eead4', bg: '#f0fdfa', dkBg: 'rgba(20,184,166,0.20)', bd: '#99f6e4', dkBd: 'rgba(94,234,212,0.35)' },
+      { id: 'cyan',      name: 'Cyan',         cat: 'fresh',   tags: 'aqua bright fresh water blue',         hdr: '#155e75', pri: '#0891b2', hov: '#0e7490', txt: '#0e7490', dkTxt: '#67e8f9', bg: '#ecfeff', dkBg: 'rgba(6,182,212,0.22)',  bd: '#a5f3fc', dkBd: 'rgba(103,232,249,0.35)' },
+      { id: 'turquoise', name: 'Turquoise',    cat: 'fresh',   tags: 'aqua tropical mint teal fresh',        hdr: '#0f5c5f', pri: '#0d9488', hov: '#0f766e', txt: '#0f766e', dkTxt: '#5eead4', bg: '#f0fdfa', dkBg: 'rgba(13,148,136,0.22)', bd: '#99f6e4', dkBd: 'rgba(94,234,212,0.35)' },
+      { id: 'deepsea',   name: 'Deep Sea',     cat: 'fresh',   tags: 'dark teal ocean deep calm',            hdr: '#134e4a', pri: '#115e59', hov: '#0f4c48', txt: '#115e59', dkTxt: '#2dd4bf', bg: '#f0fdfa', dkBg: 'rgba(17,94,89,0.32)',   bd: '#99f6e4', dkBd: 'rgba(45,212,191,0.35)' },
+      { id: 'mint',      name: 'Mint',         cat: 'fresh',   tags: 'light green soft pastel fresh',        hdr: '#065f46', pri: '#059669', hov: '#047857', txt: '#047857', dkTxt: '#6ee7b7', bg: '#ecfdf5', dkBg: 'rgba(16,185,129,0.22)', bd: '#a7f3d0', dkBd: 'rgba(110,231,183,0.35)' },
+      // Fresh — Greens
+      { id: 'emerald',   name: 'Emerald',      cat: 'fresh',   tags: 'green bright money nature fresh',      hdr: '#065f46', pri: '#059669', hov: '#047857', txt: '#047857', dkTxt: '#6ee7b7', bg: '#ecfdf5', dkBg: 'rgba(5,150,105,0.22)',  bd: '#a7f3d0', dkBd: 'rgba(110,231,183,0.35)' },
+      { id: 'forest',    name: 'Forest Green', cat: 'fresh',   tags: 'green dark nature earthy deep',        hdr: '#14532d', pri: '#15803d', hov: '#166534', txt: '#166534', dkTxt: '#86efac', bg: '#f0fdf4', dkBg: 'rgba(21,128,61,0.24)',  bd: '#bbf7d0', dkBd: 'rgba(134,239,172,0.35)' },
+      { id: 'sage',      name: 'Sage',         cat: 'fresh',   tags: 'green soft muted calm earthy',         hdr: '#365314', pri: '#4d7c0f', hov: '#3f6212', txt: '#3f6212', dkTxt: '#bef264', bg: '#f7fee7', dkBg: 'rgba(77,124,15,0.24)',  bd: '#d9f99d', dkBd: 'rgba(190,242,100,0.35)' },
+      { id: 'olive',     name: 'Olive',        cat: 'fresh',   tags: 'green warm earthy military dark',      hdr: '#3f4a1c', pri: '#5c6b27', hov: '#4a571f', txt: '#4a571f', dkTxt: '#c9d87d', bg: '#f6f8ec', dkBg: 'rgba(92,107,39,0.28)',  bd: '#dce3b8', dkBd: 'rgba(201,216,125,0.35)' },
+      { id: 'jade',      name: 'Jade',         cat: 'fresh',   tags: 'green gem calm classic fresh',         hdr: '#064e3b', pri: '#047857', hov: '#065f46', txt: '#065f46', dkTxt: '#34d399', bg: '#ecfdf5', dkBg: 'rgba(4,120,87,0.26)',   bd: '#a7f3d0', dkBd: 'rgba(52,211,153,0.35)' },
+      // Cool — Blues
+      { id: 'ocean',     name: 'Ocean',        cat: 'cool',    tags: 'blue sky bright water clean',          hdr: '#075985', pri: '#0284c7', hov: '#0369a1', txt: '#0369a1', dkTxt: '#7dd3fc', bg: '#f0f9ff', dkBg: 'rgba(2,132,199,0.22)',  bd: '#bae6fd', dkBd: 'rgba(125,211,252,0.35)' },
+      { id: 'indigo',    name: 'Indigo',       cat: 'cool',    tags: 'blue purple royal pro dark',           hdr: '#312e81', pri: '#4f46e5', hov: '#4338ca', txt: '#4338ca', dkTxt: '#a5b4fc', bg: '#eef2ff', dkBg: 'rgba(79,70,229,0.22)',  bd: '#c7d2fe', dkBd: 'rgba(165,180,252,0.35)' },
+      { id: 'royalblue', name: 'Royal Blue',   cat: 'cool',    tags: 'blue bright pro corporate classic',    hdr: '#1e3a8a', pri: '#2563eb', hov: '#1d4ed8', txt: '#1d4ed8', dkTxt: '#93c5fd', bg: '#eff6ff', dkBg: 'rgba(37,99,235,0.22)',  bd: '#bfdbfe', dkBd: 'rgba(147,197,253,0.35)' },
+      { id: 'navy',      name: 'Navy',         cat: 'cool',    tags: 'blue dark formal corporate deep',      hdr: '#172554', pri: '#1e40af', hov: '#1e3a8a', txt: '#1e3a8a', dkTxt: '#93c5fd', bg: '#eff6ff', dkBg: 'rgba(30,64,175,0.28)',  bd: '#bfdbfe', dkBd: 'rgba(147,197,253,0.35)' },
+      { id: 'cobalt',    name: 'Cobalt',       cat: 'cool',    tags: 'blue crisp electric vibrant cool',     hdr: '#1e40af', pri: '#3b82f6', hov: '#2563eb', txt: '#1d4ed8', dkTxt: '#60a5fa', bg: '#eff6ff', dkBg: 'rgba(59,130,246,0.22)', bd: '#bfdbfe', dkBd: 'rgba(96,165,250,0.35)' },
+      { id: 'steelblue', name: 'Steel Blue',   cat: 'cool',    tags: 'blue grey muted calm cool',            hdr: '#1e3a5f', pri: '#3b6c94', hov: '#2f587a', txt: '#2f587a', dkTxt: '#93c5fd', bg: '#f0f5fa', dkBg: 'rgba(59,108,148,0.26)', bd: '#c6d8e8', dkBd: 'rgba(147,197,253,0.35)' },
+      // Vibrant — Purples & Pinks
+      { id: 'violet',    name: 'Violet',       cat: 'vibrant', tags: 'purple royal modern bright',           hdr: '#5b21b6', pri: '#7c3aed', hov: '#6d28d9', txt: '#6d28d9', dkTxt: '#c4b5fd', bg: '#f5f3ff', dkBg: 'rgba(124,58,237,0.22)', bd: '#ddd6fe', dkBd: 'rgba(196,181,253,0.35)' },
+      { id: 'rose',      name: 'Rose',         cat: 'vibrant', tags: 'pink red berry bright modern',         hdr: '#9f1239', pri: '#e11d48', hov: '#be123c', txt: '#be123c', dkTxt: '#fda4af', bg: '#fff1f2', dkBg: 'rgba(225,29,72,0.22)',  bd: '#fecdd3', dkBd: 'rgba(253,164,175,0.35)' },
+      { id: 'lavender',  name: 'Lavender',     cat: 'vibrant', tags: 'purple soft pastel lilac calm',        hdr: '#6b21a8', pri: '#9333ea', hov: '#7e22ce', txt: '#7e22ce', dkTxt: '#d8b4fe', bg: '#faf5ff', dkBg: 'rgba(147,51,234,0.22)', bd: '#e9d5ff', dkBd: 'rgba(216,180,254,0.35)' },
+      { id: 'plum',      name: 'Plum',         cat: 'vibrant', tags: 'purple dark wine rich luxury',         hdr: '#581c87', pri: '#6b21a8', hov: '#581c87', txt: '#6b21a8', dkTxt: '#d8b4fe', bg: '#faf5ff', dkBg: 'rgba(107,33,168,0.28)', bd: '#e9d5ff', dkBd: 'rgba(216,180,254,0.35)' },
+      { id: 'berry',     name: 'Berry',        cat: 'vibrant', tags: 'pink magenta dark wine rich',          hdr: '#831843', pri: '#be185d', hov: '#9d174d', txt: '#9d174d', dkTxt: '#f9a8d4', bg: '#fdf2f8', dkBg: 'rgba(190,24,93,0.24)',  bd: '#fbcfe8', dkBd: 'rgba(249,168,212,0.35)' },
+      { id: 'magenta',   name: 'Magenta',      cat: 'vibrant', tags: 'pink fuchsia bright bold vibrant',     hdr: '#86198f', pri: '#c026d3', hov: '#a21caf', txt: '#a21caf', dkTxt: '#f0abfc', bg: '#fdf4ff', dkBg: 'rgba(192,38,211,0.22)', bd: '#f5d0fe', dkBd: 'rgba(240,171,252,0.35)' },
+      // Warm — Reds, Oranges & Golds
+      { id: 'amber',     name: 'Amber',        cat: 'warm',    tags: 'orange yellow gold warm bright',       hdr: '#92400e', pri: '#d97706', hov: '#b45309', txt: '#b45309', dkTxt: '#fcd34d', bg: '#fffbeb', dkBg: 'rgba(217,119,6,0.22)',  bd: '#fde68a', dkBd: 'rgba(252,211,77,0.35)' },
+      { id: 'coral',     name: 'Coral',        cat: 'warm',    tags: 'orange pink peach bright warm',        hdr: '#9a3412', pri: '#ea580c', hov: '#c2410c', txt: '#c2410c', dkTxt: '#fdba74', bg: '#fff7ed', dkBg: 'rgba(234,88,12,0.22)',  bd: '#fed7aa', dkBd: 'rgba(253,186,116,0.35)' },
+      { id: 'terracotta',name: 'Terracotta',   cat: 'warm',    tags: 'clay orange brown earthy warm',        hdr: '#7c2d12', pri: '#c2410c', hov: '#9a3412', txt: '#9a3412', dkTxt: '#fdba74', bg: '#fff7ed', dkBg: 'rgba(194,65,12,0.24)',  bd: '#fed7aa', dkBd: 'rgba(253,186,116,0.35)' },
+      { id: 'crimson',   name: 'Crimson',      cat: 'warm',    tags: 'red bold bright ruby strong',          hdr: '#991b1b', pri: '#dc2626', hov: '#b91c1c', txt: '#b91c1c', dkTxt: '#fca5a5', bg: '#fef2f2', dkBg: 'rgba(220,38,38,0.22)',  bd: '#fecaca', dkBd: 'rgba(252,165,165,0.35)' },
+      { id: 'rust',      name: 'Rust',         cat: 'warm',    tags: 'red brown dark earthy warm',           hdr: '#6c2214', pri: '#a63820', hov: '#872c18', txt: '#872c18', dkTxt: '#f2a490', bg: '#fdf4f2', dkBg: 'rgba(166,56,32,0.26)',  bd: '#f5cfc5', dkBd: 'rgba(242,164,144,0.35)' },
+      { id: 'gold',      name: 'Gold',         cat: 'warm',    tags: 'yellow brass luxury warm',             hdr: '#713f12', pri: '#a16207', hov: '#854d0e', txt: '#854d0e', dkTxt: '#fde047', bg: '#fefce8', dkBg: 'rgba(202,138,4,0.22)',  bd: '#fef08a', dkBd: 'rgba(253,224,71,0.35)' },
+      // Classic — Neutrals
+      { id: 'slate',     name: 'Slate',        cat: 'classic', tags: 'grey gray minimal clean dark',         hdr: '#1e293b', pri: '#475569', hov: '#334155', txt: '#334155', dkTxt: '#cbd5e1', bg: '#f1f5f9', dkBg: 'rgba(100,116,139,0.28)',bd: '#cbd5e1', dkBd: 'rgba(203,213,225,0.35)' },
+      { id: 'charcoal',  name: 'Charcoal',     cat: 'classic', tags: 'black dark minimal sleek neutral',     hdr: '#18181b', pri: '#3f3f46', hov: '#27272a', txt: '#27272a', dkTxt: '#d4d4d8', bg: '#f4f4f5', dkBg: 'rgba(82,82,91,0.34)',   bd: '#d4d4d8', dkBd: 'rgba(212,212,216,0.35)' },
+      { id: 'graphite',  name: 'Graphite',     cat: 'classic', tags: 'grey dark neutral office minimal',     hdr: '#1f2937', pri: '#374151', hov: '#1f2937', txt: '#374151', dkTxt: '#d1d5db', bg: '#f3f4f6', dkBg: 'rgba(75,85,99,0.34)',   bd: '#d1d5db', dkBd: 'rgba(209,213,219,0.35)' },
+      { id: 'taupe',     name: 'Warm Taupe',   cat: 'classic', tags: 'brown stone beige warm minimal',       hdr: '#44403c', pri: '#57534e', hov: '#44403c', txt: '#44403c', dkTxt: '#d6d3d1', bg: '#f5f5f4', dkBg: 'rgba(120,113,108,0.30)',bd: '#d6d3d1', dkBd: 'rgba(214,211,209,0.35)' }
+    ];
 
-    function applyAccentTheme(themeName) {
-      const t = ACCENT_THEMES.includes(themeName) ? themeName : 'teal';
-      ACCENT_THEMES.forEach(k => document.body.classList.remove(`theme-${k}`));
-      if (t !== 'teal') document.body.classList.add(`theme-${t}`);
-      document.querySelectorAll('[data-accent-pick]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.accentPick === t);
-      });
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta && ACCENT_META_COLORS[t]) meta.setAttribute('content', ACCENT_META_COLORS[t]);
-      localStorage.setItem('dincharya_accent_theme', t);
+    function hexToHsl(hex) {
+      let c = (hex || '#2563eb').replace('#', '');
+      if (c.length === 3) c = c.split('').map(x => x + x).join('');
+      const r = parseInt(c.slice(0, 2), 16) / 255;
+      const g = parseInt(c.slice(2, 4), 16) / 255;
+      const b = parseInt(c.slice(4, 6), 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
     }
 
-    (function initV50AccentThemes() {
-      const saved = localStorage.getItem('dincharya_accent_theme') || 'teal';
-      applyAccentTheme(saved);
+    function buildCustomThemePalette(hex) {
+      let raw = (hex || '').trim();
+      if (/^#[0-9a-fA-F]{3}$/.test(raw)) raw = '#' + raw.slice(1).split('').map(x => x + x).join('');
+      const cleanHex = /^#[0-9a-fA-F]{6}$/.test(raw) ? raw : '#2563eb';
+      const [h, s] = hexToHsl(cleanHex);
+      const sat = s < 8 ? s : Math.min(Math.max(s, 18), 85);
+      return {
+        id: 'custom',
+        name: `Custom (${cleanHex.toUpperCase()})`,
+        hdr: `hsl(${h}, ${sat}%, 22%)`,
+        pri: `hsl(${h}, ${sat}%, 42%)`,
+        hov: `hsl(${h}, ${sat}%, 34%)`,
+        txt: `hsl(${h}, ${sat}%, 32%)`,
+        dkTxt: `hsl(${h}, ${Math.min(sat + 8, 90)}%, 76%)`,
+        bg: `hsl(${h}, ${Math.min(sat, 65)}%, 95%)`,
+        dkBg: `hsla(${h}, ${sat}%, 45%, 0.24)`,
+        bd: `hsl(${h}, ${Math.min(sat, 60)}%, 82%)`,
+        dkBd: `hsla(${h}, ${sat}%, 72%, 0.36)`,
+        swatch: cleanHex
+      };
+    }
+
+    let _colorCatFilter = 'all';
+
+    // v53: Per-role accent theme storage (separate theme for Customer vs Vendor)
+    function getActiveAccentRole() {
+      try {
+        if (typeof getAppRole === 'function') return getAppRole() === 'vendor' ? 'vendor' : 'customer';
+      } catch (e) {}
+      return localStorage.getItem('dincharya_role') === 'vendor' ? 'vendor' : 'customer';
+    }
+
+    function getRoleThemeStorageKey(role) {
+      return role === 'vendor' ? 'dincharya_accent_theme_vendor' : 'dincharya_accent_theme_customer';
+    }
+
+    function getRoleHexStorageKey(role) {
+      return role === 'vendor' ? 'dincharya_accent_custom_hex_vendor' : 'dincharya_accent_custom_hex_customer';
+    }
+
+    function getRoleAccentThemeId(role) {
+      const r = role || getActiveAccentRole();
+      const saved = localStorage.getItem(getRoleThemeStorageKey(r));
+      if (saved) return saved;
+      const legacy = localStorage.getItem('dincharya_accent_theme');
+      if (r === 'customer') return legacy || 'teal';
+      return 'indigo';
+    }
+
+    function getRoleCustomHex(role) {
+      const r = role || getActiveAccentRole();
+      return localStorage.getItem(getRoleHexStorageKey(r)) || localStorage.getItem('dincharya_accent_custom_hex') || '#2563eb';
+    }
+
+    function getActiveThemeObj(themeId, role) {
+      const r = role || getActiveAccentRole();
+      if (themeId === 'custom') {
+        return buildCustomThemePalette(getRoleCustomHex(r));
+      }
+      return COLOR_THEMES_V52.find(x => x.id === themeId) || COLOR_THEMES_V52[0];
+    }
+
+    function applyAccentTheme(themeId, customHexOverride, targetRole) {
+      const role = targetRole || getActiveAccentRole();
+      if (themeId === 'custom' && customHexOverride) {
+        localStorage.setItem(getRoleHexStorageKey(role), customHexOverride);
+      }
+      const theme = getActiveThemeObj(themeId, role);
+      localStorage.setItem(getRoleThemeStorageKey(role), theme.id);
+      if (role !== getActiveAccentRole()) return;
+
+      const root = document.documentElement;
+      if (theme.id === 'teal') {
+        document.body.classList.remove('has-accent');
+        ['--ac-hdr','--ac-pri','--ac-hov','--ac-txt','--ac-dk-txt','--ac-bg','--ac-dk-bg','--ac-bd','--ac-dk-bd'].forEach(v => root.style.removeProperty(v));
+      } else {
+        root.style.setProperty('--ac-hdr', theme.hdr);
+        root.style.setProperty('--ac-pri', theme.pri);
+        root.style.setProperty('--ac-hov', theme.hov);
+        root.style.setProperty('--ac-txt', theme.txt);
+        root.style.setProperty('--ac-dk-txt', theme.dkTxt);
+        root.style.setProperty('--ac-bg', theme.bg);
+        root.style.setProperty('--ac-dk-bg', theme.dkBg);
+        root.style.setProperty('--ac-bd', theme.bd);
+        root.style.setProperty('--ac-dk-bd', theme.dkBd);
+        document.body.classList.add('has-accent');
+      }
+      document.querySelectorAll('[data-accent-pick]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.accentPick === theme.id);
+      });
+      document.querySelectorAll('[data-active-accent-name]').forEach(el => {
+        el.textContent = theme.id === 'custom' ? 'Custom' : theme.name;
+      });
+      document.querySelectorAll('[data-active-accent-dot]').forEach(el => {
+        el.style.background = theme.swatch || theme.pri;
+      });
+      const picker = document.getElementById('customColorInput');
+      const hexLbl = document.getElementById('customColorHexLabel');
+      const roleHex = getRoleCustomHex(role);
+      if (picker) picker.value = roleHex;
+      if (hexLbl) hexLbl.textContent = roleHex.toUpperCase();
+      const modalTitle = document.getElementById('colorModalTitle');
+      if (modalTitle) {
+        modalTitle.textContent = role === 'vendor' ? 'Choose Vendor Color (32+)' : 'Choose Customer Color (32+)';
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme.hdr);
+      renderColorThemeGrid();
+    }
+
+    function syncAccentThemeForCurrentRole() {
+      const role = getActiveAccentRole();
+      applyAccentTheme(getRoleAccentThemeId(role), null, role);
+    }
+
+    function renderColorThemeGrid() {
+      const grid = document.getElementById('colorThemeGrid');
+      const empty = document.getElementById('colorSearchEmpty');
+      if (!grid) return;
+      const q = (document.getElementById('colorSearchInput')?.value || '').trim().toLowerCase();
+      const activeId = getRoleAccentThemeId(getActiveAccentRole());
+      const filtered = COLOR_THEMES_V52.filter(t => {
+        const catOk = _colorCatFilter === 'all' || t.cat === _colorCatFilter;
+        if (!catOk) return false;
+        if (!q) return true;
+        return `${t.name} ${t.cat} ${t.tags}`.toLowerCase().includes(q);
+      });
+      grid.innerHTML = filtered.map(t => {
+        const isAct = t.id === activeId;
+        return `<button type="button" data-modal-accent="${t.id}" class="color-theme-card ${isAct ? 'active' : ''} flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 bg-slate-50 text-left transition">
+          <span class="w-8 h-8 rounded-lg shrink-0 flex overflow-hidden border border-black/10">
+            <span class="w-1/2 h-full" style="background:${t.pri}"></span>
+            <span class="w-1/2 h-full" style="background:${t.hdr}"></span>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="color-theme-card-title block text-[11px] font-bold text-slate-800 truncate">${t.name}${isAct ? ' ✓' : ''}</span>
+            <span class="block text-[9px] uppercase tracking-wide text-slate-400">${t.cat}</span>
+          </span>
+        </button>`;
+      }).join('');
+      if (empty) empty.classList.toggle('hidden', filtered.length > 0);
+      grid.querySelectorAll('[data-modal-accent]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.modalAccent;
+          applyAccentTheme(id);
+          const obj = COLOR_THEMES_V52.find(x => x.id === id);
+          if (typeof showToast === 'function' && obj) showToast(`${getActiveAccentRole() === 'vendor' ? 'Vendor' : 'Customer'}: ${obj.name} theme applied!`);
+        });
+      });
+    }
+
+    function openColorThemeModal() {
+      const m = document.getElementById('colorThemeModal');
+      if (!m) return;
+      const role = getActiveAccentRole();
+      const modalTitle = document.getElementById('colorModalTitle');
+      if (modalTitle) {
+        modalTitle.textContent = role === 'vendor' ? 'Choose Vendor Color (32+)' : 'Choose Customer Color (32+)';
+      }
+      const roleHex = getRoleCustomHex(role);
+      const picker = document.getElementById('customColorInput');
+      const hexLbl = document.getElementById('customColorHexLabel');
+      if (picker) picker.value = roleHex;
+      if (hexLbl) hexLbl.textContent = roleHex.toUpperCase();
+      renderColorThemeGrid();
+      m.classList.add('open');
+    }
+
+    function closeColorThemeModal() {
+      document.getElementById('colorThemeModal')?.classList.remove('open');
+    }
+
+    (function initV52AccentThemes() {
+      const initRole = getActiveAccentRole();
+      const saved = getRoleAccentThemeId(initRole);
+      const savedHex = getRoleCustomHex(initRole);
+      const picker = document.getElementById('customColorInput');
+      const hexLbl = document.getElementById('customColorHexLabel');
+      if (picker) picker.value = savedHex;
+      if (hexLbl) hexLbl.textContent = savedHex.toUpperCase();
+
+      applyAccentTheme(saved, null, initRole);
+
       document.querySelectorAll('[data-accent-pick]').forEach(btn => {
         btn.addEventListener('click', () => {
           applyAccentTheme(btn.dataset.accentPick);
-          const lbl = btn.dataset.accentPick.charAt(0).toUpperCase() + btn.dataset.accentPick.slice(1);
-          if (typeof showToast === 'function') showToast(`${lbl} theme applied!`);
+          const obj = getActiveThemeObj(btn.dataset.accentPick);
+          if (typeof showToast === 'function') showToast(`${getActiveAccentRole() === 'vendor' ? 'Vendor' : 'Customer'}: ${obj.name} theme applied!`);
         });
+      });
+      document.querySelectorAll('[data-open-color-modal]').forEach(btn => {
+        btn.addEventListener('click', openColorThemeModal);
+      });
+      document.getElementById('closeColorModalBtn')?.addEventListener('click', closeColorThemeModal);
+      document.getElementById('colorThemeModal')?.addEventListener('click', e => {
+        if (e.target.id === 'colorThemeModal') closeColorThemeModal();
+      });
+      document.getElementById('colorSearchInput')?.addEventListener('input', renderColorThemeGrid);
+      document.querySelectorAll('[data-color-cat]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          _colorCatFilter = chip.dataset.colorCat || 'all';
+          document.querySelectorAll('[data-color-cat]').forEach(c => c.classList.toggle('active', c === chip));
+          renderColorThemeGrid();
+        });
+      });
+      if (picker && hexLbl) {
+        picker.addEventListener('input', () => {
+          hexLbl.textContent = picker.value.toUpperCase();
+        });
+      }
+      document.getElementById('applyCustomColorBtn')?.addEventListener('click', () => {
+        const hex = picker?.value || '#2563eb';
+        applyAccentTheme('custom', hex);
+        if (typeof showToast === 'function') showToast(`${getActiveAccentRole() === 'vendor' ? 'Vendor' : 'Customer'}: Custom (${hex.toUpperCase()}) applied!`);
       });
     })();
 
