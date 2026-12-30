@@ -3577,8 +3577,15 @@
       }
       state.settings.prevBalance = parseFloat(document.getElementById('settingPrevBal').value) || 0;
       state.settings.reorderThresholdDays = Math.max(1, parseInt(document.getElementById('settingReorderDays').value, 10) || 1);
-      if (state.settings.rateHistory && state.settings.rateHistory.length === 1) {
+      if (!Array.isArray(state.settings.rateHistory) || state.settings.rateHistory.length === 0) {
+        state.settings.rateHistory = [{ effectiveDate: '2026-01-01', rate: rt }];
+      } else if (state.settings.rateHistory.length === 1) {
         state.settings.rateHistory[0].rate = rt;
+      } else {
+        // Also ensure today's effective rate matches the saved baseline rate
+        const existingToday = state.settings.rateHistory.find(r => r.effectiveDate === TODAY_STR);
+        if (existingToday) existingToday.rate = rt;
+        else state.settings.rateHistory[state.settings.rateHistory.length - 1].rate = rt;
       }
       saveState(); renderAll(); showToast(T().toastSettingsSaved);
     });
@@ -6230,6 +6237,87 @@
           }
         }, { passive: true, once: true });
       });
+    })();
+
+  
+    // =========================================================================
+    // v26: INSTANT AUTO-SAVE FOR DAILY MILK SETUP (fixes ₹90 reverting to ₹70)
+    //      + CLEANER DETERMINISTIC BACK / EXIT POPUP
+    // =========================================================================
+    (function initV26RatePersistenceFix() {
+      const qtyEl = document.getElementById('settingDefaultQty');
+      const rateEl = document.getElementById('settingRate');
+      const unitEl = document.getElementById('settingUnit');
+      const amEl = document.getElementById('settingAmQty');
+      const pmEl = document.getElementById('settingPmQty');
+      const splitEl = document.getElementById('settingSplitShifts');
+
+      function persistBaselineNow() {
+        const dq = parseFloat(qtyEl?.value);
+        const rt = parseFloat(rateEl?.value);
+        if (!isNaN(dq) && dq > 0) state.settings.defaultQty = dq;
+        if (!isNaN(rt) && rt > 0) {
+          state.settings.rate = rt;
+          if (!Array.isArray(state.settings.rateHistory) || state.settings.rateHistory.length === 0) {
+            state.settings.rateHistory = [{ effectiveDate: '2026-01-01', rate: rt }];
+          } else if (state.settings.rateHistory.length === 1) {
+            state.settings.rateHistory[0].rate = rt;
+          } else {
+            const existingToday = state.settings.rateHistory.find(r => r.effectiveDate === TODAY_STR);
+            if (existingToday) existingToday.rate = rt;
+            else state.settings.rateHistory[state.settings.rateHistory.length - 1].rate = rt;
+          }
+        }
+        if (unitEl && unitEl.value) state.settings.unit = unitEl.value;
+        if (splitEl) state.settings.splitShifts = Boolean(splitEl.checked);
+        if (amEl) state.settings.defaultAmQty = parseFloat(amEl.value) || 0;
+        if (pmEl) state.settings.defaultPmQty = parseFloat(pmEl.value) || 0;
+        if (state.settings.splitShifts && (state.settings.defaultAmQty + state.settings.defaultPmQty) > 0) {
+          state.settings.defaultQty = Math.round((state.settings.defaultAmQty + state.settings.defaultPmQty) * 100) / 100;
+        }
+        saveState();
+        // Update header meta & preview without wiping focused input cursor
+        const hm = document.getElementById('headerMeta');
+        if (hm && typeof T === 'function') {
+          hm.textContent = `${T().milkWord || 'Milk'}: ${fmtQty(state.settings.defaultQty)} ${state.settings.unit}/d • ₹${state.settings.rate}/${state.settings.unit}`;
+        }
+        if (typeof updateBaselinePreview === 'function') updateBaselinePreview();
+      }
+
+      [qtyEl, rateEl, unitEl, amEl, pmEl, splitEl].forEach(el => {
+        if (!el) return;
+        el.addEventListener('change', persistBaselineNow);
+        el.addEventListener('input', () => {
+          const rt = parseFloat(rateEl?.value);
+          const dq = parseFloat(qtyEl?.value);
+          if ((!isNaN(rt) && rt > 0) || (!isNaN(dq) && dq > 0)) {
+            persistBaselineNow();
+          }
+        });
+      });
+
+      // Also persist immediately when user taps -/+ stepper buttons!
+      ['qtyDecBtn', 'qtyIncBtn', 'rateDecBtn', 'rateIncBtn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener('click', () => setTimeout(persistBaselineNow, 10));
+      });
+
+      // Deterministic nav reset when returning to Today via bottom nav button
+      document.querySelectorAll('.nav-btn[data-tab="home"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navStack = ['home'];
+          pushHistoryMarker('home', '#app');
+        });
+      });
+
+      // Re-arm guard smoothly on any user click inside the app if we're at root home
+      document.addEventListener('click', () => {
+        if (!allowRealExit && navStack.length === 1 && !getTopOpenOverlay()) {
+          if (!history.state || history.state.dincharyaPage !== 'home') {
+            pushHistoryMarker('home', '#app');
+          }
+        }
+      }, { passive: true });
     })();
 
   </script>
