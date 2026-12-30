@@ -1580,7 +1580,7 @@
     </div>
 
     <!-- v24: EXIT CONFIRMATION MODAL (ON BACK FROM HOME) -->
-    <div id="exitConfirmModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div id="exitConfirmModal" class="modal-backdrop fixed inset-0 z-[9999] bg-slate-900/65 backdrop-blur-[2px] flex items-center justify-center p-4">
       <div class="modal-sheet bg-white w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-2xl border border-slate-200 text-center">
         <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
           <i data-lucide="log-out" class="w-5 h-5"></i>
@@ -6110,9 +6110,19 @@
     let isHandlingPopState = false;
     let allowRealExit = false;
 
-    function pushHistoryMarker(pageId) {
+    let guardArmed = false;
+    function pushHistoryMarker(pageId, hashTag) {
       try {
-        history.pushState({ dincharyaPage: pageId, depth: navStack.length }, '');
+        const targetHash = hashTag || (`#${pageId || 'home'}`);
+        history.pushState({ dincharyaPage: pageId || 'home', guard: true, t: Date.now() }, '', targetHash);
+        guardArmed = true;
+      } catch (e) {}
+    }
+    function armExitGuardOnce() {
+      if (guardArmed) return;
+      try {
+        history.replaceState({ dincharyaPage: 'root', guard: false }, '', '#root');
+        pushHistoryMarker('home', '#app');
       } catch (e) {}
     }
 
@@ -6180,7 +6190,7 @@
 
       // 3. At root Home page -> show Exit Confirmation popup instead of closing immediately!
       showExitConfirmModal();
-      pushHistoryMarker('home');
+      pushHistoryMarker('home', '#app');
     });
 
     (function initV24InfoAndBackStack() {
@@ -6210,9 +6220,16 @@
         setTimeout(() => { try { window.close(); } catch (e) {} }, 150);
       });
 
-      // Seed initial history guard entry so first Back press is intercepted cleanly
-      try { history.replaceState({ dincharyaPage: 'home', depth: 0 }, ''); } catch (e) {}
-      pushHistoryMarker('home');
+      // Android Chrome / PWA Back-Button Intervention-safe double guard:
+      // 1) Seed immediately AND 2) re-arm on first real user tap (pointerdown/touchstart/click)
+      armExitGuardOnce();
+      ['pointerdown', 'touchstart', 'click'].forEach(evt => {
+        window.addEventListener(evt, () => {
+          if (!allowRealExit && (!history.state || !history.state.guard)) {
+            pushHistoryMarker(navStack[navStack.length - 1] || 'home', '#app');
+          }
+        }, { passive: true, once: true });
+      });
     })();
 
   </script>
