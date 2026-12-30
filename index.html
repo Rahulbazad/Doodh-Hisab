@@ -422,6 +422,71 @@
     body.dark input[type="date"],
     body.dark input[type="time"] { color-scheme: dark; }
 
+  
+    /* ===== v50: Curated Accent Color Themes (Light + Dark compatible) ===== */
+    /* Royal Indigo */
+    body.theme-indigo header.bg-teal-800,
+    body.theme-indigo .drawer-panel > div.bg-teal-800 { background-color: #312e81 !important; }
+    body.theme-indigo .bg-teal-600,
+    body.theme-indigo .bg-sky-600 { background-color: #4f46e5 !important; }
+    body.theme-indigo .hover\:bg-teal-700:hover,
+    body.theme-indigo .hover\:bg-sky-700:hover { background-color: #4338ca !important; }
+    body.theme-indigo .text-teal-700,
+    body.theme-indigo .text-sky-700 { color: #4338ca !important; }
+    body.theme-indigo .text-teal-800,
+    body.theme-indigo .text-teal-900 { color: #312e81 !important; }
+    body.theme-indigo .bg-teal-50 { background-color: #eef2ff !important; }
+    body.theme-indigo .border-teal-200,
+    body.theme-indigo .border-teal-300 { border-color: #c7d2fe !important; }
+    body.dark.theme-indigo .text-teal-700,
+    body.dark.theme-indigo .text-sky-700 { color: #a5b4fc !important; }
+    body.dark.theme-indigo .bg-teal-50 { background-color: rgba(79, 70, 229, 0.2) !important; }
+
+    /* Emerald Green */
+    body.theme-emerald header.bg-teal-800,
+    body.theme-emerald .drawer-panel > div.bg-teal-800 { background-color: #065f46 !important; }
+    body.theme-emerald .bg-teal-600,
+    body.theme-emerald .bg-sky-600 { background-color: #059669 !important; }
+    body.theme-emerald .hover\:bg-teal-700:hover,
+    body.theme-emerald .hover\:bg-sky-700:hover { background-color: #047857 !important; }
+    body.theme-emerald .text-teal-700,
+    body.theme-emerald .text-sky-700 { color: #047857 !important; }
+    body.theme-emerald .text-teal-800,
+    body.theme-emerald .text-teal-900 { color: #064e3b !important; }
+    body.theme-emerald .bg-teal-50 { background-color: #ecfdf5 !important; }
+    body.theme-emerald .border-teal-200,
+    body.theme-emerald .border-teal-300 { border-color: #a7f3d0 !important; }
+    body.dark.theme-emerald .text-teal-700,
+    body.dark.theme-emerald .text-sky-700 { color: #6ee7b7 !important; }
+    body.dark.theme-emerald .bg-teal-50 { background-color: rgba(5, 150, 105, 0.2) !important; }
+
+    /* Sunset Amber */
+    body.theme-amber header.bg-teal-800,
+    body.theme-amber .drawer-panel > div.bg-teal-800 { background-color: #92400e !important; }
+    body.theme-amber .bg-teal-600,
+    body.theme-amber .bg-sky-600 { background-color: #d97706 !important; }
+    body.theme-amber .hover\:bg-teal-700:hover,
+    body.theme-amber .hover\:bg-sky-700:hover { background-color: #b45309 !important; }
+    body.theme-amber .text-teal-700,
+    body.theme-amber .text-sky-700 { color: #b45309 !important; }
+    body.theme-amber .text-teal-800,
+    body.theme-amber .text-teal-900 { color: #78350f !important; }
+    body.theme-amber .bg-teal-50 { background-color: #fffbeb !important; }
+    body.theme-amber .border-teal-200,
+    body.theme-amber .border-teal-300 { border-color: #fde68a !important; }
+    body.dark.theme-amber .text-teal-700,
+    body.dark.theme-amber .text-sky-700 { color: #fcd34d !important; }
+    body.dark.theme-amber .bg-teal-50 { background-color: rgba(217, 119, 6, 0.2) !important; }
+
+    .accent-swatch.active {
+      outline: 2.5px solid #0f172a;
+      outline-offset: 2px;
+      transform: scale(1.04);
+    }
+    body.dark .accent-swatch.active {
+      outline-color: #f8fafc;
+    }
+
   </style>
   <meta name="theme-color" content="#115e59">
   <meta name="mobile-web-app-capable" content="yes">
@@ -927,6 +992,34 @@
             <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
               <button type="button" id="setRoleCustBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-600 text-white transition">Customer</button>
               <button type="button" id="setRoleVendBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-700 transition">Vendor</button>
+            </div>
+          </div>
+
+          <!-- v50: Accent Color Theme Picker -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold text-slate-900">App Color Theme</p>
+                <p class="text-[10px] text-slate-500">Pick your favorite look (works in Light & Dark mode)</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-accent-pick="teal" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#0f766e"></span>
+                <span class="text-[10px] font-bold text-slate-700">Teal</span>
+              </button>
+              <button type="button" data-accent-pick="indigo" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#4f46e5"></span>
+                <span class="text-[10px] font-bold text-slate-700">Indigo</span>
+              </button>
+              <button type="button" data-accent-pick="emerald" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#059669"></span>
+                <span class="text-[10px] font-bold text-slate-700">Emerald</span>
+              </button>
+              <button type="button" data-accent-pick="amber" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#d97706"></span>
+                <span class="text-[10px] font-bold text-slate-700">Amber</span>
+              </button>
             </div>
           </div>
         <!-- Language Switcher Card (4 Languages) -->
@@ -1739,6 +1832,34 @@
             <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
               <button type="button" id="vsRoleCustBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-700 transition">Customer</button>
               <button type="button" id="vsRoleVendBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white transition">Vendor</button>
+            </div>
+          </div>
+
+          <!-- v50: Accent Color Theme Picker -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold text-slate-900">App Color Theme</p>
+                <p class="text-[10px] text-slate-500">Pick your favorite look (works in Light & Dark mode)</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-accent-pick="teal" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#0f766e"></span>
+                <span class="text-[10px] font-bold text-slate-700">Teal</span>
+              </button>
+              <button type="button" data-accent-pick="indigo" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#4f46e5"></span>
+                <span class="text-[10px] font-bold text-slate-700">Indigo</span>
+              </button>
+              <button type="button" data-accent-pick="emerald" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#059669"></span>
+                <span class="text-[10px] font-bold text-slate-700">Emerald</span>
+              </button>
+              <button type="button" data-accent-pick="amber" class="accent-swatch flex flex-col items-center gap-1 p-2 rounded-xl border border-slate-200 bg-slate-50 transition">
+                <span class="w-6 h-6 rounded-full" style="background:#d97706"></span>
+                <span class="text-[10px] font-bold text-slate-700">Amber</span>
+              </button>
             </div>
           </div>
 
@@ -10210,7 +10331,7 @@
           });
           if (addNote && Array.isArray(state.notes)) {
             const noteTxt = `[${tag}] ${merchant}${amount ? ' — ₹' + amount : ''}${invoice ? ' (#' + invoice + ')' : ''} [${date}]`;
-            state.notes.unshift({ id: 'n_' + Date.now(), text: noteTxt, category: tag === 'Medical' ? 'home' : 'kids', done: false, date });
+            state.notes.unshift({ id: 'n_' + Date.now(), text: noteTxt, cat: tag === 'Shopping' ? 'Grocery' : (tag === 'Medical' || tag === 'Home' ? 'Essentials' : (tag === 'School' ? 'Kids' : 'General')), done: false, createdAt: date });
             saveState();
             if (typeof renderNotes === 'function') renderNotes();
           }
@@ -10641,6 +10762,52 @@
           showToast('Download started! (If blocked inside preview, open app in Chrome)');
         });
       }
+    })();
+
+  
+    // v49: Migrate any existing PDF-created notes missing .tag (fixes 'undefined' badge)
+    (function fixUndefinedNoteTagsV49() {
+      if (!Array.isArray(state.notes)) return;
+      let changed = false;
+      state.notes.forEach(n => {
+        if (!n.cat) {
+          n.cat = n.tag || (n.category === 'home' ? 'Essentials' : 'General');
+          changed = true;
+        }
+      });
+      if (changed) {
+        saveState();
+        if (typeof renderNotes === 'function') renderNotes();
+      }
+    })();
+
+  
+    // ===== v50: Accent Color Theme Switcher (Teal, Indigo, Emerald, Amber) =====
+    const ACCENT_THEMES = ['teal', 'indigo', 'emerald', 'amber'];
+    const ACCENT_META_COLORS = { teal: '#115e59', indigo: '#312e81', emerald: '#065f46', amber: '#92400e' };
+
+    function applyAccentTheme(themeName) {
+      const t = ACCENT_THEMES.includes(themeName) ? themeName : 'teal';
+      ACCENT_THEMES.forEach(k => document.body.classList.remove(`theme-${k}`));
+      if (t !== 'teal') document.body.classList.add(`theme-${t}`);
+      document.querySelectorAll('[data-accent-pick]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.accentPick === t);
+      });
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && ACCENT_META_COLORS[t]) meta.setAttribute('content', ACCENT_META_COLORS[t]);
+      localStorage.setItem('dincharya_accent_theme', t);
+    }
+
+    (function initV50AccentThemes() {
+      const saved = localStorage.getItem('dincharya_accent_theme') || 'teal';
+      applyAccentTheme(saved);
+      document.querySelectorAll('[data-accent-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyAccentTheme(btn.dataset.accentPick);
+          const lbl = btn.dataset.accentPick.charAt(0).toUpperCase() + btn.dataset.accentPick.slice(1);
+          if (typeof showToast === 'function') showToast(`${lbl} theme applied!`);
+        });
+      });
     })();
 
   </script>
