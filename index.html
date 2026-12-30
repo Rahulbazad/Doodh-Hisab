@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -447,25 +447,36 @@
       <!-- TAB 1: HOME -->
       <section id="tab-home" class="space-y-3.5">
 
-        <!-- Voice & Smart Command Bar -->
-        <div class="bg-gradient-to-br from-teal-700 to-emerald-800 rounded-2xl p-3.5 text-white shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold flex items-center gap-1.5">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
-              <span id="voiceBarTitle">वॉइस / स्मार्ट कमांड (Hindi / Hinglish)</span>
-            </p>
-            <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full">Auto-Intent</span>
+        <!-- v31: Subtle Friendly Welcome / Demo Data Pill -->
+        <div id="demoDataBanner" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="demoBannerText" class="text-[11px] font-semibold text-indigo-900 truncate">👋 Demo Data चल रहा है — अपना डेटा शुरू करें</p>
           </div>
-          <div class="flex items-center gap-2">
-            <input id="quickCmdInput" type="text" placeholder="जैसे: आज 2.5 किलो दूध आया / डायपर खत्म" class="flex-1 min-w-0 bg-white/95 text-slate-900 placeholder-slate-400 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-300">
-            <button id="quickCmdSendBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold p-2 rounded-xl transition shrink-0" aria-label="Run Command">
-              <i data-lucide="arrow-up" class="w-4 h-4"></i>
-            </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="demoFreshStartBtn" class="text-[10px] font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg transition">Fresh Start</button>
+            <button type="button" id="demoDismissBtn" class="p-1 text-indigo-600 hover:bg-indigo-100 rounded-lg" aria-label="Dismiss"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+
+        <!-- v31: Compact 1-Line Voice & Smart Command Bar (Chips collapsed by default!) -->
+        <div class="bg-gradient-to-br from-teal-700 to-emerald-800 rounded-2xl p-2.5 text-white shadow-sm space-y-2">
+          <div class="flex items-center gap-1.5">
+            <input id="quickCmdInput" type="text" placeholder="बोलकर या लिखकर जोड़ें..." class="flex-1 min-w-0 bg-white/95 text-slate-900 placeholder-slate-400 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-300">
             <button id="quickCmdMicBtn" class="bg-white/20 hover:bg-white/30 text-white p-2 rounded-xl transition shrink-0" aria-label="Voice Input">
               <i data-lucide="mic" class="w-4 h-4"></i>
             </button>
+            <button id="quickCmdSendBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold p-2 rounded-xl transition shrink-0" aria-label="Run Command">
+              <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            </button>
           </div>
-          <div id="cmdChipsWrap" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+          <div class="flex items-center justify-between px-0.5">
+            <p class="text-[10px] text-teal-100 flex items-center gap-1 truncate">
+              <i data-lucide="sparkles" class="w-3 h-3 text-amber-300 shrink-0"></i>
+              <span id="voiceBarTitle" class="truncate">वॉइस / स्मार्ट कमांड</span>
+            </p>
+            <button type="button" id="toggleCmdChipsBtn" class="shrink-0 text-[10px] font-semibold bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded-full transition">Examples ▾</button>
+          </div>
+          <div id="cmdChipsWrap" class="hidden flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
         </div>
 
         <!-- Today's Auto-Fill Milk Routine Card -->
@@ -855,7 +866,7 @@
           </div>
           <button id="openGuideSettingsBtn" class="w-full bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-semibold py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
             <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-            <span id="openGuideSettingsLbl">गाइड अभी खोलें</span>
+            <span id="openGuideSettingsLbl">Open Guide Now</span>
           </button>
         </div>
 
@@ -2542,7 +2553,7 @@
     function createInitialState() {
       const defQty = 2;
       return {
-        lang: 'hi',
+        lang: 'en',
         settings: {
           defaultQty: defQty,
           unit: 'kg',
@@ -2595,7 +2606,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.settings && parsed.entries && parsed.notes) {
-            if (!parsed.lang) parsed.lang = 'hi';
+            if (!parsed.lang) parsed.lang = 'en';
             if (typeof parsed.settings.showOnboarding === 'undefined') parsed.settings.showOnboarding = true;
             if (typeof parsed.settings.splitShifts === 'undefined') parsed.settings.splitShifts = false;
             if (typeof parsed.settings.defaultAmQty === 'undefined') parsed.settings.defaultAmQty = 1;
@@ -2686,7 +2697,7 @@
 
     function setLanguage(lang) {
       state.lang = LANG_ORDER.includes(lang) ? lang : 'hi';
-      document.documentElement.lang = state.lang === 'hinglish' ? 'en' : state.lang;
+      document.documentElement.lang = state.lang === 'hinglish' ? 'en' : (state.lang || 'en');
       saveState();
       renderAll();
       composePartnerMessage();
@@ -6419,6 +6430,106 @@
       });
 
       updateDndInlineWarn();
+    })();
+
+  
+    // =========================================================================
+    // v31: 15-SECOND QUICK SETUP + COMPACT VOICE BAR + FRIENDLY DEMO BANNER
+    // =========================================================================
+    const QS_I18N = {
+      hi: {
+        title: 'दिनचर्या में स्वागत है!', sub: 'बस 2 आसान चीज़ें चुनें और शुरू करें',
+        langLbl: '1. अपनी भाषा चुनें', milkLbl: '2. रोज़ का दूध और रेट',
+        qtyLbl: 'मात्रा (kg/L)', rateLbl: 'रेट (₹)', start: 'शुरू करें →',
+        demoTxt: '👋 Demo Data चल रहा है — अपना डेटा शुरू करें', freshBtn: 'Fresh Start',
+        exOpen: 'Examples ▴', exClosed: 'Examples ▾',
+        prev: (q, u, r, d, m) => `रोज़: ${fmtQty(q)} ${u} × ₹${r} = ₹${d}/दिन (~₹${m.toLocaleString('en-IN')}/महीना)`
+      },
+      en: {
+        title: 'Welcome to Dincharya!', sub: 'Pick 2 quick choices and start',
+        langLbl: '1. Choose your language', milkLbl: '2. Daily milk & rate',
+        qtyLbl: 'Qty (kg/L)', rateLbl: 'Rate (₹)', start: 'Get Started →',
+        demoTxt: '👋 Showing Demo Data — start fresh anytime', freshBtn: 'Fresh Start',
+        exOpen: 'Hide ▴', exClosed: 'Examples ▾',
+        prev: (q, u, r, d, m) => `Daily: ${fmtQty(q)} ${u} × ₹${r} = ₹${d}/day (~₹${m.toLocaleString('en-IN')}/mo)`
+      },
+      hinglish: {
+        title: 'Dincharya mein Welcome!', sub: 'Bas 2 easy cheezein chunein aur shuru karein',
+        langLbl: '1. Apni language chunein', milkLbl: '2. Roz ka doodh aur rate',
+        qtyLbl: 'Qty (kg/L)', rateLbl: 'Rate (₹)', start: 'Shuru Karein →',
+        demoTxt: '👋 Demo Data chal raha hai — apna data shuru karein', freshBtn: 'Fresh Start',
+        exOpen: 'Hide ▴', exClosed: 'Examples ▾',
+        prev: (q, u, r, d, m) => `Roz: ${fmtQty(q)} ${u} × ₹${r} = ₹${d}/din (~₹${m.toLocaleString('en-IN')}/mahina)`
+      },
+      te: {
+        title: 'Dincharya కి స్వాగతం!', sub: 'కేవలం 2 ఎంపికలతో ప్రారంభించండి',
+        langLbl: '1. మీ భాషను ఎంచుకోండి', milkLbl: '2. రోజువారీ పాలు & ధర',
+        qtyLbl: 'పరిమాణం', rateLbl: 'రేటు (₹)', start: 'ప్రారంభించండి →',
+        demoTxt: '👋 డెమో డేటా కనిపిస్తోంది — ఫ్రెష్‌గా ప్రారంభించండి', freshBtn: 'Fresh Start',
+        exOpen: 'దాచు ▴', exClosed: 'Examples ▾',
+        prev: (q, u, r, d, m) => `రోజుకు: ${fmtQty(q)} ${u} × ₹${r} = ₹${d}/రోజు (~₹${m.toLocaleString('en-IN')}/నెల)`
+      }
+    };
+
+    function updateDemoBannerUI() {
+      const p = QS_I18N[state.lang] || QS_I18N.en;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('demoBannerText', p.demoTxt);
+      set('demoFreshStartBtn', p.freshBtn);
+      const togBtn = document.getElementById('toggleCmdChipsBtn');
+      const chipsWrap = document.getElementById('cmdChipsWrap');
+      if (togBtn && chipsWrap) {
+        togBtn.textContent = chipsWrap.classList.contains('hidden') ? p.exClosed : p.exOpen;
+      }
+    }
+
+    (function initV32UX() {
+      // 1. Toggleable Example Chips inside compact Voice bar
+      const togBtn = document.getElementById('toggleCmdChipsBtn');
+      const chipsWrap = document.getElementById('cmdChipsWrap');
+      if (togBtn && chipsWrap) {
+        togBtn.addEventListener('click', () => {
+          const isHidden = chipsWrap.classList.toggle('hidden');
+          const p = QS_I18N[state.lang] || QS_I18N.en;
+          togBtn.textContent = isHidden ? p.exClosed : p.exOpen;
+        });
+      }
+
+      // 2. Demo Data Banner (shows until dismissed or cleared)
+      const demoBanner = document.getElementById('demoDataBanner');
+      if (demoBanner && !localStorage.getItem('dincharya_demo_dismissed')) {
+        demoBanner.classList.remove('hidden');
+      }
+      const dismissBtn = document.getElementById('demoDismissBtn');
+      if (dismissBtn && demoBanner) {
+        dismissBtn.addEventListener('click', () => {
+          demoBanner.classList.add('hidden');
+          localStorage.setItem('dincharya_demo_dismissed', '1');
+        });
+      }
+      const freshBtn = document.getElementById('demoFreshStartBtn');
+      if (freshBtn) {
+        freshBtn.addEventListener('click', () => {
+          state.entries = {};
+          state.payments = [];
+          state.notes = [];
+          state.services = [];
+          localStorage.setItem('dincharya_demo_dismissed', '1');
+          if (demoBanner) demoBanner.classList.add('hidden');
+          saveState();
+          renderAll();
+          const freshMsg = {
+            en: 'Fresh Start ready! Demo data cleared.',
+            hi: 'Fresh Start हो गया! डेमो डेटा हटा दिया गया।',
+            hinglish: 'Fresh Start ready! Demo data hata diya gaya.',
+            te: 'Fresh Start సిద్ధంగా ఉంది! డెమో డేటా క్లియర్ అయింది.'
+          };
+          showToast(freshMsg[state.lang] || freshMsg.en);
+        });
+      }
+
+      // v32: Default language = English, 7-step Onboarding Guide kept intact.
+      updateDemoBannerUI();
     })();
 
   </script>
