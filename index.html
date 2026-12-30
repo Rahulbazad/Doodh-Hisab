@@ -10889,7 +10889,7 @@
 
   
     // ===== v52: 32 Curated Accent Color Themes + Search + Custom Color Picker =====
-    const COLOR_THEMES_V52 = [
+    var COLOR_THEMES_V52 = [
       // Fresh — Teal & Aqua
       { id: 'teal',      name: 'Teal',         cat: 'fresh',   tags: 'default aqua clean calm green blue',   hdr: '#115e59', pri: '#0f766e', hov: '#115e59', txt: '#0f766e', dkTxt: '#5eead4', bg: '#f0fdfa', dkBg: 'rgba(20,184,166,0.20)', bd: '#99f6e4', dkBd: 'rgba(94,234,212,0.35)' },
       { id: 'cyan',      name: 'Cyan',         cat: 'fresh',   tags: 'aqua bright fresh water blue',         hdr: '#155e75', pri: '#0891b2', hov: '#0e7490', txt: '#0e7490', dkTxt: '#67e8f9', bg: '#ecfeff', dkBg: 'rgba(6,182,212,0.22)',  bd: '#a5f3fc', dkBd: 'rgba(103,232,249,0.35)' },
@@ -10973,7 +10973,7 @@
       };
     }
 
-    let _colorCatFilter = 'all';
+    var _colorCatFilter = 'all';
 
     // v53: Per-role accent theme storage (separate theme for Customer vs Vendor)
     function getActiveAccentRole() {
@@ -11010,7 +11010,8 @@
       if (themeId === 'custom') {
         return buildCustomThemePalette(getRoleCustomHex(r));
       }
-      return COLOR_THEMES_V52.find(x => x.id === themeId) || COLOR_THEMES_V52[0];
+      const list = Array.isArray(COLOR_THEMES_V52) ? COLOR_THEMES_V52 : [];
+      return list.find(x => x.id === themeId) || list[0] || { id: 'teal', name: 'Teal', hdr: '#115e59', pri: '#0f766e', hov: '#115e59', txt: '#0f766e', dkTxt: '#5eead4', bg: '#f0fdfa', dkBg: 'rgba(20,184,166,0.20)', bd: '#99f6e4', dkBd: 'rgba(94,234,212,0.35)' };
     }
 
     function applyAccentTheme(themeId, customHexOverride, targetRole) {
@@ -11062,6 +11063,7 @@
     }
 
     function syncAccentThemeForCurrentRole() {
+      if (!Array.isArray(window.COLOR_THEMES_V52 || COLOR_THEMES_V52)) return;
       const role = getActiveAccentRole();
       applyAccentTheme(getRoleAccentThemeId(role), null, role);
     }
@@ -11070,10 +11072,12 @@
       const grid = document.getElementById('colorThemeGrid');
       const empty = document.getElementById('colorSearchEmpty');
       if (!grid) return;
+      if (!Array.isArray(COLOR_THEMES_V52)) return;
+      const catFilter = _colorCatFilter || 'all';
       const q = (document.getElementById('colorSearchInput')?.value || '').trim().toLowerCase();
       const activeId = getRoleAccentThemeId(getActiveAccentRole());
       const filtered = COLOR_THEMES_V52.filter(t => {
-        const catOk = _colorCatFilter === 'all' || t.cat === _colorCatFilter;
+        const catOk = catFilter === 'all' || t.cat === catFilter;
         if (!catOk) return false;
         if (!q) return true;
         return `${t.name} ${t.cat} ${t.tags}`.toLowerCase().includes(q);
