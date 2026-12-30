@@ -818,7 +818,7 @@
         <!-- Language Switcher Card (4 Languages) -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
           <div>
-            <h2 id="setLangTitle" class="text-sm font-bold text-slate-900">भाषा / Language / భాష</h2>
+            <div class="flex items-center justify-between gap-2"><h2 id="setLangTitle" class="text-sm font-bold text-slate-900">भाषा / Language / భాష</h2><button type="button" data-settings-info="lang" class="settings-info-btn w-6 h-6 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></div>
             <p id="setLangSub" class="text-[11px] text-slate-500">हिंदी, English, Hinglish या తెలుగు चुनें</p>
           </div>
           <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-4 gap-1">
@@ -832,7 +832,7 @@
         <!-- Theme Switcher Card (Normal / Dark) -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
           <div>
-            <h2 id="setThemeTitle" class="text-sm font-bold text-slate-900">थीम / Theme</h2>
+            <div class="flex items-center justify-between gap-2"><h2 id="setThemeTitle" class="text-sm font-bold text-slate-900">थीम / Theme</h2><button type="button" data-settings-info="theme" class="settings-info-btn w-6 h-6 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></div>
             <p id="setThemeSub" class="text-[11px] text-slate-500">नॉर्मल (Light) या डार्क थीम चुनें</p>
           </div>
           <div class="bg-slate-100 p-1 rounded-xl flex gap-1 shrink-0">
@@ -845,7 +845,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <h2 id="setOnboardTitle" class="text-sm font-bold text-slate-900">Onboarding Guide / कैसे यूज़ करें</h2>
+              <div class="flex items-center justify-between gap-2"><h2 id="setOnboardTitle" class="text-sm font-bold text-slate-900">Onboarding Guide / कैसे यूज़ करें</h2><button type="button" data-settings-info="guide" class="settings-info-btn w-6 h-6 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></div>
               <p id="setOnboardSub" class="text-[11px] text-slate-500">ऐप खुलने पर स्टेप-बाय-स्टेप गाइड दिखाएं</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -861,10 +861,7 @@
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div>
-            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="milk" class="w-4 h-4 text-teal-600"></i>
-              <span id="setBaselineTitle">रोज़ का दूध सेटअप</span>
-            </h2>
+            <div class="flex items-center justify-between gap-2"><h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i data-lucide="milk" class="w-4 h-4 text-teal-600"></i><span id="setBaselineTitle">रोज़ का दूध सेटअप</span></h2><button type="button" data-settings-info="baseline" class="settings-info-btn w-6 h-6 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></div>
             <p id="setBaselineSub" class="text-[10px] text-slate-500 mt-0.5">एक बार भरें — Today पेज हर दिन यही अपने-आप भरेगा</p>
           </div>
 
@@ -951,10 +948,7 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <i data-lucide="clock-4" class="w-4 h-4 text-indigo-600"></i>
-            <span id="setCheckinTitle">फ़्लेक्सिबल चेक-इन और शांत समय</span>
-          </h2>
+          <div class="flex items-center justify-between gap-2"><h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i data-lucide="clock-4" class="w-4 h-4 text-indigo-600"></i><span id="setCheckinTitle">फ़्लेक्सिबल चेक-इन और शांत समय</span></h2><button type="button" data-settings-info="checkin" class="settings-info-btn w-6 h-6 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></div>
           <div class="space-y-2 text-xs" id="checkinWindowsList"></div>
 
           <!-- v22: Once-a-Day Change Check ("Any change today?" Yes / No) -->
@@ -1008,7 +1002,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 id="setContactsTitle" class="text-sm font-bold text-slate-900">संपर्क जानकारी (Dynamic Contacts)</h2>
+              <div class="flex items-center gap-1.5"><h2 id="setContactsTitle" class="text-sm font-bold text-slate-900">संपर्क जानकारी (Dynamic Contacts)</h2><button type="button" data-settings-info="contacts" class="settings-info-btn w-6 h-6 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button></div>
               <p id="setContactsSub" class="text-[10px] text-slate-500">पार्टनर, दूधवाला या कस्टम रोल जोड़ें / एडिट / डिलीट करें</p>
             </div>
             <button type="button" id="openAddContactBtn" class="shrink-0 bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition">+ जोड़ें</button>
@@ -1059,6 +1053,10 @@
 
         <!-- Sub-Pages Quick Links -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100 overflow-hidden">
+          <div class="px-4 py-2 bg-slate-50 flex items-center justify-between gap-2">
+            <span id="setMorePagesLbl" class="text-[11px] font-bold text-slate-600 uppercase tracking-wide">More Tools & Manual</span>
+            <button type="button" data-settings-info="more" class="settings-info-btn w-6 h-6 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700 border border-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Info"><i data-lucide="info" class="w-3.5 h-3.5"></i></button>
+          </div>
           <button id="openManualPageBtn" class="w-full px-4 py-3 flex items-center justify-between hover:bg-indigo-50/70 text-left transition">
             <span class="flex items-center gap-2.5 text-left">
               <i data-lucide="book-marked" class="w-4 h-4 text-indigo-600 shrink-0"></i>
@@ -1558,6 +1556,42 @@
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" id="dailyAskNoBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 rounded-xl transition">नहीं, ठीक है</button>
           <button type="button" id="dailyAskYesBtn" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-3 rounded-xl transition">हाँ, बदलाव करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- v24: SETTINGS SECTION INFO MODAL -->
+    <div id="settingsInfoModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 shadow-2xl border border-slate-200">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center shrink-0">
+              <i data-lucide="info" class="w-4 h-4"></i>
+            </div>
+            <h3 id="settingsInfoTitle" class="text-sm font-bold text-slate-900">Section Info</h3>
+          </div>
+          <button type="button" id="settingsInfoCloseBtn" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600" aria-label="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="settingsInfoBody" class="text-xs text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-2xl p-3.5"></p>
+        <button type="button" id="settingsInfoOkBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 rounded-xl transition">OK</button>
+      </div>
+    </div>
+
+    <!-- v24: EXIT CONFIRMATION MODAL (ON BACK FROM HOME) -->
+    <div id="exitConfirmModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="modal-sheet bg-white w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-2xl border border-slate-200 text-center">
+        <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
+          <i data-lucide="log-out" class="w-5 h-5"></i>
+        </div>
+        <div class="space-y-1">
+          <h3 id="exitModalTitle" class="text-sm font-bold text-slate-900">ऐप बंद करें?</h3>
+          <p id="exitModalSub" class="text-xs text-slate-500">क्या आप वाकई इस ऐप से बाहर निकलना चाहते हैं?</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="exitStayBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">यहीं रहें</button>
+          <button type="button" id="exitLeaveBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl transition">बाहर निकलें</button>
         </div>
       </div>
     </div>
@@ -6007,6 +6041,179 @@
       };
     }
     setTimeout(applySettingsExtraI18n, 60);
+
+  
+    // =========================================================================
+    // v24: SETTINGS INFO (i) ICONS + STEP-BY-STEP BACK STACK & EXIT POPUP
+    // =========================================================================
+    const SETTINGS_INFO_DATA = {
+      hi: {
+        lang: { t: 'भाषा (Language)', b: 'यहाँ से पूरे ऐप की भाषा हिंदी, English, Hinglish या తెలుగు में बदल सकते हैं। मेनू, सेटिंग्स, बिल और मैनुअल सब उसी भाषा में बदल जाएँगे।' },
+        theme: { t: 'थीम (Light / Dark)', b: 'रात में आँखों को आराम देने के लिए Dark थीम और दिन में नॉर्मल Light थीम चुनें। आपकी पसंद फ़ोन में सेव रहती है।' },
+        guide: { t: 'Onboarding Guide', b: 'ऐप खोलने पर 7-स्टेप की आसान गाइड दिखानी हो या नहीं, यहाँ से ऑन/ऑफ करें और "गाइड अभी खोलें" से कभी भी दोबारा देखें।' },
+        baseline: { t: 'रोज़ का दूध सेटअप', b: 'अपना रोज़ का नॉर्मल दूध (मात्रा, यूनिट, रेट) और AM/PM स्प्लिट एक बार भरें। "Silent Auto-Fill" ऑन रहने पर बिना पूछे हर दिन वही मात्रा अपने-आप जुड़ जाती है।' },
+        checkin: { t: 'चेक-इन, Daily Prompt और DND', b: 'तय समय पर ऐप एक बार पूछेगी कि "क्या आज दूध में कोई बदलाव करना है?"। Do Not Disturb (DND — जैसे रात 22:00 से सुबह 06:00) के दौरान कोई अलर्ट नहीं आएगा।' },
+        contacts: { t: 'Dynamic Contacts', b: 'Partner, दूधवाला, Family या किसी भी कस्टम रोल के कितने भी कॉन्टैक्ट्स जोड़ें, एडिट करें या डिलीट करें। यही कॉन्टैक्ट्स Partner मैसेज और Bill WhatsApp में इस्तेमाल होते हैं।' },
+        more: { t: 'Additional Tools & Manual', b: 'यहाँ से पूरा Step-by-Step App Manual, Mid-Month Rate Revision, Vacation Auto-Pause और Backup/Restore पेज एक टैप में खुलते हैं।' },
+        exitTitle: 'ऐप बंद करें?', exitSub: 'क्या आप वाकई इस ऐप से बाहर निकलना चाहते हैं?', stay: 'यहीं रहें', leave: 'बाहर निकलें', ok: 'ठीक है'
+      },
+      en: {
+        lang: { t: 'Language', b: 'Switch the entire app between Hindi, English, Hinglish, and Telugu. All screens, menus, bills, and the manual update immediately.' },
+        theme: { t: 'Theme (Light / Dark)', b: 'Pick Normal (Light) for daytime or Dark mode for comfortable night reading. Your choice is saved locally.' },
+        guide: { t: 'Onboarding Guide', b: 'Control whether the 7-step welcome walkthrough appears on startup, or launch it anytime with one tap.' },
+        baseline: { t: 'Daily Milk Setup', b: 'Set your regular daily milk quantity, unit, rate, and AM/PM split once. With Silent Auto-Fill ON, it logs automatically every day without asking.' },
+        checkin: { t: 'Check-In, Daily Prompt & DND', b: 'Pick a time for the once-a-day "Any change today?" prompt. During Do Not Disturb (e.g. 22:00–06:00), zero alerts or notifications are shown.' },
+        contacts: { t: 'Dynamic Contacts', b: 'Add, edit, or delete multiple contacts (Partner, Milkman, Family, or any custom role). Used across Partner Quick Message and Bill sharing.' },
+        more: { t: 'Additional Tools & Manual', b: 'Quickly open the full searchable App Manual, Mid-Month Rate Revision, Vacation Auto-Pause, and Backup/Restore pages.' },
+        exitTitle: 'Exit App?', exitSub: 'Are you sure you want to leave Dincharya Assistant?', stay: 'Stay', leave: 'Exit', ok: 'Got it'
+      },
+      hinglish: {
+        lang: { t: 'Language', b: 'Yahan se poora app Hindi, English, Hinglish ya Telugu mein switch karein. Saare pages, bills aur manual usi language mein badal jayenge.' },
+        theme: { t: 'Theme (Light / Dark)', b: 'Din ke liye Normal (Light) ya raat ke liye Dark theme chunein. Aapki choice phone mein saved rehti hai.' },
+        guide: { t: 'Onboarding Guide', b: 'Startup pe 7-step guide dikhani hai ya nahi, yahan se ON/OFF karein ya abhi khol kar dekhein.' },
+        baseline: { t: 'Roz ka Doodh Setup', b: 'Apni daily milk qty, unit, rate aur AM/PM split ek baar set karein. Silent Auto-Fill ON ho to bina puche roz auto-entry judti rahegi.' },
+        checkin: { t: 'Check-In, Daily Prompt & DND', b: 'Set kiye time pe app roz ek baar puchti hai: "Kya aaj doodh mein badlav karna hai?". DND hours (e.g. 22:00–06:00) mein koi alert nahi aata.' },
+        contacts: { t: 'Dynamic Contacts', b: 'Partner, Doodhwala, Family ya custom role ke multiple contacts add/edit/delete karein. Yahi contacts Partner message aur Bill share mein kaam aate hain.' },
+        more: { t: 'Additional Tools & Manual', b: 'Full Step-by-Step App Manual, Mid-Month Rate Revision, Vacation Auto-Pause aur Backup/Restore pages yahan se khulte hain.' },
+        exitTitle: 'App Band Karein?', exitSub: 'Kya aap waakai app se bahar nikalna chahte hain?', stay: 'Yahi Rahein', leave: 'Exit Karein', ok: 'Theek hai'
+      },
+      te: {
+        lang: { t: 'భాష (Language)', b: 'యాప్ మొత్తాన్ని हिंदी, English, Hinglish లేదా తెలుగు లోకి మార్చండి.' },
+        theme: { t: 'థీమ్ (Light / Dark)', b: 'పగలు Light మరియు రాత్రి Dark థీమ్ ఎంచుకోండి.' },
+        guide: { t: 'Onboarding Guide', b: '7-స్టెప్ గైడ్‌ను ప్రారంభంలో చూపాలో లేదో సెట్ చేయండి.' },
+        baseline: { t: 'రోజువారీ పాల సెటప్', b: 'రోజువారీ పాలు, రేటు మరియు AM/PM ఒక్కసారి సెట్ చేయండి. Silent Auto-Fill ఆన్‌లో ఉంటే ఆటోగా నమోదవుతుంది.' },
+        checkin: { t: 'చెక్-ఇన్, Prompt & DND', b: 'రోజుకు ఒకసారి మార్పు అడిగే సమయం మరియు అలర్ట్స్ రాకూడని DND సమయం సెట్ చేయండి.' },
+        contacts: { t: 'డైనమిక్ కాంటాక్ట్స్', b: 'పార్ట్‌నర్, పాలవారు లేదా కస్టమ్ రోల్స్‌ను జోడించండి, ఎడిట్ చేయండి లేదా డిలీట్ చేయండి.' },
+        more: { t: 'Additional Tools & Manual', b: 'App Manual, Rate Revision, Vacation Pause మరియు Backup పేజీలకు త్వరగా వెళ్ళండి.' },
+        exitTitle: 'యాప్ మూసివేయాలా?', exitSub: 'మీరు నిజంగా బయటకు వెళ్లాలనుకుంటున్నారా?', stay: 'ఇక్కడే ఉండండి', leave: 'బయటకు వెళ్ళు', ok: 'సరే'
+      }
+    };
+
+    function openSettingsInfoModal(key) {
+      const pack = SETTINGS_INFO_DATA[state.lang] || SETTINGS_INFO_DATA.hi;
+      const item = pack[key];
+      if (!item) return;
+      document.getElementById('settingsInfoTitle').textContent = item.t;
+      document.getElementById('settingsInfoBody').textContent = item.b;
+      document.getElementById('settingsInfoOkBtn').textContent = pack.ok || 'OK';
+      document.getElementById('settingsInfoModal').classList.add('open');
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    function closeSettingsInfoModal() {
+      const m = document.getElementById('settingsInfoModal');
+      if (m) m.classList.remove('open');
+    }
+
+    // Step-by-step navigation history stack & Exit Confirmation on Back from root
+    let navStack = ['home'];
+    let isHandlingPopState = false;
+    let allowRealExit = false;
+
+    function pushHistoryMarker(pageId) {
+      try {
+        history.pushState({ dincharyaPage: pageId, depth: navStack.length }, '');
+      } catch (e) {}
+    }
+
+    function getTopOpenOverlay() {
+      const drawer = document.getElementById('drawerBackdrop');
+      if (drawer && drawer.classList.contains('open')) return { type: 'drawer', el: drawer };
+      const modals = ['exitConfirmModal', 'settingsInfoModal', 'dailyChangeAskModal', 'noteViewModal', 'svcAdvModal', 'editModal', 'onboardingModal'];
+      for (const id of modals) {
+        const el = document.getElementById(id);
+        if (el && el.classList.contains('open')) return { type: 'modal', id, el };
+      }
+      return null;
+    }
+
+    function showExitConfirmModal() {
+      const pack = SETTINGS_INFO_DATA[state.lang] || SETTINGS_INFO_DATA.hi;
+      document.getElementById('exitModalTitle').textContent = pack.exitTitle;
+      document.getElementById('exitModalSub').textContent = pack.exitSub;
+      document.getElementById('exitStayBtn').textContent = pack.stay;
+      document.getElementById('exitLeaveBtn').textContent = pack.leave;
+      document.getElementById('exitConfirmModal').classList.add('open');
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    function hideExitConfirmModal() {
+      const m = document.getElementById('exitConfirmModal');
+      if (m) m.classList.remove('open');
+    }
+
+    // Wrap switchTab so every page change pushes onto navStack + browser history
+    const _origSwitchTabV24 = switchTab;
+    switchTab = function(t) {
+      const prev = navStack[navStack.length - 1];
+      if (!isHandlingPopState && t && t !== prev) {
+        navStack.push(t);
+        if (navStack.length > 25) navStack.shift();
+        pushHistoryMarker(t);
+      }
+      _origSwitchTabV24(t);
+    };
+
+    window.addEventListener('popstate', () => {
+      if (allowRealExit) return;
+
+      // 1. Close topmost open modal or drawer first
+      const overlay = getTopOpenOverlay();
+      if (overlay) {
+        if (overlay.type === 'drawer' && typeof closeDrawer === 'function') closeDrawer();
+        else if (overlay.id === 'exitConfirmModal') hideExitConfirmModal();
+        else overlay.el.classList.remove('open');
+        pushHistoryMarker(navStack[navStack.length - 1]);
+        return;
+      }
+
+      // 2. Step back one page at a time through navStack
+      if (navStack.length > 1) {
+        navStack.pop();
+        const prevPage = navStack[navStack.length - 1] || 'home';
+        isHandlingPopState = true;
+        _origSwitchTabV24(prevPage);
+        isHandlingPopState = false;
+        pushHistoryMarker(prevPage);
+        return;
+      }
+
+      // 3. At root Home page -> show Exit Confirmation popup instead of closing immediately!
+      showExitConfirmModal();
+      pushHistoryMarker('home');
+    });
+
+    (function initV24InfoAndBackStack() {
+      document.querySelectorAll('[data-settings-info]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          openSettingsInfoModal(btn.dataset.settingsInfo);
+        });
+      });
+
+      const infoClose = document.getElementById('settingsInfoCloseBtn');
+      const infoOk = document.getElementById('settingsInfoOkBtn');
+      const infoModal = document.getElementById('settingsInfoModal');
+      if (infoClose) infoClose.addEventListener('click', closeSettingsInfoModal);
+      if (infoOk) infoOk.addEventListener('click', closeSettingsInfoModal);
+      if (infoModal) infoModal.addEventListener('click', e => { if (e.target.id === 'settingsInfoModal') closeSettingsInfoModal(); });
+
+      const exitStay = document.getElementById('exitStayBtn');
+      const exitLeave = document.getElementById('exitLeaveBtn');
+      const exitModal = document.getElementById('exitConfirmModal');
+      if (exitStay) exitStay.addEventListener('click', hideExitConfirmModal);
+      if (exitModal) exitModal.addEventListener('click', e => { if (e.target.id === 'exitConfirmModal') hideExitConfirmModal(); });
+      if (exitLeave) exitLeave.addEventListener('click', () => {
+        allowRealExit = true;
+        hideExitConfirmModal();
+        history.go(-Math.max(1, history.length - 1));
+        setTimeout(() => { try { window.close(); } catch (e) {} }, 150);
+      });
+
+      // Seed initial history guard entry so first Back press is intercepted cleanly
+      try { history.replaceState({ dincharyaPage: 'home', depth: 0 }, ''); } catch (e) {}
+      pushHistoryMarker('home');
+    })();
 
   </script>
 </body>
