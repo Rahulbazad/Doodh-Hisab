@@ -764,10 +764,29 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-1.5">
-            <button data-tpl="evening" id="tplEveningBtn" class="tpl-btn text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg">शाम को आते समय</button>
-            <button data-tpl="kids" id="tplKidsBtn" class="tpl-btn text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">बच्चों का सामान</button>
-            <button data-tpl="milk" id="tplMilkBtn" class="tpl-btn text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">दूध अपडेट</button>
+          <!-- Dynamic Contact Picker (from Settings Contacts) -->
+          <div class="space-y-1">
+            <label for="partnerContactSelect" class="block text-[11px] font-medium text-slate-500">किसे भेजना है (Select Contact)</label>
+            <select id="partnerContactSelect" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button data-tpl="evening" id="tplEveningBtn" class="tpl-btn text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg">शाम को आते समय</button>
+              <button data-tpl="kids" id="tplKidsBtn" class="tpl-btn text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">बच्चों का सामान</button>
+              <button data-tpl="milk" id="tplMilkBtn" class="tpl-btn text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">दूध अपडेट</button>
+              <button data-tpl="bill" id="tplBillBtn" class="tpl-btn text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">मंथली बिल</button>
+              <button type="button" id="toggleAddTplBtn" class="text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 px-2.5 py-1.5 rounded-lg">+ Custom</button>
+            </div>
+            <div id="customTplList" class="flex flex-wrap gap-1.5"></div>
+            <div id="addCustomTplForm" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+              <input id="customTplNameInput" type="text" placeholder="टेम्पलेट नाम (जैसे: ऑफिस से आते हुए)" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs">
+              <textarea id="customTplBodyInput" rows="2" placeholder="मैसेज ({name}, {milk}, {balance}, {pending} इस्तेमाल कर सकते हैं)" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs"></textarea>
+              <div class="flex gap-1.5">
+                <button type="button" id="saveCustomTplBtn" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-1.5 rounded-lg">Save Template</button>
+                <button type="button" id="cancelCustomTplBtn" class="px-3 bg-slate-200 text-slate-700 text-xs font-semibold py-1.5 rounded-lg">Cancel</button>
+              </div>
+            </div>
           </div>
 
           <label class="flex items-center gap-2 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
@@ -882,6 +901,18 @@
             रोज़: 2 kg × ₹65 = ₹130/दिन (~₹3,900/महीना)
           </div>
 
+          <!-- v22: Silent Auto-Fill Toggle (No Daily Confirmation Needed) -->
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-emerald-900">बिना पूछे रोज़ ऑटो-एंट्री (Silent Auto-Fill)</p>
+              <p class="text-[10px] text-emerald-800">हर दिन डिफ़ॉल्ट दूध अपने-आप जुड़ता रहेगा — सिर्फ़ बदलाव या छुट्टी होने पर बदलें</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="settingSilentAutoFill" type="checkbox" checked class="sr-only peer">
+              <div class="w-10 h-6 bg-slate-300 rounded-full peer peer-checked:bg-emerald-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
+            </label>
+          </div>
+
           <!-- Milk Type Presets -->
           <div class="pt-1">
             <p class="text-[11px] text-slate-500 mb-1.5">दूध का प्रकार (Milk Type Preset)</p>
@@ -926,8 +957,30 @@
           </h2>
           <div class="space-y-2 text-xs" id="checkinWindowsList"></div>
 
+          <!-- v22: Once-a-Day Change Check ("Any change today?" Yes / No) -->
           <div class="border-t border-slate-100 pt-3 space-y-2">
-            <p id="setQuietHeading" class="text-xs font-semibold text-slate-800">शांत समय (Work / Busy Quiet Hours)</p>
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-slate-900">रोज़ एक बार बदलाव पूछें (Daily Change Check)</p>
+                <p class="text-[10px] text-slate-500">"क्या आज दूध में कोई बदलाव करना है?" — नहीं कहने पर डिफ़ॉल्ट चलता रहेगा</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="settingDailyAskEnabled" type="checkbox" checked class="sr-only peer">
+                <div class="w-10 h-6 bg-slate-300 rounded-full peer peer-checked:bg-teal-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 min-w-0">
+                <label for="settingDailyAskTime" class="block text-[10px] text-slate-500 mb-0.5">पूछने का समय</label>
+                <input id="settingDailyAskTime" type="time" value="21:00" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold">
+              </div>
+              <button type="button" id="testDailyAskBtn" class="mt-4 shrink-0 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-bold transition">Test Prompt</button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 space-y-2">
+            <p id="setQuietHeading" class="text-xs font-semibold text-slate-800">Do Not Disturb (DND) — कोई अलर्ट नहीं</p>
+            <p class="text-[10px] text-slate-500">उदाहरण: रात 22:00 से सुबह 06:00 तक कोई भी नोटिफिकेशन या अलर्ट नहीं आएगा।</p>
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label for="quietStart" id="lblQuietStart" class="block text-[11px] text-slate-500 mb-1">शुरू</label>
@@ -939,28 +992,68 @@
               </div>
             </div>
           </div>
+
+          <div class="border-t border-slate-100 pt-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-slate-900">चेक-इन रिमाइंडर नोटिफिकेशन</p>
+              <p id="notifPermStatusText" class="text-[10px] text-slate-500">तय समय पर हिसाब बाकी होने पर हल्का अलर्ट और Pending बैज</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="settingBrowserNotif" type="checkbox" class="sr-only peer">
+              <div class="w-10 h-6 bg-slate-300 rounded-full peer peer-checked:bg-teal-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
+            </label>
+          </div>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-          <h2 id="setContactsTitle" class="text-sm font-bold text-slate-900">संपर्क जानकारी</h2>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <label for="settingPartnerName" id="lblPartnerName" class="block text-[11px] text-slate-500 mb-1">पार्टनर का नाम</label>
-              <input id="settingPartnerName" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+              <h2 id="setContactsTitle" class="text-sm font-bold text-slate-900">संपर्क जानकारी (Dynamic Contacts)</h2>
+              <p class="text-[10px] text-slate-500">पार्टनर, दूधवाला या कस्टम रोल जोड़ें / एडिट / डिलीट करें</p>
             </div>
-            <div>
-              <label for="settingPartnerPhone" id="lblPartnerPhone" class="block text-[11px] text-slate-500 mb-1">पार्टनर नंबर</label>
-              <input id="settingPartnerPhone" type="tel" placeholder="9198XXXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            <button type="button" id="openAddContactBtn" class="shrink-0 bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition">+ जोड़ें</button>
+          </div>
+
+          <!-- Hidden legacy fields kept synced for backward compatibility -->
+          <div class="hidden">
+            <label id="lblPartnerName"></label><input id="settingPartnerName" type="text">
+            <label id="lblPartnerPhone"></label><input id="settingPartnerPhone" type="tel">
+            <label id="lblVendorName"></label><input id="settingVendorName" type="text">
+            <label id="lblVendorPhone"></label><input id="settingVendorPhone" type="tel">
+          </div>
+
+          <!-- Dynamic Contacts Add / Edit Form -->
+          <div id="contactFormBox" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+            <input type="hidden" id="contactEditId">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-500 mb-0.5">रोल / टाइप</label>
+                <select id="contactRoleSelect" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
+                  <option value="Partner">Partner</option>
+                  <option value="Milkman">Milkman / Vendor</option>
+                  <option value="Family">Family</option>
+                  <option value="Emergency">Emergency</option>
+                  <option value="Custom">Custom (खुद लिखें)</option>
+                </select>
+              </div>
+              <div id="contactCustomRoleWrap" class="hidden">
+                <label class="block text-[10px] text-slate-500 mb-0.5">कस्टम रोल</label>
+                <input id="contactCustomRoleInput" type="text" placeholder="जैसे: डॉक्टर, ड्राइवर" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs">
+              </div>
             </div>
-            <div>
-              <label for="settingVendorName" id="lblVendorName" class="block text-[11px] text-slate-500 mb-1">दूधवाले का नाम</label>
-              <input id="settingVendorName" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="contactNameInput" type="text" placeholder="नाम" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs">
+              <input id="contactPhoneInput" type="tel" placeholder="9198XXXXXXXX" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs">
             </div>
-            <div>
-              <label for="settingVendorPhone" id="lblVendorPhone" class="block text-[11px] text-slate-500 mb-1">दूधवाले का नंबर</label>
-              <input id="settingVendorPhone" type="tel" placeholder="9198XXXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+            <input id="contactNoteInput" type="text" placeholder="नोट (optional — जैसे: सुबह वाले दूधवाले)" class="w-full min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs">
+            <div class="flex gap-2">
+              <button type="button" id="saveContactBtn" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2 rounded-lg transition">Save Contact</button>
+              <button type="button" id="cancelContactBtn" class="px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold py-2 rounded-lg transition">Cancel</button>
             </div>
           </div>
+
+          <div id="dynamicContactsList" class="divide-y divide-slate-100"></div>
+
           <button id="saveSettingsBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">सभी सेटिंग्स सेव करें</button>
         </div>
 
@@ -1435,6 +1528,36 @@
           <button type="button" id="noteViewDeleteBtn" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold py-2 rounded-xl flex items-center justify-center gap-1 transition">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Del</span>
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- v22: DAILY CHANGE CHECK POPUP (YES / NO) -->
+    <div id="dailyChangeAskModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl border border-slate-200">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+              <i data-lucide="bell-ring" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wide text-amber-700">Daily Change Check</p>
+              <h3 class="text-sm font-bold text-slate-900">क्या आज दूध में कोई बदलाव करना है?</h3>
+            </div>
+          </div>
+          <button type="button" id="dailyAskCloseBtn" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600" aria-label="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs text-slate-700 leading-relaxed">
+          <p id="dailyAskSummaryText">आज का दूध डिफ़ॉल्ट रूप से जुड़ चुका है।</p>
+          <p class="text-[11px] text-slate-500 mt-1">अगर कोई बदलाव नहीं है, तो <strong>"नहीं, ठीक है"</strong> दबाएँ — वही हिसाब चलता रहेगा।</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="dailyAskNoBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 rounded-xl transition">नहीं, ठीक है</button>
+          <button type="button" id="dailyAskYesBtn" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-3 rounded-xl transition">हाँ, बदलाव करें</button>
         </div>
       </div>
     </div>
@@ -5142,6 +5265,535 @@
       }
 
       setTimeout(updateBaselinePreview, 50);
+    })();
+
+  
+    // =========================================================================
+    // v21: DYNAMIC CONTACTS + PARTNER TEMPLATES + REMINDER NOTIFICATION/BADGE
+    // =========================================================================
+    let selectedPartnerContactId = null;
+    let activeCustomTplId = null;
+
+    function ensureContactsMigrated() {
+      if (!Array.isArray(state.contacts)) state.contacts = [];
+      if (state.contacts.length === 0) {
+        state.contacts.push({
+          id: 'c_partner_default',
+          role: 'Partner',
+          name: state.settings.partnerName || 'Partner',
+          phone: state.settings.partnerPhone || '',
+          note: '',
+          isDefault: true
+        });
+        if (state.settings.vendorName || state.settings.vendorPhone) {
+          state.contacts.push({
+            id: 'c_vendor_default',
+            role: 'Milkman',
+            name: state.settings.vendorName || 'Milkman',
+            phone: state.settings.vendorPhone || '',
+            note: '',
+            isDefault: false
+          });
+        }
+        saveState();
+      }
+      if (!Array.isArray(state.customTemplates)) state.customTemplates = [];
+    }
+
+    function syncLegacyContactsToSettings() {
+      ensureContactsMigrated();
+      const partner = state.contacts.find(c => c.role === 'Partner') || state.contacts[0];
+      const vendor = state.contacts.find(c => c.role === 'Milkman' || c.role === 'Milkman / Vendor');
+      if (partner) {
+        state.settings.partnerName = partner.name || 'Partner';
+        state.settings.partnerPhone = partner.phone || '';
+        const pn = document.getElementById('settingPartnerName');
+        const pp = document.getElementById('settingPartnerPhone');
+        if (pn) pn.value = state.settings.partnerName;
+        if (pp) pp.value = state.settings.partnerPhone;
+      }
+      if (vendor) {
+        state.settings.vendorName = vendor.name || '';
+        state.settings.vendorPhone = vendor.phone || '';
+        const vn = document.getElementById('settingVendorName');
+        const vp = document.getElementById('settingVendorPhone');
+        if (vn) vn.value = state.settings.vendorName;
+        if (vp) vp.value = state.settings.vendorPhone;
+      }
+    }
+
+    function getSelectedPartnerContact() {
+      ensureContactsMigrated();
+      return state.contacts.find(c => String(c.id) === String(selectedPartnerContactId))
+        || state.contacts.find(c => c.role === 'Partner')
+        || state.contacts[0];
+    }
+
+    function renderDynamicContacts() {
+      ensureContactsMigrated();
+      const list = document.getElementById('dynamicContactsList');
+      if (list) {
+        list.innerHTML = state.contacts.map(c => {
+          const digits = (c.phone || '').replace(/[^\d]/g, '');
+          const badgeCls = c.role === 'Partner'
+            ? 'bg-emerald-100 text-emerald-800'
+            : (c.role === 'Milkman' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-800');
+          return `
+            <div class="py-2.5 flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${escapeHtml(c.role || 'Other')}</span>
+                  <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(c.name || '-')}</span>
+                  ${c.isDefault ? '<span class="text-[9px] text-teal-700 font-semibold">★ Default</span>' : ''}
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(c.phone || 'No number')}${c.note ? ' • ' + escapeHtml(c.note) : ''}</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                ${digits ? `<a href="tel:${digits}" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700" aria-label="Call"><i data-lucide="phone" class="w-3.5 h-3.5"></i></a>` : ''}
+                ${digits ? `<a href="https://wa.me/${digits}" target="_blank" rel="noopener" class="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></a>` : ''}
+                <button type="button" data-edit-contact="${c.id}" class="p-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700" aria-label="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                ${state.contacts.length > 1 && !c.isDefault ? `<button type="button" data-del-contact="${c.id}" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700" aria-label="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+
+        list.querySelectorAll('[data-edit-contact]').forEach(btn => {
+          btn.addEventListener('click', () => openContactForm(btn.dataset.editContact));
+        });
+        list.querySelectorAll('[data-del-contact]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delContact;
+            state.contacts = state.contacts.filter(c => String(c.id) !== String(id));
+            syncLegacyContactsToSettings();
+            saveState();
+            renderDynamicContacts();
+            renderPartnerContactSelect();
+            showToast('Contact deleted');
+          });
+        });
+      }
+      renderPartnerContactSelect();
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    function openContactForm(editId = '') {
+      const box = document.getElementById('contactFormBox');
+      if (!box) return;
+      document.getElementById('contactEditId').value = editId || '';
+      const roleSel = document.getElementById('contactRoleSelect');
+      const customWrap = document.getElementById('contactCustomRoleWrap');
+      const customInp = document.getElementById('contactCustomRoleInput');
+      const nameInp = document.getElementById('contactNameInput');
+      const phoneInp = document.getElementById('contactPhoneInput');
+      const noteInp = document.getElementById('contactNoteInput');
+
+      if (editId) {
+        const c = state.contacts.find(x => String(x.id) === String(editId));
+        if (!c) return;
+        const stdRoles = ['Partner', 'Milkman', 'Family', 'Emergency'];
+        if (stdRoles.includes(c.role)) {
+          roleSel.value = c.role;
+          customWrap.classList.add('hidden');
+          customInp.value = '';
+        } else {
+          roleSel.value = 'Custom';
+          customWrap.classList.remove('hidden');
+          customInp.value = c.role || '';
+        }
+        nameInp.value = c.name || '';
+        phoneInp.value = c.phone || '';
+        noteInp.value = c.note || '';
+      } else {
+        roleSel.value = 'Family';
+        customWrap.classList.add('hidden');
+        customInp.value = '';
+        nameInp.value = '';
+        phoneInp.value = '';
+        noteInp.value = '';
+      }
+      box.classList.remove('hidden');
+      nameInp.focus();
+    }
+
+    function renderPartnerContactSelect() {
+      const sel = document.getElementById('partnerContactSelect');
+      if (!sel) return;
+      ensureContactsMigrated();
+      const current = selectedPartnerContactId || (state.contacts.find(c => c.role === 'Partner') || state.contacts[0])?.id;
+      sel.innerHTML = state.contacts.map(c =>
+        `<option value="${c.id}" ${String(c.id) === String(current) ? 'selected' : ''}>${escapeHtml(c.name || 'Unnamed')} (${escapeHtml(c.role || 'Other')})${c.phone ? ' • ' + escapeHtml(c.phone) : ''}</option>`
+      ).join('');
+      selectedPartnerContactId = sel.value;
+    }
+
+    function renderCustomTemplates() {
+      const wrap = document.getElementById('customTplList');
+      if (!wrap) return;
+      ensureContactsMigrated();
+      wrap.innerHTML = state.customTemplates.map(t => `
+        <span class="inline-flex items-center gap-1 rounded-lg border ${String(activeCustomTplId) === String(t.id) ? 'bg-indigo-100 border-indigo-300 text-indigo-900 font-bold' : 'bg-slate-50 border-slate-200 text-slate-700'} px-2 py-1 text-[11px]">
+          <button type="button" data-use-ctpl="${t.id}">${escapeHtml(t.name)}</button>
+          <button type="button" data-del-ctpl="${t.id}" class="text-rose-500 hover:text-rose-700 leading-none">×</button>
+        </span>`).join('');
+      wrap.querySelectorAll('[data-use-ctpl]').forEach(b => {
+        b.addEventListener('click', () => {
+          activeCustomTplId = b.dataset.useCtpl;
+          partnerTpl = 'custom';
+          renderCustomTemplates();
+          composePartnerMessage();
+        });
+      });
+      wrap.querySelectorAll('[data-del-ctpl]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.customTemplates = state.customTemplates.filter(x => String(x.id) !== String(b.dataset.delCtpl));
+          if (String(activeCustomTplId) === String(b.dataset.delCtpl)) { activeCustomTplId = null; partnerTpl = 'evening'; }
+          saveState();
+          renderCustomTemplates();
+          composePartnerMessage();
+        });
+      });
+    }
+
+    // Override composePartnerMessage & updatePartnerLinks to use Dynamic Contacts + Bill/Custom Templates
+    const _origComposePartnerMessage = composePartnerMessage;
+    composePartnerMessage = function() {
+      ensureContactsMigrated();
+      const contact = getSelectedPartnerContact();
+      const name = (contact && contact.name) || state.settings.partnerName || T().partnerMiniTitle;
+      const pending = state.notes.filter(n => !n.done);
+      const te = state.entries[TODAY_STR];
+      const milkTxt = te ? (te.qty === 0 ? 'No milk today' : `${fmtQty(te.qty)} ${state.settings.unit}`) : `${fmtQty(state.settings.defaultQty)} ${state.settings.unit} (default)`;
+      const st = getMonthStats(viewYear, viewMonth);
+      const balTxt = fmtMoney(st.balance);
+      const pendTxt = pending.length ? pending.map(n => `• ${n.text}`).join('\n') : '(No pending items)';
+
+      if (partnerTpl === 'custom' && activeCustomTplId) {
+        const ct = state.customTemplates.find(x => String(x.id) === String(activeCustomTplId));
+        if (ct) {
+          const out = (ct.body || '')
+            .replace(/\{name\}/gi, name)
+            .replace(/\{milk\}/gi, milkTxt)
+            .replace(/\{balance\}/gi, balTxt)
+            .replace(/\{pending\}/gi, pendTxt);
+          document.getElementById('partnerMsgBox').value = out;
+          updatePartnerLinks();
+          return;
+        }
+      }
+      if (partnerTpl === 'bill') {
+        const mName = T().months[viewMonth];
+        document.getElementById('partnerMsgBox').value = `${name}, ${mName} ${viewYear} milk update:\n• Qty: ${fmtQty(st.totalQty)} ${state.settings.unit}\n• Total Bill: ${fmtMoney(st.totalBill)}\n• Paid: ${fmtMoney(st.paidTotal)}\n• Balance: ${balTxt}`;
+        updatePartnerLinks();
+        return;
+      }
+      _origComposePartnerMessage();
+      // Swap default partner name with selected dynamic contact name if different
+      if (contact && contact.name && state.settings.partnerName && contact.name !== state.settings.partnerName) {
+        const box = document.getElementById('partnerMsgBox');
+        if (box) box.value = box.value.replace(state.settings.partnerName, contact.name);
+      }
+      updatePartnerLinks();
+    };
+
+    updatePartnerLinks = function() {
+      const msg = document.getElementById('partnerMsgBox').value;
+      const contact = getSelectedPartnerContact();
+      const rawPhone = (contact && contact.phone) || state.settings.partnerPhone || '';
+      const phone = rawPhone.replace(/[^\d]/g, '');
+      document.getElementById('partnerWaBtn').href = `${phone ? `https://wa.me/${phone}` : 'https://wa.me/'}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('partnerSmsBtn').href = `sms:${phone}?body=${encodeURIComponent(msg)}`;
+      const lbl = document.getElementById('partnerTargetLabel');
+      if (lbl && contact) lbl.textContent = `${contact.name} (${contact.role})${contact.phone ? ' • ' + contact.phone : ''}`;
+    };
+
+    // Pending Check-In Badge & Gentle Browser Reminder Notification
+    function checkPendingCheckInAndNotify() {
+      const loggedToday = Boolean(state.entries[TODAY_STR]);
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+
+      const qStart = state.settings.quietStart || '10:00';
+      const qEnd = state.settings.quietEnd || '18:00';
+      const toMin = t => { const [h, m] = (t || '00:00').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+      const qs = toMin(qStart), qe = toMin(qEnd);
+      const inQuiet = qs <= qe ? (curMin >= qs && curMin <= qe) : (curMin >= qs || curMin <= qe);
+
+      const passedWin = (state.settings.checkInWindows || []).find(w => w.enabled && curMin >= toMin(w.time));
+      const badge = document.getElementById('todayStatusBadge');
+      if (badge && !loggedToday && passedWin) {
+        badge.textContent = state.lang === 'en' ? '⏰ Pending Check-In' : '⏰ Pending Check-In';
+        badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 cursor-pointer';
+        badge.onclick = () => showNotificationBanner();
+      }
+
+      if (state.settings.browserNotif && !loggedToday && passedWin && !inQuiet && 'Notification' in window && Notification.permission === 'granted') {
+        const lastKey = `dincharya_notif_${TODAY_STR}_${passedWin.id}`;
+        if (!localStorage.getItem(lastKey)) {
+          localStorage.setItem(lastKey, '1');
+          try {
+            new Notification('Dincharya Check-In Reminder', {
+              body: state.lang === 'en' ? 'Time to log today’s milk & home updates.' : 'आज का दूध और हिसाब दर्ज करने का समय हो गया है।'
+            });
+          } catch (e) {}
+        }
+      }
+    }
+
+    (function initV21Features() {
+      ensureContactsMigrated();
+      syncLegacyContactsToSettings();
+      renderDynamicContacts();
+      renderCustomTemplates();
+
+      const addBtn = document.getElementById('openAddContactBtn');
+      if (addBtn) addBtn.addEventListener('click', () => openContactForm(''));
+      const cancelBtn = document.getElementById('cancelContactBtn');
+      if (cancelBtn) cancelBtn.addEventListener('click', () => document.getElementById('contactFormBox').classList.add('hidden'));
+      const roleSel = document.getElementById('contactRoleSelect');
+      if (roleSel) roleSel.addEventListener('change', () => {
+        document.getElementById('contactCustomRoleWrap').classList.toggle('hidden', roleSel.value !== 'Custom');
+      });
+
+      const saveContactBtn = document.getElementById('saveContactBtn');
+      if (saveContactBtn) saveContactBtn.addEventListener('click', () => {
+        const editId = document.getElementById('contactEditId').value;
+        const roleVal = roleSel.value === 'Custom'
+          ? (document.getElementById('contactCustomRoleInput').value.trim() || 'Other')
+          : roleSel.value;
+        const name = document.getElementById('contactNameInput').value.trim();
+        const phone = document.getElementById('contactPhoneInput').value.trim();
+        const note = document.getElementById('contactNoteInput').value.trim();
+        if (!name) { showToast('कृपया नाम दर्ज करें'); return; }
+
+        if (editId) {
+          const c = state.contacts.find(x => String(x.id) === String(editId));
+          if (c) { c.role = roleVal; c.name = name; c.phone = phone; c.note = note; }
+        } else {
+          state.contacts.push({ id: 'c_' + Date.now(), role: roleVal, name, phone, note, isDefault: false });
+        }
+        syncLegacyContactsToSettings();
+        saveState();
+        document.getElementById('contactFormBox').classList.add('hidden');
+        renderDynamicContacts();
+        composePartnerMessage();
+        showToast(editId ? 'Contact updated!' : 'Contact added!');
+      });
+
+      const pSel = document.getElementById('partnerContactSelect');
+      if (pSel) pSel.addEventListener('change', () => {
+        selectedPartnerContactId = pSel.value;
+        composePartnerMessage();
+      });
+
+      const tplBillBtn = document.getElementById('tplBillBtn');
+      if (tplBillBtn) tplBillBtn.addEventListener('click', () => {
+        activeCustomTplId = null;
+        partnerTpl = 'bill';
+        renderCustomTemplates();
+        composePartnerMessage();
+      });
+
+      const toggleAddTplBtn = document.getElementById('toggleAddTplBtn');
+      if (toggleAddTplBtn) toggleAddTplBtn.addEventListener('click', () => {
+        document.getElementById('addCustomTplForm').classList.toggle('hidden');
+      });
+      const cancelTplBtn = document.getElementById('cancelCustomTplBtn');
+      if (cancelTplBtn) cancelTplBtn.addEventListener('click', () => {
+        document.getElementById('addCustomTplForm').classList.add('hidden');
+      });
+      const saveTplBtn = document.getElementById('saveCustomTplBtn');
+      if (saveTplBtn) saveTplBtn.addEventListener('click', () => {
+        const name = document.getElementById('customTplNameInput').value.trim();
+        const body = document.getElementById('customTplBodyInput').value.trim();
+        if (!name || !body) { showToast('Name & message required'); return; }
+        const id = 'tpl_' + Date.now();
+        state.customTemplates.push({ id, name, body });
+        activeCustomTplId = id;
+        partnerTpl = 'custom';
+        saveState();
+        document.getElementById('customTplNameInput').value = '';
+        document.getElementById('customTplBodyInput').value = '';
+        document.getElementById('addCustomTplForm').classList.add('hidden');
+        renderCustomTemplates();
+        composePartnerMessage();
+        showToast('Template saved!');
+      });
+
+      const notifChk = document.getElementById('settingBrowserNotif');
+      const notifStatus = document.getElementById('notifPermStatusText');
+      if (notifChk) {
+        notifChk.checked = Boolean(state.settings.browserNotif);
+        notifChk.addEventListener('change', async () => {
+          if (notifChk.checked && 'Notification' in window) {
+            const perm = await Notification.requestPermission();
+            if (perm !== 'granted') {
+              notifChk.checked = false;
+              state.settings.browserNotif = false;
+              if (notifStatus) notifStatus.textContent = 'ब्राउज़र ने नोटिफिकेशन की अनुमति नहीं दी (Pending बैज फिर भी दिखेगा)';
+              saveState();
+              return;
+            }
+          }
+          state.settings.browserNotif = notifChk.checked;
+          saveState();
+          checkPendingCheckInAndNotify();
+          showToast(notifChk.checked ? 'Reminder notifications ON' : 'Reminder notifications OFF');
+        });
+      }
+
+      checkPendingCheckInAndNotify();
+      setInterval(checkPendingCheckInAndNotify, 60000);
+    })();
+
+  
+    // =========================================================================
+    // v22: SILENT AUTO-FILL + ONCE-A-DAY CHANGE CHECK (YES/NO) + OVERNIGHT DND
+    // =========================================================================
+    function isDateInVacation(dateKey) {
+      return (state.vacations || []).some(v => v.start && v.end && dateKey >= v.start && dateKey <= v.end);
+    }
+
+    function isNowInDND() {
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      const toMin = t => { const [h, m] = (t || '00:00').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+      const qs = toMin(state.settings.quietStart || '22:00');
+      const qe = toMin(state.settings.quietEnd || '06:00');
+      // Handles overnight ranges like 22:00 -> 06:00 cleanly
+      return qs <= qe ? (curMin >= qs && curMin <= qe) : (curMin >= qs || curMin <= qe);
+    }
+
+    function applySilentAutoFillForToday() {
+      if (typeof state.settings.silentAutoFill === 'undefined') state.settings.silentAutoFill = true;
+      if (!state.settings.silentAutoFill) return;
+      if (state.entries[TODAY_STR]) return; // Never overwrite manual edit, skip, or already-logged day
+      if (isDateInVacation(TODAY_STR)) return; // Respect vacation pause
+
+      const qty = Number(state.settings.defaultQty || 2);
+      const entry = {
+        qty,
+        status: 'same',
+        note: 'Auto-filled',
+        autoFilled: true
+      };
+      if (state.settings.splitShifts) {
+        entry.amQty = Number(state.settings.defaultAmQty || 0);
+        entry.pmQty = Number(state.settings.defaultPmQty || 0);
+      }
+      state.entries[TODAY_STR] = entry;
+      saveState();
+      renderAll();
+    }
+
+    function openDailyChangeAskModal() {
+      const te = state.entries[TODAY_STR];
+      const txt = document.getElementById('dailyAskSummaryText');
+      if (txt) {
+        const unit = state.settings.unit || 'kg';
+        if (te) {
+          txt.textContent = te.qty === 0
+            ? 'आज दूध: छुट्टी (0) दर्ज है।'
+            : `आज का दूध अपने-आप जुड़ चुका है: ${fmtQty(te.qty)} ${unit} (${fmtMoney(te.qty * getRateForDate(TODAY_STR))})।`;
+        } else {
+          txt.textContent = `आज का डिफ़ॉल्ट दूध: ${fmtQty(state.settings.defaultQty)} ${unit}।`;
+        }
+      }
+      const modal = document.getElementById('dailyChangeAskModal');
+      if (modal) modal.classList.add('open');
+      if (typeof ensureLucideIcons === 'function') ensureLucideIcons();
+    }
+
+    function closeDailyChangeAskModal() {
+      const modal = document.getElementById('dailyChangeAskModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function checkDailyChangePrompt() {
+      if (!state.settings.dailyAskEnabled) return;
+      if (isNowInDND()) return; // Respect overnight DND (e.g. 22:00 -> 06:00)
+
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      const [ah, am] = (state.settings.dailyAskTime || '21:00').split(':').map(Number);
+      const askMin = (ah || 0) * 60 + (am || 0);
+      if (curMin < askMin) return;
+
+      const askKey = `dincharya_daily_ask_${TODAY_STR}`;
+      if (localStorage.getItem(askKey)) return;
+      localStorage.setItem(askKey, '1');
+
+      if (state.settings.browserNotif && 'Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('Dincharya — Daily Change Check', {
+            body: 'क्या आज दूध में कोई बदलाव करना है? टैप करके हाँ/नहीं बताएं।'
+          });
+        } catch (e) {}
+      }
+      openDailyChangeAskModal();
+    }
+
+    (function initV22AutoFillAndDailyAsk() {
+      if (typeof state.settings.silentAutoFill === 'undefined') state.settings.silentAutoFill = true;
+      if (typeof state.settings.dailyAskEnabled === 'undefined') state.settings.dailyAskEnabled = true;
+      if (!state.settings.dailyAskTime) state.settings.dailyAskTime = '21:00';
+
+      // Set intuitive overnight DND default if unset
+      if (!state.settings.quietStart) state.settings.quietStart = '22:00';
+      if (!state.settings.quietEnd) state.settings.quietEnd = '06:00';
+
+      const silentChk = document.getElementById('settingSilentAutoFill');
+      if (silentChk) {
+        silentChk.checked = Boolean(state.settings.silentAutoFill);
+        silentChk.addEventListener('change', () => {
+          state.settings.silentAutoFill = silentChk.checked;
+          saveState();
+          if (silentChk.checked) applySilentAutoFillForToday();
+          showToast(silentChk.checked ? 'Silent Auto-Fill ON' : 'Silent Auto-Fill OFF');
+        });
+      }
+
+      const askChk = document.getElementById('settingDailyAskEnabled');
+      const askTime = document.getElementById('settingDailyAskTime');
+      if (askChk) {
+        askChk.checked = Boolean(state.settings.dailyAskEnabled);
+        askChk.addEventListener('change', () => {
+          state.settings.dailyAskEnabled = askChk.checked;
+          saveState();
+          showToast(askChk.checked ? 'Daily Change Check ON' : 'Daily Change Check OFF');
+        });
+      }
+      if (askTime) {
+        askTime.value = state.settings.dailyAskTime || '21:00';
+        askTime.addEventListener('change', () => {
+          state.settings.dailyAskTime = askTime.value || '21:00';
+          saveState();
+          showToast(`Daily Check time: ${state.settings.dailyAskTime}`);
+        });
+      }
+
+      const testBtn = document.getElementById('testDailyAskBtn');
+      if (testBtn) testBtn.addEventListener('click', openDailyChangeAskModal);
+
+      const closeBtn = document.getElementById('dailyAskCloseBtn');
+      const noBtn = document.getElementById('dailyAskNoBtn');
+      const yesBtn = document.getElementById('dailyAskYesBtn');
+      const modal = document.getElementById('dailyChangeAskModal');
+
+      if (closeBtn) closeBtn.addEventListener('click', closeDailyChangeAskModal);
+      if (modal) modal.addEventListener('click', e => { if (e.target.id === 'dailyChangeAskModal') closeDailyChangeAskModal(); });
+      if (noBtn) noBtn.addEventListener('click', () => {
+        closeDailyChangeAskModal();
+        showToast('कोई बदलाव नहीं — डिफ़ॉल्ट दूध चालू है।');
+      });
+      if (yesBtn) yesBtn.addEventListener('click', () => {
+        closeDailyChangeAskModal();
+        openEditModal(TODAY_STR);
+      });
+
+      // Run silent auto-fill immediately on startup!
+      applySilentAutoFillForToday();
+      setTimeout(checkDailyChangePrompt, 1500);
+      setInterval(checkDailyChangePrompt, 60000);
     })();
 
   </script>
