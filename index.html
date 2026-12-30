@@ -2153,8 +2153,11 @@
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Assigned Route</label>
-              <input id="vhRouteInput" list="vhRouteList" type="text" placeholder="All or Block A" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
-              <datalist id="vhRouteList"></datalist>
+              <select id="vhRouteSelect" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="all">All Routes</option>
+                <option value="__new__">+ Create New Route...</option>
+              </select>
+              <input id="vhRouteInput" type="text" placeholder="New route name" class="hidden mt-1.5 w-full min-w-0 bg-slate-50 border border-sky-300 rounded-xl px-2.5 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monthly Salary (₹)</label>
@@ -2306,8 +2309,11 @@
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Route / Area Group <span class="text-slate-400 font-normal">(group nearby houses)</span></label>
-            <input id="vcRouteGroupInput" list="vcRouteGroupList" type="text" placeholder="e.g. Block A - Gate 1, Lane 2" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <datalist id="vcRouteGroupList"></datalist>
+            <select id="vcRouteGroupSelect" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="">No Route (Unassigned)</option>
+              <option value="__new__">+ Create New Route...</option>
+            </select>
+            <input id="vcRouteGroupInput" type="text" placeholder="Type new route name (e.g. Block B - Gate 2)" class="hidden mt-1.5 w-full min-w-0 bg-slate-50 border border-teal-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
@@ -4536,7 +4542,10 @@
       document.getElementById('onboardingModal').classList.remove('open');
     }
 
-    document.getElementById('openGuideHeaderBtn').addEventListener('click', () => openOnboarding(0));
+    document.getElementById('openGuideHeaderBtn').addEventListener('click', () => {
+      if (typeof getAppRole === 'function' && getAppRole() === 'vendor' && typeof openVendorGuide === 'function') openVendorGuide(0);
+      else openOnboarding(0);
+    });
     document.getElementById('openGuideSettingsBtn').addEventListener('click', () => openOnboarding(0));
     document.getElementById('settingShowOnboarding').addEventListener('change', e => {
       state.settings.showOnboarding = e.target.checked;
@@ -10137,6 +10146,217 @@
       });
 
       renderDocVault();
+    })();
+
+  
+    // ===== v44: Smart Route Group Normalization + Strict Customer/Vendor Menu & Guide Audit =====
+    function normalizeRouteKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\s*-\s*/g, ' - ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function canonicalizeRouteGroup(inputName) {
+      const clean = String(inputName || '').replace(/\s*-\s*/g, ' - ').replace(/\s+/g, ' ').trim();
+      if (!clean) return '';
+      const key = normalizeRouteKey(clean);
+      ensureVendorV36();
+      const existing = state.vendor.customers.find(c => normalizeRouteKey(c.routeGroup) === key);
+      if (existing && existing.routeGroup) return existing.routeGroup.replace(/\s*-\s*/g, ' - ').replace(/\s+/g, ' ').trim();
+      return clean;
+    }
+
+    function dedupeRouteGroups() {
+      ensureVendorV36();
+      const keyToName = {};
+      let changed = false;
+      state.vendor.customers.forEach(c => {
+        const raw = (c.routeGroup || '').trim();
+        if (!raw) return;
+        const clean = raw.replace(/\s*-\s*/g, ' - ').replace(/\s+/g, ' ').trim();
+        const k = normalizeRouteKey(clean);
+        if (!keyToName[k]) keyToName[k] = clean;
+        if (c.routeGroup !== keyToName[k]) {
+          c.routeGroup = keyToName[k];
+          changed = true;
+        }
+      });
+      // Also align helpers' assignedRoute to canonical group names
+      if (Array.isArray(state.vendor.helpers)) {
+        state.vendor.helpers.forEach(h => {
+          const raw = (h.assignedRoute || '').trim();
+          if (!raw || raw.toLowerCase() === 'all') return;
+          const k = normalizeRouteKey(raw);
+          if (keyToName[k] && h.assignedRoute !== keyToName[k]) {
+            h.assignedRoute = keyToName[k];
+            changed = true;
+          }
+        });
+      }
+      if (changed) saveState();
+    }
+
+    // Wrap getAllRouteGroups to return deduplicated canonical names
+    if (typeof getAllRouteGroups === 'function') {
+      const _origGetGroupsV44 = getAllRouteGroups;
+      getAllRouteGroups = function() {
+        dedupeRouteGroups();
+        const seen = new Set();
+        const out = [];
+        _origGetGroupsV44().forEach(g => {
+          const k = normalizeRouteKey(g);
+          if (!seen.has(k)) { seen.add(k); out.push(g); }
+        });
+        return out.sort((a, b) => a.localeCompare(b));
+      };
+    }
+
+    // Wrap buildRouteShareText so matching ignores case & extra spaces
+    if (typeof buildRouteShareText === 'function') {
+      const _origBuildShareV44 = buildRouteShareText;
+      buildRouteShareText = function(groupFilter) {
+        dedupeRouteGroups();
+        if (groupFilter && groupFilter !== 'all') {
+          const canon = canonicalizeRouteGroup(groupFilter);
+          return _origBuildShareV44(canon);
+        }
+        return _origBuildShareV44('all');
+      };
+    }
+
+    // Wrap applyAppRoleUI so Customer Check-In button (#simulateNotifBtn) is strictly hidden in Vendor Mode
+    const _origApplyRoleV44 = applyAppRoleUI;
+    applyAppRoleUI = function() {
+      _origApplyRoleV44();
+      const isVendor = getAppRole() === 'vendor';
+      const notifBtn = document.getElementById('simulateNotifBtn');
+      if (notifBtn) notifBtn.classList.toggle('hidden', isVendor);
+      const guideHdr = document.getElementById('openGuideHeaderBtn');
+      if (guideHdr) {
+        guideHdr.title = isVendor ? 'Vendor Guide (7 Steps)' : 'Customer Guide (7 Steps)';
+        guideHdr.setAttribute('aria-label', isVendor ? 'Vendor Guide' : 'Customer Guide');
+      }
+    };
+
+    // Wrap selectAppRole so first-time Vendor selection opens Vendor's OWN 7-Step Guide (once)
+    const _origSelectRoleV44 = selectAppRole;
+    selectAppRole = function(role, fromFirstLaunch) {
+      _origSelectRoleV44(role, fromFirstLaunch);
+      if (role === 'vendor' && fromFirstLaunch && !localStorage.getItem('dincharya_vendor_guide_seen')) {
+        localStorage.setItem('dincharya_vendor_guide_seen', '1');
+        if (typeof openVendorGuide === 'function') setTimeout(() => openVendorGuide(0), 180);
+      }
+    };
+
+    // Canonicalize routeGroup on Customer & Helper save so 'block a' merges into existing 'Block A'
+    (function initV44() {
+      dedupeRouteGroups();
+      applyAppRoleUI();
+
+      const vcSave = document.getElementById('vcSaveBtn');
+      if (vcSave) {
+        vcSave.addEventListener('click', () => {
+          setTimeout(() => {
+            dedupeRouteGroups();
+            const target = editingVendorCustId
+              ? state.vendor.customers.find(x => x.id === editingVendorCustId)
+              : state.vendor.customers[state.vendor.customers.length - 1];
+            if (target && target.routeGroup) {
+              target.routeGroup = canonicalizeRouteGroup(target.routeGroup);
+              saveState();
+            }
+            if (typeof renderVendorPage === 'function') renderVendorPage();
+          }, 60);
+        });
+      }
+
+      const vhSave = document.getElementById('vhSaveBtn');
+      if (vhSave) {
+        vhSave.addEventListener('click', () => {
+          setTimeout(() => {
+            dedupeRouteGroups();
+            if (typeof renderVendorHelpersList === 'function') renderVendorHelpersList();
+          }, 60);
+        });
+      }
+    })();
+
+  
+    // ===== v45: Real Route Group Dropdown (+ Create New Route...) for Customer & Helper Modals =====
+    function populateRouteDropdown(selectId, newInputId, selectedVal, includeAllOption) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(newInputId);
+      if (!sel || !inp) return;
+      const groups = (typeof getAllRouteGroups === 'function') ? getAllRouteGroups() : [];
+      const canonSel = selectedVal && selectedVal.toLowerCase() !== 'all'
+        ? ((typeof canonicalizeRouteGroup === 'function') ? canonicalizeRouteGroup(selectedVal) : selectedVal)
+        : (selectedVal || '');
+
+      const opts = [];
+      if (includeAllOption) opts.push(`<option value="all">All Routes</option>`);
+      else opts.push(`<option value="">No Route (Unassigned)</option>`);
+
+      groups.forEach(g => {
+        const esc = g.replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        opts.push(`<option value="${esc}">📍 ${esc}</option>`);
+      });
+      opts.push(`<option value="__new__">+ Create New Route...</option>`);
+      sel.innerHTML = opts.join('');
+
+      if (!canonSel || (includeAllOption && canonSel.toLowerCase() === 'all')) {
+        sel.value = includeAllOption ? 'all' : '';
+        inp.value = '';
+        inp.classList.add('hidden');
+      } else if (groups.includes(canonSel)) {
+        sel.value = canonSel;
+        inp.value = canonSel;
+        inp.classList.add('hidden');
+      } else {
+        sel.value = '__new__';
+        inp.value = canonSel;
+        inp.classList.remove('hidden');
+      }
+    }
+
+    function wireRouteDropdown(selectId, newInputId) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(newInputId);
+      if (!sel || !inp) return;
+      sel.addEventListener('change', () => {
+        if (sel.value === '__new__') {
+          inp.value = '';
+          inp.classList.remove('hidden');
+          setTimeout(() => inp.focus(), 40);
+        } else {
+          inp.value = sel.value === 'all' ? 'all' : sel.value;
+          inp.classList.add('hidden');
+        }
+      });
+    }
+
+    // Wrap openVendorCustModal to populate Customer Route dropdown
+    const _origOpenVcV45 = openVendorCustModal;
+    openVendorCustModal = function(custId) {
+      _origOpenVcV45(custId);
+      const c = custId ? state.vendor.customers.find(x => x.id === custId) : null;
+      const cur = (c && c.routeGroup) ? c.routeGroup : (typeof vendorRouteFilter !== 'undefined' && vendorRouteFilter !== 'all' && vendorRouteFilter !== 'Unassigned' ? vendorRouteFilter : '');
+      populateRouteDropdown('vcRouteGroupSelect', 'vcRouteGroupInput', cur, false);
+    };
+
+    // Wrap openVendorHelperModal to populate Helper Route dropdown
+    const _origOpenVhV45 = openVendorHelperModal;
+    openVendorHelperModal = function(hid) {
+      _origOpenVhV45(hid);
+      const h = hid ? state.vendor.helpers.find(x => x.id === hid) : null;
+      const cur = (h && h.assignedRoute) ? h.assignedRoute : 'all';
+      populateRouteDropdown('vhRouteSelect', 'vhRouteInput', cur, true);
+    };
+
+    (function initV45() {
+      wireRouteDropdown('vcRouteGroupSelect', 'vcRouteGroupInput');
+      wireRouteDropdown('vhRouteSelect', 'vhRouteInput');
     })();
 
   </script>
